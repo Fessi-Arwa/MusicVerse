@@ -1,11 +1,9 @@
 """SQLite database management for MusicVerse.
 
-Handles database connection, initialization, and demo data loading.
+Handles database connections, schema initialization, and migrations.
 """
-import json
 import os
 import sqlite3
-from pathlib import Path
 
 from .models import Song, Playlist, PlaylistSong
 
@@ -13,10 +11,6 @@ from .models import Song, Playlist, PlaylistSong
 # Database path: MusicVerse/musicverse.db (at repository root)
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DB_PATH = os.path.join(REPO_ROOT, "musicverse.db")
-
-# Demo data path: musicverse/data/demo_songs.json (relative to package)
-DEMO_DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "demo_songs.json")
-
 
 def get_db_connection():
     """Get a database connection with foreign keys enabled.
@@ -31,10 +25,10 @@ def get_db_connection():
 
 
 def init_db():
-    """Initialize the database: create tables and load demo data if empty.
+    """Initialize tables and apply one-time migrations without demo songs.
     
     Creates the directory for the database file if it doesn't exist.
-    Demo data is loaded ONLY if the songs table is empty.
+    The songs table remains empty until the user adds tracks.
     """
     # Ensure the directory exists
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
@@ -74,6 +68,13 @@ def init_db():
             )
         """)
 
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS app_migrations (
+                name TEXT PRIMARY KEY,
+                applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
         # Remove legacy catalog/statistics columns. This migration preserves
         # song IDs, favorites, playlist links, and local media references.
         song_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(songs)")}
@@ -87,34 +88,15 @@ def init_db():
             cursor.execute("ALTER TABLE songs ADD COLUMN cover_file TEXT")
         if "lyrics" not in song_columns:
             cursor.execute("ALTER TABLE songs ADD COLUMN lyrics TEXT DEFAULT ''")
+
+        # Remove the fixed demonstration tracks once. User-created songs and
+        # their media references remain in place; playlist links cascade away.
+        migration_name = "remove_seeded_demo_songs_v1"
+        already_applied = cursor.execute(
+            "SELECT 1 FROM app_migrations WHERE name = ?", (migration_name,)
+        ).fetchone()
+        if not already_applied:
+            cursor.execute("DELETE FROM songs WHERE id BETWEEN 104 AND 123")
+            cursor.execute("INSERT INTO app_migrations (name) VALUES (?)", (migration_name,))
         
         conn.commit()
-        
-        # Load demo data ONLY if songs table is empty
-        cursor.execute("SELECT COUNT(*) FROM songs")
-        if cursor.fetchone()[0] == 0:
-            _load_demo_data(conn)
-
-
-def _load_demo_data(conn):
-    """Load demo songs from JSON file into the database.
-    
-    Demo data includes stable IDs and only title, artist, and album metadata.
-    """
-    with open(DEMO_DATA_PATH, "r", encoding="utf-8") as f:
-        demo_songs = json.load(f)
-    
-    cursor = conn.cursor()
-    for song_data in demo_songs:
-        cursor.execute("""
-            INSERT INTO songs (id, titre, artiste, album, is_favorite)
-            VALUES (?, ?, ?, ?, ?)
-        """, (
-            song_data["id"],
-            song_data["titre"],
-            song_data["artiste"],
-            song_data["album"],
-            song_data.get("is_favorite", False),
-        ))
-    
-    conn.commit()

@@ -46,12 +46,7 @@
                     </svg>
                     <input type="search" name="q" value="{{ query }}" placeholder="Chercher un titre, un artiste ou un album…" class="search-input" autocomplete="off">
                 </div>
-                <button type="submit" class="primary-button">Explorer</button>
             </form>
-            <button type="button" class="primary-button" onclick="showAddSongForm()" style="margin-left: 12px;">Ajouter une chanson</button>
-            {% if query %}
-            <a href="{{ url_for('library.library') }}" class="secondary-button">Effacer</a>
-            {% endif %}
         </div>
 
         {% if query %}

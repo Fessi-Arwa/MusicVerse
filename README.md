@@ -4,7 +4,7 @@ MusicVerse est une application locale pour organiser une bibliotheque musicale, 
 
 ## Fonctionnalites
 
-- Bibliotheque de demonstrations avec titre, artiste et album.
+- Bibliotheque personnelle qui ne se remplit qu'avec les morceaux ajoutes par l'utilisateur.
 - Ajout, modification, recherche et suppression de morceaux.
 - Association facultative d'un fichier MP3 depuis le formulaire d'ajout.
 - Stockage local des fichiers audio et pochettes dans `musicverse_audio/` ; SQLite garde uniquement leur nom.
@@ -12,11 +12,11 @@ MusicVerse est une application locale pour organiser une bibliotheque musicale, 
 - Lecteur audio web pour les fichiers locaux.
 - CLI avec sorties JSON, utilisable par un agent.
 
-Les morceaux de demonstration ne contiennent pas de fichiers audio. Pour les ecouter, ajoute un MP3 dont tu disposes.
+La base ne precharge pas de morceaux de demonstration. Pour ecouter de la musique, ajoute un MP3 dont tu disposes.
 
 ## Donnees conservees
 
-La table `songs` conserve l'identifiant, le titre, l'artiste, l'album, le statut favori et les references vers le fichier audio, la pochette et les paroles. Elle ne conserve pas le genre, l'humeur, la duree, l'annee ni les compteurs ou dates d'ecoute. La migration de la base existante retire ces anciennes colonnes tout en gardant les morceaux, les favoris, les playlists et les references aux medias locaux.
+La table `songs` ne contient que les morceaux ajoutes par l'utilisateur. Elle conserve l'identifiant, le titre, l'artiste, l'album, le statut favori et les references vers le fichier audio, la pochette et les paroles. Elle ne conserve pas le genre, l'humeur, la duree, l'annee ni les compteurs ou dates d'ecoute. La migration supprime les chansons de demonstration (IDs 104 a 123) et leurs associations aux playlists, tout en conservant les autres morceaux et les playlists.
 
 ## Installation et lancement
 
