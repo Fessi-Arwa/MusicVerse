@@ -1,0 +1,101 @@
+{
+  "seq": 164,
+  "received_at": "2026-11-29T18:44:18.702465+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "c4tXonhda",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Analyser l'état actuel du projet et identifier les lacunes",
+          "id": "analyse",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la CLI pour vérifier toutes les commandes fonctionnent",
+          "id": "test_cli",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer le fichier report.md avec réflexion sur le processus de développement",
+          "id": "report_md",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Améliorer la documentation d'installation dans README.md",
+          "id": "docs_install",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Vérifier que events/ n'est pas dans .gitignore",
+          "id": "verify_events",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Test final complet de toutes les fonctionnalités",
+          "id": "final_test",
+          "priority": "high",
+          "status": "completed"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 6 todos",
+      "todos": [
+        {
+          "content": "Analyser l'état actuel du projet et identifier les lacunes",
+          "id": "analyse",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la CLI pour vérifier toutes les commandes fonctionnent",
+          "id": "test_cli",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer le fichier report.md avec réflexion sur le processus de développement",
+          "id": "report_md",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Améliorer la documentation d'installation dans README.md",
+          "id": "docs_install",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Vérifier que events/ n'est pas dans .gitignore",
+          "id": "verify_events",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Test final complet de toutes les fonctionnalités",
+          "id": "final_test",
+          "priority": "high",
+          "status": "completed"
+        }
+      ],
+      "total_count": 6,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

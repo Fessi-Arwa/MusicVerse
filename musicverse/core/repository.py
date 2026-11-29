@@ -326,6 +326,121 @@ def get_songs_by_mood(mood: str) -> List[Song]:
         ]
 
 
+def create_song(titre: str, artiste: str, album: str, duree: int, annee: int, genre: str, humeur: str) -> Song:
+    """Create a new song in the database.
+    
+    The song is inserted with auto-generated ID, default values for is_favorite,
+    ecoutes, and optional fields.
+    
+    Args:
+        titre: Song title (required)
+        artiste: Artist name (required)
+        album: Album name (optional)
+        duree: Duration in seconds (required)
+        annee: Year (required)
+        genre: Genre (required)
+        humeur: Mood (required)
+    
+    Returns:
+        The created Song object with its auto-generated ID.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            INSERT INTO songs (titre, artiste, album, duree, annee, genre, humeur)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (titre, artiste, album, duree, annee, genre, humeur))
+        song_id = cursor.lastrowid
+        conn.commit()
+        
+        # Return the song with all fields
+        cursor.execute("SELECT * FROM songs WHERE id = ?", (song_id,))
+        row = cursor.fetchone()
+        return Song(
+            id=row["id"],
+            titre=row["titre"],
+            artiste=row["artiste"],
+            album=row["album"],
+            duree=row["duree"],
+            annee=row["annee"],
+            genre=row["genre"],
+            humeur=row["humeur"],
+            is_favorite=bool(row["is_favorite"]),
+            ecoutes=row["ecoutes"],
+            derniere_ecoute=row["derniere_ecoute"],
+            audio_file=row["audio_file"],
+            cover_file=row["cover_file"],
+            lyrics=row["lyrics"] or ""
+        )
+
+
+def update_song(song_id: int, titre: str, artiste: str, album: str, duree: int, annee: int, genre: str, humeur: str) -> Optional[Song]:
+    """Update an existing song in the database.
+    
+    Args:
+        song_id: ID of the song to update.
+        titre: New title.
+        artiste: New artist.
+        album: New album.
+        duree: New duration in seconds.
+        annee: New year.
+        genre: New genre.
+        humeur: New mood.
+    
+    Returns:
+        The updated Song object, or None if song_id does not exist.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            UPDATE songs 
+            SET titre = ?, artiste = ?, album = ?, duree = ?, annee = ?, genre = ?, humeur = ?
+            WHERE id = ?
+        """, (titre, artiste, album, duree, annee, genre, humeur, song_id))
+        conn.commit()
+        
+        if cursor.rowcount == 0:
+            return None
+        
+        # Return the updated song
+        cursor.execute("SELECT * FROM songs WHERE id = ?", (song_id,))
+        row = cursor.fetchone()
+        if row:
+            return Song(
+                id=row["id"],
+                titre=row["titre"],
+                artiste=row["artiste"],
+                album=row["album"],
+                duree=row["duree"],
+                annee=row["annee"],
+                genre=row["genre"],
+                humeur=row["humeur"],
+                is_favorite=bool(row["is_favorite"]),
+                ecoutes=row["ecoutes"],
+                derniere_ecoute=row["derniere_ecoute"],
+                audio_file=row["audio_file"],
+                cover_file=row["cover_file"],
+                lyrics=row["lyrics"] or ""
+            )
+        return None
+
+
+def delete_song(song_id: int) -> bool:
+    """Delete a song from the database.
+    
+    Args:
+        song_id: ID of the song to delete.
+    
+    Returns:
+        True if the song was deleted, False otherwise.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM songs WHERE id = ?", (song_id,))
+        conn.commit()
+        return cursor.rowcount > 0
+
+
 def get_stats() -> dict:
     """Get statistics: top 3 artistes, top 3 genres, most listened song.
     

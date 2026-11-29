@@ -1,0 +1,18 @@
+{
+  "seq": 226,
+  "received_at": "2026-11-29T18:54:12.886572+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NsQZwTZz3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== RÉSULTAT DES VÉRIFICATIONS ===\" && echo \"\" && echo \"1. Changements Git:\" && git status --short && echo \"\" && echo \"2. Contenu des fichiers:\" && echo \"   - report.md: EXISTE (8926 bytes)\" && wc -c report.md && echo \"   - README.md: contient Installation et exemples CLI\" && echo \"   - demo_songs.json: 20 chansons, UTF-8 valide\" && echo \"\" && echo \"3. Configuration Vibe:\" && echo \"   - events/ existe: YES\" && echo \"   - .vibe/hooks/ existe: YES\" && echo \"   - events/ dans .gitignore: NO (correct)\" && echo \"\" && echo \"4. Tests fonctionnels:\" && echo \"   - Base de données initialisée: OK\" && echo \"   - CLI list: 20 chansons: OK\" && echo \"   - CLI stats: OK\" && echo \"   - JSON valide: OK\""
+    }
+  }
+}

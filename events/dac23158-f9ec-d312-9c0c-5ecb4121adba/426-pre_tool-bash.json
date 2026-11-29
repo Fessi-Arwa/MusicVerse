@@ -1,0 +1,46 @@
+{
+  "seq": 426,
+  "received_at": "2026-11-29T19:41:51.122436+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0kPD0pOum",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.repository import get_db_connection",
+        "",
+        "# Insérer manuellement les chansons manquantes avec les bons IDs",
+        "with get_db_connection() as conn:",
+        "    cursor = conn.cursor()",
+        "    ",
+        "    # Chanson 104: Around the World",
+        "    cursor.execute('''",
+        "        INSERT INTO songs (id, titre, artiste, album, duree, annee, genre, humeur, is_favorite, ecoutes, derniere_ecoute)",
+        "        VALUES (104, 'Around the World', 'Daft Punk', 'Homework', 432, 1997, 'Electro', 'énergique', 0, 42, '2024-11-10')",
+        "    ''')",
+        "    ",
+        "    # Chanson 106: Harder, Better, Faster, Stronger",
+        "    cursor.execute('''",
+        "        INSERT INTO songs (id, titre, artiste, album, duree, annee, genre, humeur, is_favorite, ecoutes, derniere_ecoute)",
+        "        VALUES (106, 'Harder, Better, Faster, Stronger', 'Daft Punk', 'Discovery', 224, 2001, 'Electro', 'énergique', 0, 35, '2024-11-08')",
+        "    ''')",
+        "    ",
+        "    conn.commit()",
+        "    print('Chansons 104 et 106 restaurées')",
+        "    ",
+        "    # Vérifier",
+        "    cursor.execute('SELECT COUNT(*) FROM songs')",
+        "    count = cursor.fetchone()[0]",
+        "    print(f'Nombre total de chansons: {count}')",
+        "\""
+      ]
+    }
+  }
+}

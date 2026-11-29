@@ -1,0 +1,63 @@
+{
+  "seq": 223,
+  "received_at": "2026-11-29T18:54:03.247092+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YBKcYIvPS",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import json, re",
+        "with open('musicverse/data/demo_songs.json', 'rb') as f:",
+        "    content = f.read()",
+        "# Trouver toutes les humeurs",
+        "matches = re.findall(b'\\\"humeur\\\": \\\"([^\\\"]+)\\\"', content)",
+        "unique_humeurs = set(matches)",
+        "print('Humeurs uniques (bytes):')",
+        "for h in sorted(unique_humeurs):",
+        "    print(f'  {h}')",
+        "print(f'\\\\nTotal: {len(unique_humeurs)} humeurs différentes')",
+        "print(f'Tous les accents sont en UTF-8 valide: {all(b\\\"\\\\xc3\\\" in h or b\\\"\\\\xc0\\\" in h or h in [b\\\"Calme\\\", b\\\"Romantique\\\", b\\\"Triste\\\"] for h in unique_humeurs)}')",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import json, re",
+        "with open('musicverse/data/demo_songs.json', 'rb') as f:",
+        "    content = f.read()",
+        "# Trouver toutes les humeurs",
+        "matches = re.findall(b'\\\"humeur\\\": \\\"([^\\\"]+)\\\"', content)",
+        "unique_humeurs = set(matches)",
+        "print('Humeurs uniques (bytes):')",
+        "for h in sorted(unique_humeurs):",
+        "    print(f'  {h}')",
+        "print(f'\\\\nTotal: {len(unique_humeurs)} humeurs différentes')",
+        "print(f'Tous les accents sont en UTF-8 valide: {all(b\\\"\\\\xc3\\\" in h or b\\\"\\\\xc0\\\" in h or h in [b\\\"Calme\\\", b\\\"Romantique\\\", b\\\"Triste\\\"] for h in unique_humeurs)}')",
+        "\""
+      ],
+      "returncode": 1,
+      "stderr": [
+        "  File \"<string>\", line 12\r",
+        "    print(f'Tous les accents sont en UTF-8 valide: {all(b\"\\xc3\" in h or b\"\\xc0\" in h or h in [b\"Calme\", b\"Romantique\", b\"Triste\"] for h in unique_humeurs)}')\r",
+        "                                                                                                                                                            ^\r",
+        "SyntaxError: f-string expression part cannot include a backslash\r",
+        ""
+      ],
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 263,
+  "received_at": "2026-11-29T19:12:50.303618+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "j5aqk6rWa",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "add_song_repo",
+          "content": "Ajouter create_song dans repository.py",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "add_song_service",
+          "content": "Ajouter create_song dans services.py",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "add_song_route",
+          "content": "Ajouter route POST /library/add_song dans routes.py",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "add_song_template",
+          "content": "Ajouter bouton et formulaire dans library.html",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "test_functionality",
+          "content": "Tester la fonctionnalité complète",
+          "status": "pending",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

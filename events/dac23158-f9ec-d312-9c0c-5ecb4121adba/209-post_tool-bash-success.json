@@ -1,0 +1,74 @@
+{
+  "seq": 209,
+  "received_at": "2026-11-29T18:53:05.496654+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CQvCElwJa",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import json, re",
+        "with open('musicverse/data/demo_songs.json', 'rb') as f:",
+        "    content = f.read()",
+        "matches = re.findall(b'\\\"humeur\\\": \\\"([^\\\"]+)\\\"', content)",
+        "print('Humeurs en bytes:')",
+        "for m in set(matches):",
+        "    print(' ', m)",
+        "print()",
+        "expected = b'\\xc3\\xa9'",
+        "for m in set(matches):",
+        "    if b'nergique' in m:",
+        "        print('Énergique bytes:', m)",
+        "        print('Starts with expected:', m.startswith(expected))",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import json, re",
+        "with open('musicverse/data/demo_songs.json', 'rb') as f:",
+        "    content = f.read()",
+        "matches = re.findall(b'\\\"humeur\\\": \\\"([^\\\"]+)\\\"', content)",
+        "print('Humeurs en bytes:')",
+        "for m in set(matches):",
+        "    print(' ', m)",
+        "print()",
+        "expected = b'\\xc3\\xa9'",
+        "for m in set(matches):",
+        "    if b'nergique' in m:",
+        "        print('Énergique bytes:', m)",
+        "        print('Starts with expected:', m.startswith(expected))",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Humeurs en bytes:\r",
+        "  b'Triste'\r",
+        "  b'\\xc3\\xa9nergique'\r",
+        "  b'M\\xc3\\xa9lancolique'\r",
+        "  b'Calme'\r",
+        "  b'Romantique'\r",
+        "  b'\\xc3\\xa9pique'\r",
+        "  b'\\xc3\\xa9motionnel'\r",
+        "\r",
+        "�nergique bytes: b'\\xc3\\xa9nergique'\r",
+        "Starts with expected: True\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

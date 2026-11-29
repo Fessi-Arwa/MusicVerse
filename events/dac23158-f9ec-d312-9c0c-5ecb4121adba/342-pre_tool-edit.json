@@ -1,0 +1,53 @@
+{
+  "seq": 342,
+  "received_at": "2026-11-29T19:38:53.328419+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "yMZuiQLOZ",
+    "tool_input": {
+      "file_path": "musicverse/app/routes.py",
+      "old_string": [
+        "from ..core.services import (",
+        "    attach_song_cover,",
+        "    attach_song_audio,",
+        "    get_all_songs_service,",
+        "    get_song_by_id,",
+        "    search_songs,",
+        "    toggle_favorite,",
+        "    get_all_playlists_service,",
+        "    create_playlist_by_mood,",
+        "    get_playlist_by_id,",
+        "    get_playlist_songs,",
+        "    get_unique_moods_service,",
+        "    save_song_lyrics,",
+        "    create_song,",
+        ")"
+      ],
+      "new_string": [
+        "from ..core.services import (",
+        "    attach_song_cover,",
+        "    attach_song_audio,",
+        "    get_all_songs_service,",
+        "    get_song_by_id,",
+        "    search_songs,",
+        "    toggle_favorite,",
+        "    get_all_playlists_service,",
+        "    create_playlist_by_mood,",
+        "    get_playlist_by_id,",
+        "    get_playlist_songs,",
+        "    get_unique_moods_service,",
+        "    save_song_lyrics,",
+        "    create_song,",
+        "    update_song,",
+        "    delete_song,",
+        ")"
+      ]
+    }
+  }
+}

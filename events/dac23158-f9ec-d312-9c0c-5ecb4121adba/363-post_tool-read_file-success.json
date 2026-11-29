@@ -1,0 +1,55 @@
+{
+  "seq": 363,
+  "received_at": "2026-11-29T19:39:51.183244+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "tBWxZtgx0",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "limit": 20,
+      "offset": 45
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                    </svg>\r",
+        "                    <input type=\"search\" name=\"q\" value=\"{{ query }}\" placeholder=\"Chercher un titre, un artiste, une humeur…\" class=\"search-input\" autocomplete=\"off\">\r",
+        "                </div>\r",
+        "                <button type=\"submit\" class=\"primary-button\">Explorer</button>\r",
+        "            </form>\r",
+        "            {% if query %}\r",
+        "            <a href=\"{{ url_for('library.library') }}\" class=\"secondary-button\">Effacer</a>\r",
+        "            {% endif %}\r",
+        "        </div>\r",
+        "\r",
+        "        {% if query %}\r",
+        "        <p class=\"section-subtitle\" style=\"margin: 0 0 14px;\">Résultats pour « {{ query }} »</p>\r",
+        "        {% endif %}\r",
+        "\r",
+        "        {% for category, message in get_flashed_messages(with_categories=true) %}\r",
+        "        <p class=\"flash-message {{ category }}\" role=\"status\">{{ message }}</p>\r",
+        "        {% endfor %}\r",
+        "        <p class=\"audio-hint\">Clique sur « Choisir l'audio » pour associer ton fichier. Le bouton « Écouter » apparaîtra ensuite pour lancer la chanson.</p>\r",
+        "\r",
+        "        <section class=\"surface-card\" aria-label=\"Chansons de la bibliothèque\">\r",
+        ""
+      ],
+      "file_size_bytes": 19182,
+      "lines_read": 20,
+      "next_offset": 65,
+      "offset": 45,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "returned_bytes": 1070,
+      "total_lines": 325,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

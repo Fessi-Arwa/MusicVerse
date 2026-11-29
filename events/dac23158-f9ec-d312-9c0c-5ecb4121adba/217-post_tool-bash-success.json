@@ -1,0 +1,77 @@
+{
+  "seq": 217,
+  "received_at": "2026-11-29T18:53:26.916368+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "USi1J3drh",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import json",
+        "with open('musicverse/data/demo_songs.json', 'r', encoding='utf-8') as f:",
+        "    songs = json.load(f)",
+        "# Vérifions les humeurs",
+        "for song in songs:",
+        "    humeur = song['humeur']",
+        "    # Vérifions que c'est une string valide",
+        "    try:",
+        "        encoded = humeur.encode('utf-8')",
+        "        # Vérifions que É est bien U+00C9",
+        "        if 'É' in humeur or 'é' in humeur:",
+        "            print(f'ID {song[\\\"id\\\"]}: humeur={repr(humeur)} bytes={encoded}')",
+        "    except:",
+        "        print(f'ERROR: {humeur}')",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import json",
+        "with open('musicverse/data/demo_songs.json', 'r', encoding='utf-8') as f:",
+        "    songs = json.load(f)",
+        "# Vérifions les humeurs",
+        "for song in songs:",
+        "    humeur = song['humeur']",
+        "    # Vérifions que c'est une string valide",
+        "    try:",
+        "        encoded = humeur.encode('utf-8')",
+        "        # Vérifions que É est bien U+00C9",
+        "        if 'É' in humeur or 'é' in humeur:",
+        "            print(f'ID {song[\\\"id\\\"]}: humeur={repr(humeur)} bytes={encoded}')",
+        "    except:",
+        "        print(f'ERROR: {humeur}')",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "ID 104: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 105: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 106: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 113: humeur='�pique' bytes=b'\\xc3\\xa9pique'\r",
+        "ID 114: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 115: humeur='�motionnel' bytes=b'\\xc3\\xa9motionnel'\r",
+        "ID 118: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 119: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 120: humeur='M�lancolique' bytes=b'M\\xc3\\xa9lancolique'\r",
+        "ID 121: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 122: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        "ID 123: humeur='�nergique' bytes=b'\\xc3\\xa9nergique'\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

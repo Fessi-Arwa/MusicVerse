@@ -1,0 +1,18 @@
+{
+  "seq": 51,
+  "received_at": "2026-11-29T18:38:29.734079+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "u0dcu5HBq",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && find . -maxdepth 2 -type f ! -path \"./.venv/*\" ! -path \"./.git/*\" ! -path \"./events/*\" ! -path \"./musicverse/*\" | sort"
+    }
+  }
+}

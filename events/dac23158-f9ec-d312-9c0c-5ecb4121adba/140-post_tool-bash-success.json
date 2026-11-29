@@ -1,0 +1,33 @@
+{
+  "seq": 140,
+  "received_at": "2026-11-29T18:43:44.250262+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "yQlbVLGSq",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && rm -f musicverse.db && echo \"=== Test 1: Initialisation de la base de données ===\" && python -c \"from musicverse.core.database import init_db; init_db(); print('Base de données initialisée avec succès')\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && rm -f musicverse.db && echo \"=== Test 1: Initialisation de la base de données ===\" && python -c \"from musicverse.core.database import init_db; init_db(); print('Base de données initialisée avec succès')\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Test 1: Initialisation de la base de données ===",
+        "Base de donn�es initialis�e avec succ�s\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

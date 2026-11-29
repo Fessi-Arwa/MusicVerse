@@ -1,0 +1,63 @@
+{
+  "seq": 58,
+  "received_at": "2026-11-29T18:38:32.456613+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "vXkj1to1M",
+    "tool_input": {
+      "file_path": ".vibe/hooks.toml"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "# Event logger: every hook event is appended as one JSON file to\r",
+        "# events/<session_id>/NNN-<slug>.json by .vibe/hooks/log_event.py.\r",
+        "# Vibe 2.26.1 supports pre_tool, post_tool, and post_agent hooks.\r",
+        "# The script is generic over hook_event_name, so additional event types\r",
+        "# can be logged by adding a [[hooks]] row when the installed Vibe supports them.\r",
+        "#\r",
+        "# Hook commands run from the project root, so the script path is\r",
+        "# relative and this template works from any clone location.\r",
+        "\r",
+        "[[hooks]]\r",
+        "name = \"log-event-pre-tool\"\r",
+        "type = \"pre_tool\"\r",
+        "command = \"python .vibe/hooks/log_event.py\"\r",
+        "timeout = 10.0\r",
+        "description = \"Append pre_tool events to events/<session_id>/NNN-<slug>.json\"\r",
+        "\r",
+        "[[hooks]]\r",
+        "name = \"log-event-post-tool\"\r",
+        "type = \"post_tool\"\r",
+        "command = \"python .vibe/hooks/log_event.py\"\r",
+        "timeout = 10.0\r",
+        "description = \"Append post_tool events to events/<session_id>/NNN-<slug>.json\"\r",
+        "\r",
+        "[[hooks]]\r",
+        "name = \"log-event-post-agent\"\r",
+        "type = \"post_agent\"\r",
+        "command = \"python .vibe/hooks/log_event.py\"\r",
+        "timeout = 10.0\r",
+        "description = \"Append post_agent events to events/<session_id>/NNN-<slug>.json\"\r",
+        "\r",
+        ""
+      ],
+      "file_size_bytes": 1100,
+      "lines_read": 30,
+      "next_offset": null,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\.vibe\\hooks.toml",
+      "returned_bytes": 1100,
+      "total_lines": 30,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

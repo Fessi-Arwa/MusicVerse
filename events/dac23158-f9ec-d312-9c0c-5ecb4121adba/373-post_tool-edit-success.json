@@ -1,0 +1,56 @@
+{
+  "seq": 373,
+  "received_at": "2026-11-29T19:40:10.228756+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "VeieyvCab",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "new_string": [
+        "                    <thead>",
+        "                        <tr>",
+        "                            <th class=\"favorite-cell\"><span class=\"sr-only\">Favori</span>♡</th>",
+        "                            <th>Titre</th>",
+        "                            <th>Artiste</th>",
+        "                            <th>Album</th>",
+        "                            <th>Genre</th>",
+        "                            <th>Humeur</th>",
+        "                            <th>Durée</th>",
+        "                            <th>Audio</th>",
+        "                            <th class=\"listens-cell\">Écoutes</th>",
+        "                            <th class=\"actions-cell\"><span class=\"sr-only\">Actions</span>⋮</th>",
+        "                        </tr>",
+        "                    </thead>"
+      ],
+      "old_string": [
+        "                    <thead>",
+        "                        <tr>",
+        "                            <th class=\"favorite-cell\"><span class=\"sr-only\">Favori</span>♡</th>",
+        "                            <th>Titre</th>",
+        "                            <th>Artiste</th>",
+        "                            <th>Album</th>",
+        "                            <th>Genre</th>",
+        "                            <th>Humeur</th>",
+        "                            <th>Durée</th>",
+        "                            <th>Audio</th>",
+        "                            <th class=\"listens-cell\">Écoutes</th>",
+        "                        </tr>",
+        "                    </thead>"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

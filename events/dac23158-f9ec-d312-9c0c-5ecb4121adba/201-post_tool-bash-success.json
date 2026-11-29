@@ -1,0 +1,32 @@
+{
+  "seq": 201,
+  "received_at": "2026-11-29T18:52:39.443576+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WUQbkaP3i",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && python musicverse/data/write_json_bytes.py && rm musicverse/data/write_json_bytes.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && python musicverse/data/write_json_bytes.py && rm musicverse/data/write_json_bytes.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "OK: demo_songs.json �crit en bytes\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

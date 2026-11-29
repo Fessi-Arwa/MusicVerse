@@ -32,7 +32,10 @@
                 <h2 class="section-title">Ta bibliothèque</h2>
                 <p class="section-subtitle">Un petit espace pour les morceaux qui te ressemblent.</p>
             </div>
-            <div class="result-count"><strong>{{ songs|length }}</strong> titre(s) affiché(s)</div>
+            <div class="result-count">
+                <strong>{{ songs|length }}</strong> titre(s) affiché(s)
+                <a href="#add-song-form" class="primary-button add-song-button" style="margin-left: 16px;" onclick="showAddSongForm()">+ Ajouter</a>
+            </div>
         </section>
 
         <div class="search-row">
@@ -45,6 +48,7 @@
                 </div>
                 <button type="submit" class="primary-button">Explorer</button>
             </form>
+            <button type="button" class="primary-button" onclick="showAddSongForm()" style="margin-left: 12px;">Ajouter une chanson</button>
             {% if query %}
             <a href="{{ url_for('library.library') }}" class="secondary-button">Effacer</a>
             {% endif %}
@@ -74,6 +78,7 @@
                             <th>Durée</th>
                             <th>Audio</th>
                             <th class="listens-cell">Écoutes</th>
+                            <th class="actions-cell"><span class="sr-only">Actions</span>⋮</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -92,6 +97,14 @@
                             <td class="duration-cell">{{ "%d:%02d"|format(song.duree // 60, song.duree % 60) }}</td>
                             {% include "_song_audio_cell.html" %}
                             <td class="listens-cell">{{ song.ecoutes }}</td>
+                            <td class="actions-cell">
+                                <button type="button" class="action-button edit-button" data-song-id="{{ song.id }}" onclick="showEditSongForm({{ song.id }})" title="Modifier">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 18H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm4.24-4.93a1 1 0 0 0-1.41 0L12 8.59 8.27 4.86a1 1 0 0 0-1.41 1.41L10.59 10 7.12 13.47a1 1 0 0 0 1.41 1.41L12 11.41l3.47 3.47a1 1 0 0 0 1.41-1.41L13.41 10l3.47-3.47a1 1 0 0 0 0-1.41z"/></svg>
+                                </button>
+                                <button type="button" class="action-button delete-button" data-song-id="{{ song.id }}" onclick="confirmDeleteSong({{ song.id }}, '{{ song.titre }}')" title="Supprimer">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                                </button>
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -128,7 +141,185 @@
                 }
             });
         });
+        
+        function showAddSongForm() {
+            const form = document.getElementById('add-song-form');
+            if (form) form.style.display = 'block';
+        }
+        
+        function hideAddSongForm() {
+            const form = document.getElementById('add-song-form');
+            if (form) form.style.display = 'none';
+        }
+        
+        function showEditSongForm(songId) {
+            const modal = document.getElementById('edit-song-modal');
+            if (modal) {
+                modal.style.display = 'block';
+                // Set the form action to include the song ID
+                const form = modal.querySelector('form');
+                if (form) {
+                    form.action = `/library/edit_song/${songId}`;
+                }
+            }
+        }
+        
+        function hideEditSongForm() {
+            const modal = document.getElementById('edit-song-modal');
+            if (modal) modal.style.display = 'none';
+        }
+        
+        function confirmDeleteSong(songId, songTitle) {
+            if (confirm(`Êtes-vous sûr de vouloir supprimer la chanson « ${songTitle} » ?`)) {
+                deleteSong(songId, songTitle);
+            }
+        }
+        
+        async function deleteSong(songId, songTitle) {
+            try {
+                const response = await fetch(`/library/delete_song/${songId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    // Reload the page to reflect changes
+                    window.location.reload();
+                } else {
+                    alert(result.error || 'Erreur lors de la suppression');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('Erreur lors de la suppression de la chanson');
+            }
+        }
     </script>
+    
+    {# Modal formulaire d'ajout de chanson #}
+    <div class="modal-overlay" id="add-song-form" style="display: none;" onclick="hideAddSongForm()">
+        <div class="modal-content surface-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Ajouter une chanson</h3>
+                <button class="modal-close" onclick="hideAddSongForm()" aria-label="Fermer">×</button>
+            </div>
+            <form action="{{ url_for('library.add_song') }}" method="POST" class="add-song-form">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="titre">Titre *</label>
+                        <input type="text" id="titre" name="titre" required maxlength="200" value="{{ add_song_form.titre if add_song_form else '' }}" placeholder="Ex: Bohemian Rhapsody">
+                    </div>
+                    <div class="form-field">
+                        <label for="artiste">Artiste *</label>
+                        <input type="text" id="artiste" name="artiste" required maxlength="200" value="{{ add_song_form.artiste if add_song_form else '' }}" placeholder="Ex: Queen">
+                    </div>
+                    <div class="form-field">
+                        <label for="album">Album</label>
+                        <input type="text" id="album" name="album" maxlength="200" value="{{ add_song_form.album if add_song_form else '' }}" placeholder="Ex: A Night at the Opera">
+                    </div>
+                    <div class="form-field">
+                        <label for="duree">Durée (secondes) *</label>
+                        <input type="number" id="duree" name="duree" required min="1" max="36000" value="{{ add_song_form.duree if add_song_form else '' }}" placeholder="Ex: 354">
+                    </div>
+                    <div class="form-field">
+                        <label for="annee">Année *</label>
+                        <input type="number" id="annee" name="annee" required min="1900" max="2100" value="{{ add_song_form.annee if add_song_form else '' }}" placeholder="Ex: 1975">
+                    </div>
+                    <div class="form-field">
+                        <label for="genre">Genre *</label>
+                        <input type="text" id="genre" name="genre" required maxlength="100" value="{{ add_song_form.genre if add_song_form else '' }}" placeholder="Ex: Rock">
+                    </div>
+                    <div class="form-field">
+                        <label for="humeur">Humeur *</label>
+                        <input type="text" id="humeur" name="humeur" required maxlength="100" value="{{ add_song_form.humeur if add_song_form else '' }}" placeholder="Ex: Épique">
+                    </div>
+                </div>
+                {% if add_song_errors %}
+                <div class="form-errors" style="color: #f87171; margin: 12px 0;">
+                    {% for error in add_song_errors %}
+                    <p style="margin: 4px 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" onclick="hideAddSongForm()">Annuler</button>
+                    <button type="submit" class="primary-button">Ajouter la chanson</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    {# Modal formulaire d'édition de chanson #}
+    <div class="modal-overlay" id="edit-song-modal" style="display: none;" onclick="hideEditSongForm()">
+        <div class="modal-content surface-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Modifier la chanson</h3>
+                <button class="modal-close" onclick="hideEditSongForm()" aria-label="Fermer">×</button>
+            </div>
+            <form method="POST" class="add-song-form">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="edit-titre">Titre *</label>
+                        <input type="text" id="edit-titre" name="titre" required maxlength="200" value="{{ edit_song_form.titre if edit_song_form else '' }}" placeholder="Ex: Bohemian Rhapsody">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-artiste">Artiste *</label>
+                        <input type="text" id="edit-artiste" name="artiste" required maxlength="200" value="{{ edit_song_form.artiste if edit_song_form else '' }}" placeholder="Ex: Queen">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-album">Album</label>
+                        <input type="text" id="edit-album" name="album" maxlength="200" value="{{ edit_song_form.album if edit_song_form else '' }}" placeholder="Ex: A Night at the Opera">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-duree">Durée (secondes) *</label>
+                        <input type="number" id="edit-duree" name="duree" required min="1" max="36000" value="{{ edit_song_form.duree if edit_song_form else '' }}" placeholder="Ex: 354">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-annee">Année *</label>
+                        <input type="number" id="edit-annee" name="annee" required min="1900" max="2100" value="{{ edit_song_form.annee if edit_song_form else '' }}" placeholder="Ex: 1975">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-genre">Genre *</label>
+                        <input type="text" id="edit-genre" name="genre" required maxlength="100" value="{{ edit_song_form.genre if edit_song_form else '' }}" placeholder="Ex: Rock">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-humeur">Humeur *</label>
+                        <input type="text" id="edit-humeur" name="humeur" required maxlength="100" value="{{ edit_song_form.humeur if edit_song_form else '' }}" placeholder="Ex: Épique">
+                    </div>
+                </div>
+                {% if edit_song_errors %}
+                <div class="form-errors" style="color: #f87171; margin: 12px 0;">
+                    {% for error in edit_song_errors %}
+                    <p style="margin: 4px 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" onclick="hideEditSongForm()">Annuler</button>
+                    <button type="submit" class="primary-button">Enregistrer les modifications</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    {# Modal de confirmation de suppression #}
+    <div class="modal-overlay" id="delete-song-modal" style="display: none;" onclick="document.getElementById('delete-song-modal').style.display='none'">
+        <div class="modal-content surface-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Supprimer la chanson</h3>
+                <button class="modal-close" onclick="document.getElementById('delete-song-modal').style.display='none'" aria-label="Fermer">×</button>
+            </div>
+            <div class="modal-body">
+                <p id="delete-confirmation-text">Êtes-vous sûr de vouloir supprimer cette chanson ?</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" onclick="document.getElementById('delete-song-modal').style.display='none'">Annuler</button>
+                <button type="button" class="danger-button" id="confirm-delete-button">Supprimer</button>
+            </div>
+        </div>
+    </div>
+    
     {% include "_audio_dock.html" %}
     <script src="{{ url_for('library.static', filename='js/player.js') }}" defer></script>
     <script src="{{ url_for('library.static', filename='js/dashboard.js') }}" defer></script>

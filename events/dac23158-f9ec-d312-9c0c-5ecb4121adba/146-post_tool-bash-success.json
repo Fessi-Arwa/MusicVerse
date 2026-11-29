@@ -1,0 +1,38 @@
+{
+  "seq": 146,
+  "received_at": "2026-11-29T18:43:49.682727+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "yseN6dCAY",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 3: Recherche ===\" && python -m musicverse.cli search --query \"Daft Punk\" 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print(f'Trouvé: {len(data)} chansons'); for s in data: print(f'  - {s[\\\"titre\\\"]} ({s[\\\"artiste\\\"]})')\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 3: Recherche ===\" && python -m musicverse.cli search --query \"Daft Punk\" 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print(f'Trouvé: {len(data)} chansons'); for s in data: print(f'  - {s[\\\"titre\\\"]} ({s[\\\"artiste\\\"]})')\"",
+      "returncode": 1,
+      "stderr": [
+        "  File \"<string>\", line 1\r",
+        "    import json, sys; data = json.load(sys.stdin); print(f'Trouv�: {len(data)} chansons'); for s in data: print(f'  - {s[\"titre\"]} ({s[\"artiste\"]})')\r",
+        "                                                                                           ^^^\r",
+        "SyntaxError: invalid syntax\r",
+        ""
+      ],
+      "stdout": [
+        "=== Test 3: Recherche ===",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

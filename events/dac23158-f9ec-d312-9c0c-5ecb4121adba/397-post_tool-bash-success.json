@@ -1,0 +1,78 @@
+{
+  "seq": 397,
+  "received_at": "2026-11-29T19:40:46.283732+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9IbSvJyKQ",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.services import update_song, delete_song, get_song_by_id, get_all_songs_service",
+        "",
+        "# Tester la modification",
+        "songs = get_all_songs_service()",
+        "print('Nombre de chansons avant:', len(songs))",
+        "",
+        "# Tester get_song_by_id",
+        "song = get_song_by_id(songs[0].id)",
+        "print('Chanson a modifier:', song.titre, '-', song.artiste)",
+        "",
+        "# Tester update_song",
+        "updated = update_song(song.id, song.titre, song.artiste, song.album, song.duree, song.annee, song.genre, song.humeur)",
+        "print('Chanson modifiee:', updated.titre)",
+        "",
+        "# Tester delete_song",
+        "# delete_song(song.id)",
+        "# print('Chanson supprimee')",
+        "# songs_after = get_all_songs_service()",
+        "# print('Nombre de chansons apres:', len(songs_after))",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.services import update_song, delete_song, get_song_by_id, get_all_songs_service",
+        "",
+        "# Tester la modification",
+        "songs = get_all_songs_service()",
+        "print('Nombre de chansons avant:', len(songs))",
+        "",
+        "# Tester get_song_by_id",
+        "song = get_song_by_id(songs[0].id)",
+        "print('Chanson a modifier:', song.titre, '-', song.artiste)",
+        "",
+        "# Tester update_song",
+        "updated = update_song(song.id, song.titre, song.artiste, song.album, song.duree, song.annee, song.genre, song.humeur)",
+        "print('Chanson modifiee:', updated.titre)",
+        "",
+        "# Tester delete_song",
+        "# delete_song(song.id)",
+        "# print('Chanson supprimee')",
+        "# songs_after = get_all_songs_service()",
+        "# print('Nombre de chansons apres:', len(songs_after))",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Nombre de chansons avant: 22\r",
+        "Chanson a modifier: Around the World - Daft Punk\r",
+        "Chanson modifiee: Around the World\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

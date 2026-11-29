@@ -1,0 +1,35 @@
+{
+  "seq": 148,
+  "received_at": "2026-11-29T18:43:49.744975+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "r4abTFqB5",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 5: Statistiques ===\" && python -m musicverse.cli stats 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print('Top 3 artistes:', [a['artiste'] for a in data['top_artistes']]); print('Top 3 genres:', [g['genre'] for g in data['top_genres']]); print('Chanson la plus écoutée:', data['most_listened']['titre'], 'par', data['most_listened']['artiste'], 'avec', data['most_listened']['ecoutes'], 'écoutes')\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 5: Statistiques ===\" && python -m musicverse.cli stats 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print('Top 3 artistes:', [a['artiste'] for a in data['top_artistes']]); print('Top 3 genres:', [g['genre'] for g in data['top_genres']]); print('Chanson la plus écoutée:', data['most_listened']['titre'], 'par', data['most_listened']['artiste'], 'avec', data['most_listened']['ecoutes'], 'écoutes')\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Test 5: Statistiques ===",
+        "Top 3 artistes: ['Daft Punk', 'Coldplay', 'Queen']\r",
+        "Top 3 genres: ['Pop', 'Rock', 'Electro']\r",
+        "Chanson la plus �cout�e: Blinding Lights par The Weeknd avec 95 �coutes\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

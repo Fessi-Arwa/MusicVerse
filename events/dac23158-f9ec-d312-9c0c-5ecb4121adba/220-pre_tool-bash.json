@@ -1,0 +1,18 @@
+{
+  "seq": 220,
+  "received_at": "2026-11-29T18:53:46.653344+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sFvXYl3Rb",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Résumé final des vérifications ===\" && echo \"\" && echo \"git status:\" && git status --short && echo \"\" && echo \"Fichiers:\" && test -f report.md && echo \"  report.md: EXISTE\" || echo \"  report.md: MANQUANT\" && grep -q \"Installation\" README.md && echo \"  README: a section Installation\" || echo \"  README: pas de section Installation\" && grep -q \"python -m musicverse.cli\" README.md && echo \"  README: a des exemples CLI\" || echo \"  README: pas d'exemples CLI\" && python -c \"import json; s=json.load(open('musicverse/data/demo_songs.json')); print(f'  demo_songs.json: {len(s)} chansons')\" && python -c \"import re; c=open('musicverse/data/demo_songs.json','rb').read(); m=re.search(b'humeur.*\\\"([^\\\"]+)\\\"',c); print(f'  demo_songs.json: accents bytes OK ({m.group(1) if m else b\\\"N/A\\\"})')\" && test -d events/ && echo \"  events/: EXISTE\" || echo \"  events/: MANQUANT\" && test -d .vibe/hooks/ && echo \"  .vibe/hooks/: EXISTE\" || echo \"  .vibe/hooks/: MANQUANT\" && ! grep -q \"events\" .gitignore && echo \"  events/ PAS dans .gitignore\" || echo \"  ERROR: events/ dans .gitignore\""
+    }
+  }
+}

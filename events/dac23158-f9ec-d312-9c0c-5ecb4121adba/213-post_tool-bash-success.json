@@ -1,0 +1,46 @@
+{
+  "seq": 213,
+  "received_at": "2026-11-29T18:53:17.146988+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YETx1zB9e",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Vérification 5: events/ et Vibe ===\" && ls -la events/ 2>&1 | head -3 && ls -la .vibe/ 2>&1 && ls -la .vibe/hooks/ 2>&1 && echo \"Vérification .gitignore:\" && cat .gitignore | grep -q \"events\" && echo \"ERROR: events/ est dans .gitignore\" || echo \"OK: events/ n'est PAS dans .gitignore\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Vérification 5: events/ et Vibe ===\" && ls -la events/ 2>&1 | head -3 && ls -la .vibe/ 2>&1 && ls -la .vibe/hooks/ 2>&1 && echo \"Vérification .gitignore:\" && cat .gitignore | grep -q \"events\" && echo \"ERROR: events/ est dans .gitignore\" || echo \"OK: events/ n'est PAS dans .gitignore\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Vérification 5: events/ et Vibe ===",
+        "total 316",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:37 .",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:43 ..",
+        "total 8",
+        "drwxr-xr-x 1 MSI 197609    0 Nov 29 19:29 .",
+        "drwxr-xr-x 1 MSI 197609    0 Nov 29 19:43 ..",
+        "drwxr-xr-x 1 MSI 197609    0 Nov 29 19:29 hooks",
+        "-rw-r--r-- 1 MSI 197609 1100 Nov 29 19:29 hooks.toml",
+        "total 8",
+        "drwxr-xr-x 1 MSI 197609    0 Nov 29 19:29 .",
+        "drwxr-xr-x 1 MSI 197609    0 Nov 29 19:29 ..",
+        "-rwxr-xr-x 1 MSI 197609 6743 Nov 29 19:29 log_event.py",
+        "Vérification .gitignore:",
+        "OK: events/ n'est PAS dans .gitignore",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

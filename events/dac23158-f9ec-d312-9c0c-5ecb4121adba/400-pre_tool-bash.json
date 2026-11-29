@@ -1,0 +1,30 @@
+{
+  "seq": 400,
+  "received_at": "2026-11-29T19:40:52.630764+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pb4ChUAJm",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.services import get_song_by_id",
+        "",
+        "# Vérifier si la chanson 1 existe",
+        "song = get_song_by_id(1)",
+        "print('Chanson 1:', song)",
+        "",
+        "# Vérifier si la chanson 104 existe",
+        "song = get_song_by_id(104)",
+        "print('Chanson 104:', song)",
+        "\""
+      ]
+    }
+  }
+}

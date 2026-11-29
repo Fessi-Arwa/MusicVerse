@@ -1,0 +1,46 @@
+{
+  "seq": 424,
+  "received_at": "2026-11-29T19:41:45.205189+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "mHbEKsxUv",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.services import delete_song, get_all_songs_service, update_song, get_song_by_id",
+        "",
+        "# Supprimer les chansons ajoutées pendant les tests (124, 125)",
+        "for song_id in [124, 125, 126, 127]:",
+        "    try:",
+        "        song = get_song_by_id(song_id)",
+        "        if song:",
+        "            delete_song(song_id)",
+        "            print(f'Suppression de {song_id}: {song.titre}')",
+        "    except Exception as e:",
+        "        print(f'Erreur suppression {song_id}: {e}')",
+        "",
+        "# Restaurer la chanson 107 modifiée",
+        "song_107 = get_song_by_id(107)",
+        "if song_107:",
+        "    update_song(107, 'Something About Us', 'Daft Punk', 'Discovery', 237, 2001, 'Electro', 'Calme')",
+        "    print('Chanson 107 restaurée')",
+        "",
+        "# Vérifier le nombre final",
+        "songs_after = get_all_songs_service()",
+        "print(f'Nombre total de chansons après nettoyage: {len(songs_after)}')",
+        "",
+        "# Lister toutes les chansons",
+        "for s in songs_after:",
+        "    print(f'{s.id}: {s.titre} - {s.artiste}')",
+        "\""
+      ]
+    }
+  }
+}

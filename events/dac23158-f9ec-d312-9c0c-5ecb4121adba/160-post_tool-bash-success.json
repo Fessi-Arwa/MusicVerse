@@ -1,0 +1,35 @@
+{
+  "seq": 160,
+  "received_at": "2026-11-29T18:44:11.590491+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "k8SAUH55F",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 11: Vérification des fichiers créés ===\" && ls -la report.md README.md .gitignore 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 11: Vérification des fichiers créés ===\" && ls -la report.md README.md .gitignore 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Test 11: Vérification des fichiers créés ===",
+        "-rw-r--r-- 1 MSI 197609    83 Nov 29 19:29 .gitignore",
+        "-rw-r--r-- 1 MSI 197609 11144 Nov 29 19:43 README.md",
+        "-rw-r--r-- 1 MSI 197609  8926 Nov 29 19:42 report.md",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

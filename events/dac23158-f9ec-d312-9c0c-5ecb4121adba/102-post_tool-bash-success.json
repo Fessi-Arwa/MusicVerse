@@ -1,0 +1,35 @@
+{
+  "seq": 102,
+  "received_at": "2026-11-29T18:40:48.434192+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0yK3zAZ3i",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && python -c \"import json; f = open('musicverse/data/demo_songs.json', 'rb'); content = f.read(); f.close(); print('Premiers bytes:', content[:200]); print(); s = json.loads(content); print('Humeur:', s[0]['humeur']); print('Bytes:', s[0]['humeur'].encode('utf-8'))\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && python -c \"import json; f = open('musicverse/data/demo_songs.json', 'rb'); content = f.read(); f.close(); print('Premiers bytes:', content[:200]); print(); s = json.loads(content); print('Humeur:', s[0]['humeur']); print('Bytes:', s[0]['humeur'].encode('utf-8'))\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Premiers bytes: b'[\\r\\n  {\\r\\n    \"id\": 104,\\r\\n    \"titre\": \"Around the World\",\\r\\n    \"artiste\": \"Daft Punk\",\\r\\n    \"album\": \"Homework\",\\r\\n    \"duree\": 432,\\r\\n    \"annee\": 1997,\\r\\n    \"genre\": \"Electro\",\\r\\n    \"humeur\": \"\\xc3\\x89nergiq'\r",
+        "\r",
+        "Humeur: �nergique\r",
+        "Bytes: b'\\xc3\\x89nergique'\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "seq": 412,
+  "received_at": "2026-11-29T19:41:17.853891+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CK2ZR4e97",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.app import create_app",
+        "app = create_app()",
+        "",
+        "with app.test_client() as client:",
+        "    # Tester la route d édition (GET) avec follow_redirects",
+        "    response = client.get('/library/edit_song/107', follow_redirects=True)",
+        "    html = response.data.decode('utf-8')",
+        "    ",
+        "    print('Status:', response.status_code)",
+        "    print('Formulaire d édition présent:', 'edit-song-modal' in html)",
+        "    print('Valeur titre présente:', 'Digital Love' in html or 'value=\\\"Digital' in html)",
+        "    ",
+        "    # Vérifier que les erreurs sont passées",
+        "    print('edit_song_form présent:', 'edit_song_form' in html or 'edit-titre' in html)",
+        "\""
+      ]
+    }
+  }
+}

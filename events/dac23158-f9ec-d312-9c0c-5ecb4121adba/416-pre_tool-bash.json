@@ -1,0 +1,44 @@
+{
+  "seq": 416,
+  "received_at": "2026-11-29T19:41:26.315991+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "dLs2YoGBG",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.app import create_app",
+        "app = create_app()",
+        "",
+        "with app.test_client() as client:",
+        "    # Tester la modification avec des erreurs",
+        "    response = client.post('/library/edit_song/108', data={",
+        "        'titre': '',",
+        "        'artiste': '',",
+        "        'album': '',",
+        "        'duree': '',",
+        "        'annee': '',",
+        "        'genre': '',",
+        "        'humeur': ''",
+        "    }, follow_redirects=True)",
+        "    ",
+        "    html = response.data.decode('utf-8')",
+        "    print('Status:', response.status_code)",
+        "    print('Erreurs présentes:', 'Le titre est obligatoire' in html)",
+        "    ",
+        "    # Vérifier que la chanson n'a pas été modifiée",
+        "    from musicverse.core.services import get_song_by_id",
+        "    song = get_song_by_id(108)",
+        "    print('Titre inchangé:', song.titre)",
+        "\""
+      ]
+    }
+  }
+}

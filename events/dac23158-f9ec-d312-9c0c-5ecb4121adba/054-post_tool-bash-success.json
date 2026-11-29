@@ -1,0 +1,36 @@
+{
+  "seq": 54,
+  "received_at": "2026-11-29T18:38:30.009175+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "u0dcu5HBq",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && find . -maxdepth 2 -type f ! -path \"./.venv/*\" ! -path \"./.git/*\" ! -path \"./events/*\" ! -path \"./musicverse/*\" | sort"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && find . -maxdepth 2 -type f ! -path \"./.venv/*\" ! -path \"./.git/*\" ! -path \"./events/*\" ! -path \"./musicverse/*\" | sort",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./.gitignore",
+        "./.vibe/hooks.toml",
+        "./AGENTS.md",
+        "./README.md",
+        "./requirements.txt",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

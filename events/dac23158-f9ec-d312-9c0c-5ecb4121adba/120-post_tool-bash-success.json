@@ -1,0 +1,34 @@
+{
+  "seq": 120,
+  "received_at": "2026-11-29T18:42:24.277204+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xFufhGdsY",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && rm -f musicverse.db && python -m musicverse.cli list 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print('Total songs:', len(data)); print('Song 104 humour:', repr(data[0]['humeur'])); print('Song 105 humour:', repr(data[1]['humeur']))\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && rm -f musicverse.db && python -m musicverse.cli list 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print('Total songs:', len(data)); print('Song 104 humour:', repr(data[0]['humeur'])); print('Song 105 humour:', repr(data[1]['humeur']))\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Total songs: 20\r",
+        "Song 104 humour: '�nergique'\r",
+        "Song 105 humour: '�nergique'\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

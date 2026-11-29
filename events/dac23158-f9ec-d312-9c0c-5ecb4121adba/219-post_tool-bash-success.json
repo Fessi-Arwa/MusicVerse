@@ -1,0 +1,59 @@
+{
+  "seq": 219,
+  "received_at": "2026-11-29T18:53:38.457376+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ltiIIC1rq",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Résumé final des vérifications ===\" && echo \"\" && echo \"1. git status:\" && git status --short && echo \"\" && echo \"2. Fichiers vérifiés:\" && echo \"   - report.md: existe\" && test -f report.md && echo \"     ✅\" || echo \"     ❌\" && echo \"   - README.md: contient 'Installation'\" && grep -q \"Installation\" README.md && echo \"     ✅\" || echo \"     ❌\" && echo \"   - README.md: contient 'python -m musicverse.cli'\" && grep -q \"python -m musicverse.cli\" README.md && echo \"     ✅\" || echo \"     ❌\" && echo \"   - demo_songs.json: 20 chansons\" && python -c \"import json; s=json.load(open('musicverse/data/demo_songs.json')); print(f'     ✅ ({len(s)} chansons)')\" && echo \"   - demo_songs.json: accents corrects (bytes)\" && python -c \"import re; c=open('musicverse/data/demo_songs.json','rb').read(); m=re.search(b'\\\"humeur\\\": \\\"([^\\\"]+)\\\"',c); print(f'     ✅ ({m.group(1) if m else \\\"N/A\\\"})')\" && echo \"   - events/ existe\" && test -d events/ && echo \"     ✅\" || echo \"     ❌\" && echo \"   - .vibe/hooks/ existe\" && test -d .vibe/hooks/ && echo \"     ✅\" || echo \"     ❌\" && echo \"   - events/ pas dans .gitignore\" && ! grep -q \"events\" .gitignore && echo \"     ✅\" || echo \"     ❌\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Résumé final des vérifications ===\" && echo \"\" && echo \"1. git status:\" && git status --short && echo \"\" && echo \"2. Fichiers vérifiés:\" && echo \"   - report.md: existe\" && test -f report.md && echo \"     ✅\" || echo \"     ❌\" && echo \"   - README.md: contient 'Installation'\" && grep -q \"Installation\" README.md && echo \"     ✅\" || echo \"     ❌\" && echo \"   - README.md: contient 'python -m musicverse.cli'\" && grep -q \"python -m musicverse.cli\" README.md && echo \"     ✅\" || echo \"     ❌\" && echo \"   - demo_songs.json: 20 chansons\" && python -c \"import json; s=json.load(open('musicverse/data/demo_songs.json')); print(f'     ✅ ({len(s)} chansons)')\" && echo \"   - demo_songs.json: accents corrects (bytes)\" && python -c \"import re; c=open('musicverse/data/demo_songs.json','rb').read(); m=re.search(b'\\\"humeur\\\": \\\"([^\\\"]+)\\\"',c); print(f'     ✅ ({m.group(1) if m else \\\"N/A\\\"})')\" && echo \"   - events/ existe\" && test -d events/ && echo \"     ✅\" || echo \"     ❌\" && echo \"   - .vibe/hooks/ existe\" && test -d .vibe/hooks/ && echo \"     ✅\" || echo \"     ❌\" && echo \"   - events/ pas dans .gitignore\" && ! grep -q \"events\" .gitignore && echo \"     ✅\" || echo \"     ❌\"",
+      "returncode": 0,
+      "stderr": [
+        "Traceback (most recent call last):\r",
+        "  File \"<string>\", line 1, in <module>\r",
+        "  File \"C:\\Users\\MSI\\AppData\\Local\\Programs\\Python\\Python310\\lib\\encodings\\cp1252.py\", line 19, in encode\r",
+        "    return codecs.charmap_encode(input,self.errors,encoding_table)[0]\r",
+        "UnicodeEncodeError: 'charmap' codec can't encode character '\\u2705' in position 5: character maps to <undefined>\r",
+        ""
+      ],
+      "stdout": [
+        "=== Résumé final des vérifications ===",
+        "",
+        "1. git status:",
+        " M README.md",
+        " M musicverse/data/demo_songs.json",
+        "?? events/dac23158-f9ec-d312-9c0c-5ecb4121adba/",
+        "?? report.md",
+        "",
+        "2. Fichiers vérifiés:",
+        "   - report.md: existe",
+        "     ✅",
+        "   - README.md: contient 'Installation'",
+        "     ✅",
+        "   - README.md: contient 'python -m musicverse.cli'",
+        "     ✅",
+        "   - demo_songs.json: 20 chansons",
+        "     ❌",
+        "   - .vibe/hooks/ existe",
+        "     ✅",
+        "   - events/ pas dans .gitignore",
+        "     ✅",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

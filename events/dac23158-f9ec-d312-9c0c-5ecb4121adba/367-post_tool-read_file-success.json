@@ -1,0 +1,50 @@
+{
+  "seq": 367,
+  "received_at": "2026-11-29T19:39:58.379561+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "8ExkZWQ5z",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "limit": 15,
+      "offset": 65
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "        <section class=\"surface-card\" aria-label=\"Chansons de la bibliothèque\">\r",
+        "            {% if songs %}\r",
+        "            <div class=\"table-scroll\">\r",
+        "                <table class=\"song-table\">\r",
+        "                    <thead>\r",
+        "                        <tr>\r",
+        "                            <th class=\"favorite-cell\"><span class=\"sr-only\">Favori</span>♡</th>\r",
+        "                            <th>Titre</th>\r",
+        "                            <th>Artiste</th>\r",
+        "                            <th>Album</th>\r",
+        "                            <th>Genre</th>\r",
+        "                            <th>Humeur</th>\r",
+        "                            <th>Durée</th>\r",
+        "                            <th>Audio</th>\r",
+        "                            <th class=\"listens-cell\">Écoutes</th>\r",
+        ""
+      ],
+      "file_size_bytes": 19324,
+      "lines_read": 15,
+      "next_offset": 80,
+      "offset": 65,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "returned_bytes": 732,
+      "total_lines": 326,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

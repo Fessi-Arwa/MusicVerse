@@ -1,0 +1,18 @@
+{
+  "seq": 212,
+  "received_at": "2026-11-29T18:53:16.614869+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YETx1zB9e",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Vérification 5: events/ et Vibe ===\" && ls -la events/ 2>&1 | head -3 && ls -la .vibe/ 2>&1 && ls -la .vibe/hooks/ 2>&1 && echo \"Vérification .gitignore:\" && cat .gitignore | grep -q \"events\" && echo \"ERROR: events/ est dans .gitignore\" || echo \"OK: events/ n'est PAS dans .gitignore\""
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "seq": 429,
+  "received_at": "2026-11-29T19:41:56.231300+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HYcmudtxV",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.services import get_all_songs_service",
+        "",
+        "songs = get_all_songs_service()",
+        "print(f'Nombre total de chansons: {len(songs)}')",
+        "",
+        "# Vérifier que toutes les chansons originales sont présentes",
+        "original_ids = [104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123]",
+        "song_ids = sorted([s.id for s in songs])",
+        "print(f'IDs des chansons: {song_ids}')",
+        "print(f'Toutes les chansons originales présentes: {song_ids == sorted(original_ids)}')",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.services import get_all_songs_service",
+        "",
+        "songs = get_all_songs_service()",
+        "print(f'Nombre total de chansons: {len(songs)}')",
+        "",
+        "# Vérifier que toutes les chansons originales sont présentes",
+        "original_ids = [104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123]",
+        "song_ids = sorted([s.id for s in songs])",
+        "print(f'IDs des chansons: {song_ids}')",
+        "print(f'Toutes les chansons originales présentes: {song_ids == sorted(original_ids)}')",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Nombre total de chansons: 20\r",
+        "IDs des chansons: [104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123]\r",
+        "Toutes les chansons originales pr�sentes: True\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "seq": 136,
+  "received_at": "2026-11-29T18:43:36.423994+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "CEtWNn3QY",
+    "tool_input": {
+      "file_path": ".gitignore"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        ".DS_Store\r",
+        "musicverse.db\r",
+        "/musicverse_audio/\r",
+        "\r",
+        "# Python\r",
+        "__pycache__/\r",
+        "*.py[cod]\r",
+        ""
+      ],
+      "file_size_bytes": 83,
+      "lines_read": 7,
+      "next_offset": null,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\.gitignore",
+      "returned_bytes": 83,
+      "total_lines": 7,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

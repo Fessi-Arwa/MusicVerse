@@ -1,0 +1,75 @@
+{
+  "seq": 409,
+  "received_at": "2026-11-29T19:41:11.056035+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ZpB4n7Fqw",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.app import create_app",
+        "app = create_app()",
+        "",
+        "with app.test_client() as client:",
+        "    response = client.get('/library')",
+        "    html = response.data.decode('utf-8')",
+        "    ",
+        "    # Vérifier que les boutons d'action sont présents",
+        "    print('Boutons Modifier présents:', 'edit-button' in html)",
+        "    print('Boutons Supprimer présents:', 'delete-button' in html)",
+        "    print('Modal d édition présent:', 'edit-song-modal' in html)",
+        "    print('Modal de suppression présent:', 'delete-song-modal' in html)",
+        "    print('Bouton Ajouter une chanson présent:', 'Ajouter une chanson' in html)",
+        "    ",
+        "    # Vérifier que le tableau contient les actions",
+        "    print('En-tête Actions présent:', 'Actions' in html or 'actions-cell' in html)",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.app import create_app",
+        "app = create_app()",
+        "",
+        "with app.test_client() as client:",
+        "    response = client.get('/library')",
+        "    html = response.data.decode('utf-8')",
+        "    ",
+        "    # Vérifier que les boutons d'action sont présents",
+        "    print('Boutons Modifier présents:', 'edit-button' in html)",
+        "    print('Boutons Supprimer présents:', 'delete-button' in html)",
+        "    print('Modal d édition présent:', 'edit-song-modal' in html)",
+        "    print('Modal de suppression présent:', 'delete-song-modal' in html)",
+        "    print('Bouton Ajouter une chanson présent:', 'Ajouter une chanson' in html)",
+        "    ",
+        "    # Vérifier que le tableau contient les actions",
+        "    print('En-tête Actions présent:', 'Actions' in html or 'actions-cell' in html)",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Boutons Modifier pr�sents: False\r",
+        "Boutons Supprimer pr�sents: False\r",
+        "Modal d �dition pr�sent: False\r",
+        "Modal de suppression pr�sent: False\r",
+        "Bouton Ajouter une chanson pr�sent: False\r",
+        "En-t�te Actions pr�sent: False\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

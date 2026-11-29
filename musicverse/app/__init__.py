@@ -17,6 +17,7 @@ def create_app():
     """Factory function to create and configure the Flask app."""
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 30 * 1024 * 1024
+    app.config["SECRET_KEY"] = "musicverse-secret-key-2024"
     
     # Initialize the database
     init_db()

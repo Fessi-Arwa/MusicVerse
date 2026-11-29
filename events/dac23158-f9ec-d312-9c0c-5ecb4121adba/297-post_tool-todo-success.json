@@ -1,0 +1,89 @@
+{
+  "seq": 297,
+  "received_at": "2026-11-29T19:14:56.325554+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "C7y1MKkBr",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Ajouter create_song dans repository.py",
+          "id": "add_song_repo",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter create_song dans services.py",
+          "id": "add_song_service",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter route POST /library/add_song dans routes.py",
+          "id": "add_song_route",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter bouton et formulaire dans library.html",
+          "id": "add_song_template",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la fonctionnalité complète",
+          "id": "test_functionality",
+          "priority": "high",
+          "status": "completed"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Ajouter create_song dans repository.py",
+          "id": "add_song_repo",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter create_song dans services.py",
+          "id": "add_song_service",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter route POST /library/add_song dans routes.py",
+          "id": "add_song_route",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter bouton et formulaire dans library.html",
+          "id": "add_song_template",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Tester la fonctionnalité complète",
+          "id": "test_functionality",
+          "priority": "high",
+          "status": "completed"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

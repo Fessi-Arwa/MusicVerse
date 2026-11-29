@@ -1,0 +1,52 @@
+{
+  "seq": 110,
+  "received_at": "2026-11-29T18:41:27.118344+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "01fg3JXbx",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "songs = [",
+        "    {'id': 104, 'titre': 'Around the World', 'artiste': 'Daft Punk', 'album': 'Homework', 'duree': 432, 'annee': 1997, 'genre': 'Electro', 'humeur': chr(0xC9)+'nergique', 'ecoutes': 42, 'derniere_ecoute': '2024-11-10'},",
+        "]",
+        "import json",
+        "with open('musicverse/data/demo_songs.json', 'w', encoding='utf-8') as f:",
+        "    json.dump(songs, f, indent=2, ensure_ascii=False)",
+        "print('Done')",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "songs = [",
+        "    {'id': 104, 'titre': 'Around the World', 'artiste': 'Daft Punk', 'album': 'Homework', 'duree': 432, 'annee': 1997, 'genre': 'Electro', 'humeur': chr(0xC9)+'nergique', 'ecoutes': 42, 'derniere_ecoute': '2024-11-10'},",
+        "]",
+        "import json",
+        "with open('musicverse/data/demo_songs.json', 'w', encoding='utf-8') as f:",
+        "    json.dump(songs, f, indent=2, ensure_ascii=False)",
+        "print('Done')",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Done\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

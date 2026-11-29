@@ -1,0 +1,33 @@
+{
+  "seq": 196,
+  "received_at": "2026-11-29T18:52:14.084623+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "r7XyFvN8y",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "with open('musicverse/data/demo_songs.json', 'rb') as f:",
+        "    content = f.read()",
+        "import re",
+        "match = re.search(b'\\\"humeur\\\": \\\"([^\\\"]+)\\\"', content)",
+        "if match:",
+        "    humeur_bytes = match.group(1)",
+        "    print('Bytes:', humeur_bytes)",
+        "    expected = b'\\xc3\\xa9nergique'",
+        "    print('Attendu:', expected)",
+        "    print('Match:', humeur_bytes.startswith(expected))",
+        "else:",
+        "    print('Pas trouvé')",
+        "\""
+      ]
+    }
+  }
+}

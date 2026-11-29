@@ -1,0 +1,45 @@
+{
+  "seq": 398,
+  "received_at": "2026-11-29T19:40:49.546134+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "139OGAUok",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.core.services import update_song, create_song",
+        "",
+        "# Tester la validation pour update_song",
+        "try:",
+        "    update_song(9999, '', '', '', 0, 0, '', '')",
+        "except ValueError as e:",
+        "    print('Validation update_song (ID invalide):', e)",
+        "",
+        "try:",
+        "    update_song(1, '', 'Artiste', '', 0, 0, '', '')",
+        "except ValueError as e:",
+        "    print('Validation update_song (titre vide):', e)",
+        "",
+        "try:",
+        "    update_song(1, 'Titre', '', '', 0, 0, '', '')",
+        "except ValueError as e:",
+        "    print('Validation update_song (artiste vide):', e)",
+        "",
+        "try:",
+        "    update_song(1, 'Titre', 'Artiste', '', -1, 0, '', '')",
+        "except ValueError as e:",
+        "    print('Validation update_song (duree negative):', e)",
+        "",
+        "print('Validation OK')",
+        "\""
+      ]
+    }
+  }
+}

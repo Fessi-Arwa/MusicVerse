@@ -1,0 +1,40 @@
+{
+  "seq": 158,
+  "received_at": "2026-11-29T18:44:04.819858+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Xbwry5NJp",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 10: Vérification du dossier events/ ===\" && ls -la events/ 2>&1 | head -5 && echo \"...\" && echo \"Vérification .gitignore:\" && grep -q \"events\" .gitignore && echo \"ERROR: events/ est dans .gitignore!\" || echo \"OK: events/ n'est PAS dans .gitignore\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Test 10: Vérification du dossier events/ ===\" && ls -la events/ 2>&1 | head -5 && echo \"...\" && echo \"Vérification .gitignore:\" && grep -q \"events\" .gitignore && echo \"ERROR: events/ est dans .gitignore!\" || echo \"OK: events/ n'est PAS dans .gitignore\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Test 10: Vérification du dossier events/ ===",
+        "total 268",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:37 .",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:43 ..",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:29 51626f30-6cdd-70e5-dbdf-e09b4047f7d9",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:29 91298c70-6e1e-70f3-610d-2bdfe058af0e",
+        "...",
+        "Vérification .gitignore:",
+        "OK: events/ n'est PAS dans .gitignore",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

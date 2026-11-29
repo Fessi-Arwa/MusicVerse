@@ -1,0 +1,18 @@
+{
+  "seq": 378,
+  "received_at": "2026-11-29T19:40:19.410892+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "JIWlJxG88",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && python -c \"from musicverse.core.database import get_db_connection; conn = get_db_connection(); cursor = conn.cursor(); cursor.execute('SELECT COUNT(*) FROM songs'); count = cursor.fetchone()[0]; print(f'Nombre de chansons: {count}'); cursor.execute('SELECT id, titre, artiste FROM songs LIMIT 5'); rows = cursor.fetchall(); print('Premières chansons:'); [print(f'  {row[0]}: {row[1]} - {row[2]}') for row in rows]; conn.close()\""
+    }
+  }
+}

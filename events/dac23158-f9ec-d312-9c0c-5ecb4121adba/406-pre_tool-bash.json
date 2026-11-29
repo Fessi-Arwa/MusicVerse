@@ -1,0 +1,38 @@
+{
+  "seq": 406,
+  "received_at": "2026-11-29T19:41:05.342857+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "SqrCgdmWt",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.app import create_app",
+        "app = create_app()",
+        "",
+        "# Tester les routes",
+        "with app.test_client() as client:",
+        "    # Tester la page bibliothèque",
+        "    response = client.get('/library')",
+        "    print('GET /library:', response.status_code)",
+        "    ",
+        "    # Tester la route d édition (GET)",
+        "    response = client.get('/library/edit_song/105')",
+        "    print('GET /library/edit_song/105:', response.status_code)",
+        "    ",
+        "    # Tester la route de suppression",
+        "    response = client.post('/library/delete_song/106')",
+        "    print('POST /library/delete_song/106:', response.status_code)",
+        "    print('Response:', response.get_json())",
+        "\""
+      ]
+    }
+  }
+}

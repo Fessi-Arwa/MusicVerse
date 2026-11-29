@@ -1,0 +1,40 @@
+{
+  "seq": 211,
+  "received_at": "2026-11-29T18:53:12.823534+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ine6LX7Vu",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Vérification 4: Tests utiles ===\" && echo \"Test: Charger le JSON\" && python -c \"import json; songs = json.load(open('musicverse/data/demo_songs.json')); print(f'OK: {len(songs)} chansons chargées')\" && echo \"Test: Initialiser la DB\" && python -c \"from musicverse.core.database import init_db; init_db(); print('OK: DB initialisée')\" && echo \"Test: CLI list\" && python -m musicverse.cli list 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print(f'OK: {len(data)} chansons via CLI')\" && echo \"Test: Stats\" && python -m musicverse.cli stats 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print('OK: Stats récupérées')\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Vérification 4: Tests utiles ===\" && echo \"Test: Charger le JSON\" && python -c \"import json; songs = json.load(open('musicverse/data/demo_songs.json')); print(f'OK: {len(songs)} chansons chargées')\" && echo \"Test: Initialiser la DB\" && python -c \"from musicverse.core.database import init_db; init_db(); print('OK: DB initialisée')\" && echo \"Test: CLI list\" && python -m musicverse.cli list 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print(f'OK: {len(data)} chansons via CLI')\" && echo \"Test: Stats\" && python -m musicverse.cli stats 2>&1 | python -c \"import json, sys; data = json.load(sys.stdin); print('OK: Stats récupérées')\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "=== Vérification 4: Tests utiles ===",
+        "Test: Charger le JSON",
+        "OK: 20 chansons charg�es\r",
+        "Test: Initialiser la DB",
+        "OK: DB initialis�e\r",
+        "Test: CLI list",
+        "OK: 20 chansons via CLI\r",
+        "Test: Stats",
+        "OK: Stats r�cup�r�es\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

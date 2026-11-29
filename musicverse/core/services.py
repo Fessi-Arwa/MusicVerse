@@ -20,6 +20,9 @@ from .repository import (
     update_song_ecoutes,
     get_songs_by_mood,
     get_stats,
+    create_song as repo_create_song,
+    update_song as repo_update_song,
+    delete_song as repo_delete_song,
     set_song_audio_file as repo_set_song_audio_file,
     set_song_cover_file as repo_set_song_cover_file,
     set_song_lyrics as repo_set_song_lyrics,
@@ -198,3 +201,106 @@ def save_song_lyrics(song_id: int, lyrics: str) -> None:
     if len(lyrics) > 20000:
         raise ValueError("Les paroles ne peuvent pas dépasser 20 000 caractères.")
     repo_set_song_lyrics(song_id, lyrics)
+
+
+def create_song(titre: str, artiste: str, album: str, duree: int, annee: int, genre: str, humeur: str) -> Song:
+    """Create a new song with validation.
+    
+    Args:
+        titre: Song title (required, non-empty)
+        artiste: Artist name (required, non-empty)
+        album: Album name (optional)
+        duree: Duration in seconds (required, positive integer)
+        annee: Year (required, positive integer)
+        genre: Genre (required, non-empty)
+        humeur: Mood (required, non-empty)
+    
+    Returns:
+        The created Song object with auto-generated ID.
+    
+    Raises:
+        ValueError: If required fields are missing or invalid.
+    """
+    # Validate required fields
+    if not titre or not titre.strip():
+        raise ValueError("Le titre est obligatoire")
+    if not artiste or not artiste.strip():
+        raise ValueError("L'artiste est obligatoire")
+    if not genre or not genre.strip():
+        raise ValueError("Le genre est obligatoire")
+    if not humeur or not humeur.strip():
+        raise ValueError("L'humeur est obligatoire")
+    
+    # Validate numbers
+    if not isinstance(duree, int) or duree <= 0:
+        raise ValueError("La durée doit être un nombre entier positif")
+    if not isinstance(annee, int) or annee <= 0:
+        raise ValueError("L'année doit être un nombre entier positif")
+    
+    # Create the song
+    return repo_create_song(titre, artiste, album, duree, annee, genre, humeur)
+
+
+def update_song(song_id: int, titre: str, artiste: str, album: str, duree: int, annee: int, genre: str, humeur: str) -> Song:
+    """Update an existing song with validation.
+    
+    Args:
+        song_id: ID of the song to update.
+        titre: Song title (required, non-empty)
+        artiste: Artist name (required, non-empty)
+        album: Album name (optional)
+        duree: Duration in seconds (required, positive integer)
+        annee: Year (required, positive integer)
+        genre: Genre (required, non-empty)
+        humeur: Mood (required, non-empty)
+    
+    Returns:
+        The updated Song object.
+    
+    Raises:
+        ValueError: If required fields are missing or invalid, or if song does not exist.
+    """
+    # Validate song exists
+    existing_song = get_song_by_id(song_id)
+    if existing_song is None:
+        raise ValueError(f"La chanson avec l'ID {song_id} n'existe pas")
+    
+    # Validate required fields
+    if not titre or not titre.strip():
+        raise ValueError("Le titre est obligatoire")
+    if not artiste or not artiste.strip():
+        raise ValueError("L'artiste est obligatoire")
+    if not genre or not genre.strip():
+        raise ValueError("Le genre est obligatoire")
+    if not humeur or not humeur.strip():
+        raise ValueError("L'humeur est obligatoire")
+    
+    # Validate numbers
+    if not isinstance(duree, int) or duree <= 0:
+        raise ValueError("La durée doit être un nombre entier positif")
+    if not isinstance(annee, int) or annee <= 0:
+        raise ValueError("L'année doit être un nombre entier positif")
+    
+    # Update the song
+    updated_song = repo_update_song(song_id, titre, artiste, album, duree, annee, genre, humeur)
+    if updated_song is None:
+        raise ValueError(f"La chanson avec l'ID {song_id} n'existe pas")
+    return updated_song
+
+
+def delete_song(song_id: int) -> None:
+    """Delete a song from the database.
+    
+    Args:
+        song_id: ID of the song to delete.
+    
+    Raises:
+        ValueError: If song does not exist.
+    """
+    # Validate song exists
+    if get_song_by_id(song_id) is None:
+        raise ValueError(f"La chanson avec l'ID {song_id} n'existe pas")
+    
+    # Delete the song (cascade will remove from playlist_songs)
+    if not repo_delete_song(song_id):
+        raise ValueError(f"Impossible de supprimer la chanson avec l'ID {song_id}")

@@ -1,0 +1,46 @@
+{
+  "seq": 441,
+  "received_at": "2026-11-29T19:42:22.835207+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\dac23158-f9ec-d312-9c0c-5ecb4121adba",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "dyJ72Utf9",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Résumé final des modifications ===\" && echo \"\" && echo \"Fichiers modifiés:\" && git diff --stat HEAD"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && echo \"=== Résumé final des modifications ===\" && echo \"\" && echo \"Fichiers modifiés:\" && git diff --stat HEAD",
+      "returncode": 0,
+      "stderr": [
+        "warning: in the working copy of 'musicverse/data/demo_songs.json', LF will be replaced by CRLF the next time Git touches it",
+        ""
+      ],
+      "stdout": [
+        "=== Résumé final des modifications ===",
+        "",
+        "Fichiers modifiés:",
+        " README.md                             | 235 ++++++++++++++++++++++++++++++++",
+        " musicverse/app/__init__.py            |   1 +",
+        " musicverse/app/routes.py              | 165 ++++++++++++++++++++++",
+        " musicverse/app/static/css/library.css | 248 ++++++++++++++++++++++++++++++++++",
+        " musicverse/app/templates/library.html | 193 +++++++++++++++++++++++++-",
+        " musicverse/core/repository.py         | 115 ++++++++++++++++",
+        " musicverse/core/services.py           | 106 +++++++++++++++",
+        " musicverse/data/demo_songs.json       |  22 +--",
+        " 8 files changed, 1073 insertions(+), 12 deletions(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
