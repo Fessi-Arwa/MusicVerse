@@ -1,0 +1,32 @@
+{
+  "seq": 81,
+  "received_at": "2026-11-28T09:49:11.969639+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "LRT8RGuee",
+    "tool_input": {
+      "file_path": "musicverse/app/static/css/library.css",
+      "old_string": [
+        ".favorite-button.favorite { color: #ed8bfa; filter: drop-shadow(0 0 7px rgba(232,121,249,.42)); }",
+        ".favorite-button.favorite svg { fill: rgba(232,121,249,.22); }",
+        ".favorite-button:active { animation: favorite-pop .28s ease; }"
+      ],
+      "new_string": [
+        ".favorite-button.favorite { color: #ed8bfa; filter: drop-shadow(0 0 7px rgba(232,121,249,.42)); }",
+        ".favorite-button.favorite svg { fill: rgba(232,121,249,.22); }",
+        ".favorite-button:active { animation: favorite-pop .28s ease; }",
+        ".favorite-button.favorite:active {",
+        "    filter: drop-shadow(0 0 12px rgba(232,121,249,.62));",
+        "    transform: scale(1.15);",
+        "}"
+      ],
+      "replace_all": false
+    }
+  }
+}

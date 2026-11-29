@@ -1,0 +1,40 @@
+{
+  "seq": 206,
+  "received_at": "2026-11-28T11:37:43.960916+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "ORRrH6EiO",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_audio_dock.html",
+      "old_string": [
+        "        <p class=\"player-credit\">Pochettes et paroles ajoutées depuis tes fichiers ou par toi.</p>",
+        "    </aside>",
+        "</div>"
+      ],
+      "new_string": [
+        "        <p class=\"player-credit\">Pochettes et paroles ajoutées depuis tes fichiers ou par toi.</p>",
+        "    </aside>",
+        "    ",
+        "    <!-- Mini Player - Barre flottante réduites -->",
+        "    <div class=\"mini-player\" id=\"mini-player\" hidden role=\"region\" aria-label=\"Lecteur audio réduit\">",
+        "        <button class=\"mini-player-expand\" id=\"mini-player-expand\" type=\"button\" aria-label=\"Agrandir le lecteur\">",
+        "            <span class=\"mini-player-icon\">▶</span>",
+        "        </button>",
+        "        <div class=\"mini-player-info\">",
+        "            <span class=\"mini-player-title\" id=\"mini-player-title\">Aucun morceau</span>",
+        "            <span class=\"mini-player-artist\" id=\"mini-player-artist\"></span>",
+        "        </div>",
+        "        <audio id=\"mini-player-audio\" controls preload=\"none\" hidden></audio>",
+        "    </div>",
+        "</div>"
+      ],
+      "replace_all": false
+    }
+  }
+}

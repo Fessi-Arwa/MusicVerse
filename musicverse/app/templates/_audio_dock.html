@@ -5,7 +5,10 @@
                 <p class="eyebrow"><span class="eyebrow-dot"></span> En lecture</p>
                 <p class="player-panel-label">Ton MusicVerse</p>
             </div>
-            <button class="player-close" id="player-close" type="button" aria-label="Fermer le lecteur">×</button>
+            <div class="player-header-controls">
+                <button class="player-minimize" id="player-minimize" type="button" aria-label="Réduire le lecteur">−</button>
+                <button class="player-close" id="player-close" type="button" aria-label="Fermer le lecteur">×</button>
+            </div>
         </div>
 
         <div class="player-cover-wrap">
@@ -56,4 +59,18 @@
         </section>
         <p class="player-credit">Pochettes et paroles ajoutées depuis tes fichiers ou par toi.</p>
     </aside>
+
+</div>
+
+<div class="player-mini-player" id="mini-player" hidden role="region" aria-label="Lecteur audio réduit">
+    <button class="mini-player-toggle" id="mini-player-toggle" type="button" aria-label="Lecture/Pause">
+        <span class="mini-player-icon" id="mini-player-icon">▶</span>
+    </button>
+    <div class="mini-player-info">
+        <span class="mini-player-title" id="mini-player-title">Aucun morceau</span>
+        <span class="mini-player-artist" id="mini-player-artist"></span>
+    </div>
+    <button class="mini-player-expand" id="mini-player-expand" type="button" aria-label="Agrandir le lecteur">
+        <span aria-hidden="true">↗</span>
+    </button>
 </div>

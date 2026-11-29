@@ -1,0 +1,36 @@
+{
+  "seq": 52,
+  "received_at": "2026-11-28T09:47:42.045246+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "TmGNQ53Ta",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "old_string": [
+        "        </section>",
+        "        <p class=\"footer-note\">MusicVerse · écoute tes envies, organise ton monde.</p>",
+        "    </main>"
+      ],
+      "new_string": [
+        "        </section>",
+        "        <p class=\"footer-note scroll-animate\">MusicVerse · écoute tes envies, organise ton monde.</p>",
+        "    </main>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

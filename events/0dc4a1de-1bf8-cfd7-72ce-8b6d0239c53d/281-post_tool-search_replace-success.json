@@ -1,0 +1,50 @@
+{
+  "seq": 281,
+  "received_at": "2026-11-28T11:50:49.199084+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "369H75CMN",
+    "tool_input": {
+      "file_path": "musicverse/app/static/js/player.js",
+      "old_string": [
+        "    // Mini player expand handler",
+        "    if (miniPlayerExpand) {",
+        "        miniPlayerExpand.addEventListener('click', restorePanel);",
+        "    }"
+      ],
+      "new_string": [
+        "    // Mini player expand handler",
+        "    if (miniPlayerExpand) {",
+        "        miniPlayerExpand.addEventListener('click', restorePanel);",
+        "    }",
+        "    ",
+        "    // Mini player toggle play/pause handler",
+        "    if (miniPlayerToggle) {",
+        "        miniPlayerToggle.addEventListener('click', (event) => {",
+        "            event.stopPropagation();",
+        "            if (player.paused) {",
+        "                player.play().catch(e => console.info('Play blocked:', e));",
+        "            } else {",
+        "                player.pause();",
+        "            }",
+        "        });",
+        "    }"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\static\\js\\player.js",
+      "lines_changed": 16,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

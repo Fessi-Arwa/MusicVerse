@@ -1,0 +1,18 @@
+{
+  "seq": 1,
+  "received_at": "2026-11-28T09:43:58.139065+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HzZPxzjRv",
+    "tool_input": {
+      "timeout": 30,
+      "command": "find musicverse/app -type f \\( -name \"*.html\" -o -name \"*.css\" -o -name \"*.js\" -o -name \"*.jinja2\" -o -name \"*.jpeg\" -o -name \"*.jpg\" -o -name \"*.png\" -o -name \"*.svg\" \\) | head -50"
+    }
+  }
+}

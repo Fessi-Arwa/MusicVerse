@@ -1,0 +1,40 @@
+{
+  "seq": 225,
+  "received_at": "2026-11-28T11:41:55.168569+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "JC3Nmlo9t",
+    "tool_input": {
+      "timeout": 30,
+      "command": "cd /c/Users/MSI/MusicVerse && tail -3 musicverse/app/static/css/library.css | od -c | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && tail -3 musicverse/app/static/css/library.css | od -c | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "0000000   @   m   e   d   i   a       (   p   r   e   f   e   r   s   -",
+        "0000020   r   e   d   u   c   e   d   -   m   o   t   i   o   n   :    ",
+        "0000040   r   e   d   u   c   e   )       {  \\r  \\n                   *",
+        "0000060   ,       *   :   :   b   e   f   o   r   e   ,       *   :   :",
+        "0000100   a   f   t   e   r       {       s   c   r   o   l   l   -   b",
+        "0000120   e   h   a   v   i   o   r   :       a   u   t   o       !   i",
+        "0000140   m   p   o   r   t   a   n   t   ;       a   n   i   m   a   t",
+        "0000160   i   o   n   -   d   u   r   a   t   i   o   n   :       .   0",
+        "0000200   1   m   s       !   i   m   p   o   r   t   a   n   t   ;    ",
+        "0000220   a   n   i   m   a   t   i   o   n   -   i   t   e   r   a   t",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

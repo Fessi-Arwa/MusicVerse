@@ -1,0 +1,40 @@
+<div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+<aside class="sidebar" id="dashboard-sidebar" aria-label="Navigation principale">
+    <a href="{{ url_for('home') }}" class="dashboard-brand" aria-label="MusicVerse, accueil">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>Music<span class="brand-accent">Verse</span></span>
+    </a>
+
+    <nav class="sidebar-nav">
+        <a href="{{ url_for('home') }}" class="sidebar-link {% if active_page == 'home' %}active{% endif %}" {% if active_page == 'home' %}aria-current="page"{% endif %}><span aria-hidden="true">⌂</span>Accueil</a>
+        <a href="{{ url_for('library.library') }}" class="sidebar-link {% if active_page == 'library' %}active{% endif %}" {% if active_page == 'library' %}aria-current="page"{% endif %}><span aria-hidden="true">▤</span>Ma bibliothèque</a>
+        <a href="{{ url_for('playlists.list_playlists') }}" class="sidebar-link {% if active_page == 'playlists' %}active{% endif %}" {% if active_page == 'playlists' %}aria-current="page"{% endif %}><span aria-hidden="true">♫</span>Playlists</a>
+        <a href="{{ url_for('library.library') }}" class="sidebar-link"><span aria-hidden="true">⌕</span>Explorer</a>
+    </nav>
+
+    <section class="sidebar-promo" aria-label="Créer un mix">
+        <span class="promo-kicker">TON PROCHAIN MIX</span>
+        <h2>Une humeur, une playlist.</h2>
+        <p>Choisis ton ambiance et retrouve les titres qui vont avec.</p>
+        <a href="{{ url_for('playlists.list_playlists') }}" class="sidebar-promo-link">Créer un mix <span aria-hidden="true">→</span></a>
+    </section>
+
+    <div class="sidebar-bottom">
+        {% if featured_song is defined and featured_song %}
+        <div class="mini-player">
+            <div class="mini-player-art" aria-hidden="true">♫</div>
+            <div class="mini-player-copy"><strong>{{ featured_song.titre }}</strong><span>{{ featured_song.artiste }}</span></div>
+            <button type="button" class="mini-play play-track-button"
+                data-song-id="{{ featured_song.id }}"
+                data-audio-url="{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}"
+                data-cover-url="{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}"
+                data-lyrics-url="{{ url_for('library.update_song_lyrics', song_id=featured_song.id) }}"
+                data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}"
+                data-title="{{ featured_song.titre }}" data-artist="{{ featured_song.artiste }}"
+                data-album="{{ featured_song.album or '' }}" data-lyrics="{{ featured_song.lyrics or '' }}"
+                aria-label="Écouter {{ featured_song.titre }}">▶</button>
+        </div>
+        {% endif %}
+        <div class="profile-line"><span class="profile-avatar">I</span><span><strong>Ibtihel</strong><small>{% if songs is defined and favorites is defined %}{{ songs|length }} titres · {{ favorites|length }} favoris{% else %}Ton univers musical{% endif %}</small></span></div>
+    </div>
+</aside>

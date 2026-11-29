@@ -1,0 +1,12 @@
+{
+  "seq": 87,
+  "received_at": "2026-11-28T09:49:31.089937+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent"
+  }
+}

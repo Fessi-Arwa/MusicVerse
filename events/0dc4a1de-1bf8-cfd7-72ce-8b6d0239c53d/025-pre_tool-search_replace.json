@@ -1,0 +1,62 @@
+{
+  "seq": 25,
+  "received_at": "2026-11-28T09:45:20.440532+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "7K59rlu3c",
+    "tool_input": {
+      "file_path": "musicverse/app/static/css/library.css",
+      "old_string": [
+        "body {",
+        "    min-height: 100vh;",
+        "    margin: 0;",
+        "    color: var(--text);",
+        "    background:",
+        "        radial-gradient(ellipse at 12% 8%, rgba(107, 55, 157, .18), transparent 32rem),",
+        "        radial-gradient(ellipse at 88% 38%, rgba(73, 41, 127, .13), transparent 35rem),",
+        "        linear-gradient(145deg, #09070d 0%, #0d0913 52%, #08070c 100%);",
+        "    line-height: 1.55;",
+        "}"
+      ],
+      "new_string": [
+        "body {",
+        "    min-height: 100vh;",
+        "    margin: 0;",
+        "    color: var(--text);",
+        "    background:",
+        "        radial-gradient(ellipse at 12% 8%, rgba(107, 55, 157, .18), transparent 32rem),",
+        "        radial-gradient(ellipse at 88% 38%, rgba(73, 41, 127, .13), transparent 35rem),",
+        "        linear-gradient(145deg, #09070d 0%, #0d0913 52%, #08070c 100%);",
+        "    line-height: 1.55;",
+        "    position: relative;",
+        "    overflow-x: hidden;",
+        "}",
+        "",
+        "body::after {",
+        "    position: fixed;",
+        "    z-index: -1;",
+        "    top: 20%;",
+        "    left: 5%;",
+        "    width: 400px;",
+        "    height: 400px;",
+        "    content: '';",
+        "    border-radius: 45% 55% 60% 40% / 40% 50% 50% 60%;",
+        "    background: radial-gradient(circle at 30% 30%, ",
+        "        rgba(147, 51, 234, .08) 0%, ",
+        "        rgba(74, 47, 226, .06) 40%, ",
+        "        transparent 70%);",
+        "    filter: blur(60px);",
+        "    animation: morph-shape 20s ease-in-out infinite, float-subtle 12s ease-in-out infinite alternate;",
+        "    pointer-events: none;",
+        "}"
+      ],
+      "replace_all": false
+    }
+  }
+}

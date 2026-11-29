@@ -1,0 +1,40 @@
+{
+  "seq": 321,
+  "received_at": "2026-11-28T11:53:21.131208+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "SmsFH5VBx",
+    "tool_input": {
+      "timeout": 30,
+      "command": "cd /c/Users/MSI/MusicVerse && tail -10 musicverse/app/static/css/library.css"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && tail -10 musicverse/app/static/css/library.css",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "    color: var(--muted);",
+        "    font-size: 12px;",
+        "    white-space: nowrap;",
+        "    overflow: hidden;",
+        "    text-overflow: ellipsis;",
+        "}",
+        "",
+        "@media (prefers-reduced-motion: reduce) {",
+        "    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }",
+        "}",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

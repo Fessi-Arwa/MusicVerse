@@ -1,0 +1,42 @@
+{
+  "seq": 396,
+  "received_at": "2026-11-28T12:03:38.140292+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "xHvRHybDM",
+    "tool_input": {
+      "file_path": "musicverse/core/services.py",
+      "old_string": [
+        "def save_song_lyrics(song_id: int, lyrics: str) -> None:",
+        "    \"\"\"Save user-provided lyrics for an existing song.\"\"\"",
+        "    if get_song_by_id(song_id) is None:",
+        "        raise ValueError(f\"Song with ID {song_id} not found\")",
+        "    if len(lyrics) > 20000:",
+        "        raise ValueError(\"Les paroles ne peuvent pas dépasser 20 000 caractères.\")",
+        "    repo_set_song_lyrics(song_id, lyrics)"
+      ],
+      "new_string": [
+        "def save_song_lyrics(song_id: int, lyrics: str) -> None:",
+        "    \"\"\"Save user-provided lyrics for an existing song.\"\"\"",
+        "    if get_song_by_id(song_id) is None:",
+        "        raise ValueError(f\"Song with ID {song_id} not found\")",
+        "    if len(lyrics) > 20000:",
+        "        raise ValueError(\"Les paroles ne peuvent pas dépasser 20 000 caractères.\")",
+        "    repo_set_song_lyrics(song_id, lyrics)",
+        "",
+        "",
+        "def get_total_listens() -> int:",
+        "    \"\"\"Get the total number of écoutes across all songs.\"\"\"",
+        "    all_songs = repo_get_all_songs()",
+        "    return sum(song.ecoutes for song in all_songs)"
+      ],
+      "replace_all": false
+    }
+  }
+}

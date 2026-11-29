@@ -1,0 +1,69 @@
+{
+  "seq": 385,
+  "received_at": "2026-11-28T12:02:57.962998+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "9ZFUvlbM1",
+    "tool_input": {
+      "file_path": "musicverse/app/routes.py",
+      "old_string": [
+        "from flask import (",
+        "    Blueprint, abort, flash, jsonify, redirect, render_template, request,",
+        "    send_from_directory, url_for,",
+        ")",
+        "from ..core.database import REPO_ROOT",
+        "from ..core.services import (",
+        "    attach_song_cover,",
+        "    attach_song_audio,",
+        "    get_all_songs_service,",
+        "    get_song_by_id,",
+        "    search_songs,",
+        "    toggle_favorite,",
+        "    get_all_playlists_service,",
+        "    create_playlist_by_mood,",
+        "    get_playlist_by_id,",
+        "    get_playlist_songs,",
+        "    get_unique_moods_service,",
+        "    save_song_lyrics,",
+        ")"
+      ],
+      "new_string": [
+        "from flask import (",
+        "    Blueprint, abort, flash, jsonify, redirect, render_template, request,",
+        "    send_from_directory, url_for,",
+        ")",
+        "from ..core.database import REPO_ROOT",
+        "from ..core.services import (",
+        "    attach_song_cover,",
+        "    attach_song_audio,",
+        "    get_all_songs_service,",
+        "    get_song_by_id,",
+        "    search_songs,",
+        "    toggle_favorite,",
+        "    get_all_playlists_service,",
+        "    create_playlist_by_mood,",
+        "    get_playlist_by_id,",
+        "    get_playlist_songs,",
+        "    get_unique_moods_service,",
+        "    save_song_lyrics,",
+        "    get_total_listens,",
+        ")"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "lines_changed": 20,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

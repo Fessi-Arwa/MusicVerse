@@ -1,0 +1,46 @@
+{
+  "seq": 43,
+  "received_at": "2026-11-28T09:46:56.860801+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "9wzy4GFfn",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/playlists.html",
+      "old_string": [
+        "    <main class=\"page-shell\">",
+        "        <section class=\"hero-panel\">",
+        "            <div class=\"hero-copy\">",
+        "                <p class=\"eyebrow\"><span class=\"eyebrow-dot\"></span> Curated by your mood</p>",
+        "                <h1 class=\"hero-title\">Des playlists à <span class=\"gradient-text\">ton image.</span></h1>",
+        "                <p class=\"hero-description\">Compose une ambiance en un instant et retrouve ici tes collections préférées.</p>",
+        "            </div>",
+        "            <div class=\"hero-art\" aria-hidden=\"true\">",
+        "                <span class=\"orb\"></span>",
+        "                <span class=\"equalizer\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>",
+        "            </div>",
+        "        </section>"
+      ],
+      "new_string": [
+        "    <main class=\"page-shell\">",
+        "        <section class=\"hero-panel scroll-animate-down\">",
+        "            <div class=\"hero-copy\">",
+        "                <p class=\"eyebrow\"><span class=\"eyebrow-dot\"></span> Curated by your mood</p>",
+        "                <h1 class=\"hero-title\">Des playlists à <span class=\"gradient-text\">ton image.</span></h1>",
+        "                <p class=\"hero-description\">Compose une ambiance en un instant et retrouve ici tes collections préférées.</p>",
+        "            </div>",
+        "            <div class=\"hero-art\" aria-hidden=\"true\">",
+        "                <span class=\"orb\"></span>",
+        "                <span class=\"equalizer\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>",
+        "            </div>",
+        "        </section>"
+      ],
+      "replace_all": false
+    }
+  }
+}

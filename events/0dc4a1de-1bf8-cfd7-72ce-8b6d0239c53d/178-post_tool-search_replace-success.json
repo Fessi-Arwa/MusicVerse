@@ -1,0 +1,46 @@
+{
+  "seq": 178,
+  "received_at": "2026-11-28T11:19:57.248788+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "5GZJjPPJ9",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "old_string": [
+        "    <main class=\"page-shell\">\r",
+        "        <section class=\"hero-panel\">\r",
+        "            <div class=\"hero-copy\">\r",
+        "                <p class=\"eyebrow\"><span class=\"eyebrow-dot\"></span> Your personal music universe</p>\r",
+        "                <h1 class=\"hero-title\">Redécouvre <span class=\"gradient-text\">ton univers.</span></h1>\r",
+        "                <p class=\"hero-description\">Toutes tes chansons, tes humeurs et tes favoris réunis dans un espace qui t’appartient.</p>\r",
+        "            </div>\r",
+        "            <div class=\"hero-art\" aria-hidden=\"true\">\r",
+        "                <span class=\"orb\"></span>\r",
+        "                <span class=\"equalizer\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>\r",
+        "            </div>\r",
+        "        </section>\r",
+        "\r",
+        "        <section class=\"section-heading\">"
+      ],
+      "new_string": [
+        "    <main class=\"page-shell\">\r",
+        "        <section class=\"section-heading\" style=\"margin-top: 0;\">"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "lines_changed": 14,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

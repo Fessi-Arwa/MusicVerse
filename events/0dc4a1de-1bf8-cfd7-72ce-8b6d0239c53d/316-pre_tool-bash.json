@@ -1,0 +1,48 @@
+{
+  "seq": 316,
+  "received_at": "2026-11-28T11:53:07.266934+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "uIq1pTcTJ",
+    "tool_input": {
+      "timeout": 30,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && cat > /tmp/miniplayer_responsive.txt << 'EOF'",
+        "",
+        "/* Mini Player - Responsive */",
+        "@media (max-width: 600px) {",
+        "    .mini-player {",
+        "        bottom: 12px;",
+        "        min-width: 240px;",
+        "        max-width: calc(100% - 24px);",
+        "        padding: 8px 12px;",
+        "    }",
+        "    .mini-player-toggle { ",
+        "        width: 36px; ",
+        "        height: 36px; ",
+        "        font-size: 14px;",
+        "    }",
+        "    .mini-player-expand { ",
+        "        width: 32px; ",
+        "        height: 32px; ",
+        "        font-size: 14px;",
+        "    }",
+        "    .mini-player-title {",
+        "        font-size: 13px;",
+        "    }",
+        "    .mini-player-artist {",
+        "        font-size: 11px;",
+        "    }",
+        "}",
+        "EOF",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seq": 282,
+  "received_at": "2026-11-28T11:50:53.946792+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "TEuGMl8LQ",
+    "tool_input": {
+      "file_path": "musicverse/app/static/js/player.js",
+      "old_string": [
+        "    const restorePanel = () => {",
+        "        isMinimized = false;",
+        "        panel.hidden = false;",
+        "        if (miniPlayer) miniPlayer.hidden = true;",
+        "        overlay.style.pointerEvents = 'auto';",
+        "        panel.focus();",
+        "    };"
+      ],
+      "new_string": [
+        "    const restorePanel = () => {",
+        "        isMinimized = false;",
+        "        panel.hidden = false;",
+        "        if (miniPlayer) miniPlayer.hidden = true;",
+        "        overlay.style.pointerEvents = 'auto';",
+        "        panel.focus();",
+        "    };",
+        "",
+        "    // Update mini player play/pause icon based on player state",
+        "    const updateMiniPlayerIcon = () => {",
+        "        if (miniPlayerIcon) {",
+        "            miniPlayerIcon.textContent = player.paused ? '▶' : '⏸';",
+        "        }",
+        "    };"
+      ],
+      "replace_all": false
+    }
+  }
+}

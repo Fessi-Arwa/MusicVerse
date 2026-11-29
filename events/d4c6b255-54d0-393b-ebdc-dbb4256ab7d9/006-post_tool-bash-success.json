@@ -1,0 +1,38 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-29T18:49:49.267227+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "66hnBV5SX",
+    "tool_input": {
+      "command": "ls -la musicverse/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la musicverse/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 16",
+        "drwxr-xr-x 1 MSI 197121 0 Nov 22 22:34 .",
+        "drwxr-xr-x 1 MSI 197121 0 Nov 28 12:40 ..",
+        "-rw-r--r-- 1 MSI 197121 0 Nov 22 22:29 __init__.py",
+        "drwxr-xr-x 1 MSI 197121 0 Nov 22 22:34 __pycache__",
+        "drwxr-xr-x 1 MSI 197121 0 Nov 28 13:03 app",
+        "drwxr-xr-x 1 MSI 197121 0 Nov 22 22:43 cli",
+        "drwxr-xr-x 1 MSI 197121 0 Nov 28 13:03 core",
+        "drwxr-xr-x 1 MSI 197121 0 Nov 22 22:30 data",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

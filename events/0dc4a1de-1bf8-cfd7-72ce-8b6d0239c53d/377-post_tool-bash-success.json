@@ -1,0 +1,34 @@
+{
+  "seq": 377,
+  "received_at": "2026-11-28T12:02:16.934274+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cu6gVLGqK",
+    "tool_input": {
+      "command": "find musicverse -name \"*.py\" -type f | grep -E \"(routes|app|__init__|views)\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find musicverse -name \"*.py\" -type f | grep -E \"(routes|app|__init__|views)\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "musicverse/app/routes.py",
+        "musicverse/app/__init__.py",
+        "musicverse/cli/__init__.py",
+        "musicverse/core/__init__.py",
+        "musicverse/__init__.py",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

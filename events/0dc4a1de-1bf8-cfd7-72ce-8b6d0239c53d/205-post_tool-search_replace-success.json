@@ -1,0 +1,51 @@
+{
+  "seq": 205,
+  "received_at": "2026-11-28T11:37:39.155314+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "HuXr3T5HY",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_audio_dock.html",
+      "old_string": [
+        "<div class=\"player-overlay\" id=\"player-overlay\" hidden>",
+        "    <aside class=\"player-panel\" id=\"audio-dock\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"player-title\" tabindex=\"-1\">",
+        "        <div class=\"player-panel-header\">",
+        "            <div>",
+        "                <p class=\"eyebrow\"><span class=\"eyebrow-dot\"></span> En lecture</p>",
+        "                <p class=\"player-panel-label\">Ton MusicVerse</p>",
+        "            </div>",
+        "            <button class=\"player-close\" id=\"player-close\" type=\"button\" aria-label=\"Fermer le lecteur\">×</button>",
+        "        </div>"
+      ],
+      "new_string": [
+        "<div class=\"player-overlay\" id=\"player-overlay\" hidden>",
+        "    <aside class=\"player-panel\" id=\"audio-dock\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"player-title\" tabindex=\"-1\">",
+        "        <div class=\"player-panel-header\">",
+        "            <div>",
+        "                <p class=\"eyebrow\"><span class=\"eyebrow-dot\"></span> En lecture</p>",
+        "                <p class=\"player-panel-label\">Ton MusicVerse</p>",
+        "            </div>",
+        "            <div class=\"player-header-controls\">",
+        "                <button class=\"player-minimize\" id=\"player-minimize\" type=\"button\" aria-label=\"Réduire le lecteur\">−</button>",
+        "                <button class=\"player-close\" id=\"player-close\" type=\"button\" aria-label=\"Fermer le lecteur\">×</button>",
+        "            </div>",
+        "        </div>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_audio_dock.html",
+      "lines_changed": 12,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

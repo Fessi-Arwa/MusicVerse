@@ -1,0 +1,38 @@
+{
+  "seq": 139,
+  "received_at": "2026-11-28T11:17:46.562705+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "KJ795dD1s",
+    "tool_input": {
+      "file_path": "musicverse/app/static/css/navigation.css",
+      "old_string": [
+        ".musicverse-page .page-shell {",
+        "    width: min(1450px, calc(100% - 208px));",
+        "    max-width: none;",
+        "    margin: 0 0 0 208px;",
+        "    padding: 24px clamp(20px, 3vw, 42px) 70px;",
+        "}"
+      ],
+      "new_string": [
+        ".musicverse-page .page-shell {",
+        "    width: min(1450px, calc(100% - 208px));",
+        "    max-width: none;",
+        "    margin: 0 0 0 208px;",
+        "    padding: 24px clamp(20px, 3vw, 42px) 70px;",
+        "}",
+        "",
+        ".musicverse-page .page-shell.no-hero {",
+        "    padding-top: 16px;",
+        "}"
+      ],
+      "replace_all": false
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "seq": 229,
+  "received_at": "2026-11-28T11:42:05.205015+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "xTzBPz0qn",
+    "tool_input": {
+      "file_path": "musicverse/app/static/css/library.css",
+      "offset": 495
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    .song-table th, .song-table td { padding: 12px 11px; }\r",
+        "    .player-panel { padding: 20px 16px; }\r",
+        "    .player-cover-wrap { width: min(100%, 280px); margin-bottom: 18px; }\r",
+        "}\r",
+        "\r",
+        "@media (prefers-reduced-motion: reduce) {\r",
+        "    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }\r",
+        "}\r",
+        ""
+      ],
+      "file_size_bytes": 25117,
+      "lines_read": 8,
+      "offset": 495,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\static\\css\\library.css",
+      "returned_bytes": 412,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "seq": 98,
+  "received_at": "2026-11-28T09:59:10.239477+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "gWayQ2rS4",
+    "tool_input": {
+      "file_path": "MusicVerse/AGENTS.md"
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "File not found at: C:\\Users\\MSI\\MusicVerse\\musicverse\\AGENTS.md",
+    "tool_error": "File not found at: C:\\Users\\MSI\\MusicVerse\\musicverse\\AGENTS.md",
+    "duration_ms": 0
+  }
+}

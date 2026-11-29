@@ -6,8 +6,13 @@
     <meta name="theme-color" content="#09070d">
     <title>MusicVerse — {{ playlist.nom }}</title>
     <link rel="stylesheet" href="{{ url_for('library.static', filename='css/library.css') }}">
+    <link rel="stylesheet" href="{{ url_for('library.static', filename='css/navigation.css') }}">
 </head>
-<body>
+<body class="musicverse-page">
+    {% set active_page = 'playlists' %}
+    {% set page_title = playlist.nom %}
+    {% include "_sidebar.html" %}
+    {% include "_mobile_page_header.html" %}
     <header class="topbar">
         <div class="topbar-inner">
             <a href="{{ url_for('library.library') }}" class="brand" aria-label="MusicVerse, accueil">
@@ -114,5 +119,6 @@
     </script>
     {% include "_audio_dock.html" %}
     <script src="{{ url_for('library.static', filename='js/player.js') }}" defer></script>
+    <script src="{{ url_for('library.static', filename='js/dashboard.js') }}" defer></script>
 </body>
 </html>

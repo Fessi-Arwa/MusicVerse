@@ -1,0 +1,41 @@
+{
+  "seq": 62,
+  "received_at": "2026-11-28T09:48:19.880724+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "W5qch3V67",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/playlists.html",
+      "old_string": [
+        "        </div>",
+        "        <p class=\"footer-note scroll-animate\">Une humeur, une ambiance, ton MusicVerse.</p>",
+        "    </main>",
+        "</body>",
+        "</html>"
+      ],
+      "new_string": [
+        "        </div>",
+        "        <p class=\"footer-note scroll-animate\">Une humeur, une ambiance, ton MusicVerse.</p>",
+        "    </main>",
+        "    <script src=\"{{ url_for('library.static', filename='js/animations.js') }}\" defer></script>",
+        "</body>",
+        "</html>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\playlists.html",
+      "lines_changed": 6,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

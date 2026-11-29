@@ -18,20 +18,138 @@ document.addEventListener('DOMContentLoaded', () => {
     const lyricsEditToggle = document.getElementById('lyrics-edit-toggle');
     const closeButton = document.getElementById('player-close');
 
+    // Mini Player elements
+    const miniPlayer = document.getElementById('mini-player');
+    const miniPlayerExpand = document.getElementById('mini-player-expand');
+    const miniPlayerToggle = document.getElementById('mini-player-toggle');
+    const miniPlayerIcon = document.getElementById('mini-player-icon');
+    const miniPlayerTitle = document.getElementById('mini-player-title');
+    const miniPlayerArtist = document.getElementById('mini-player-artist');
+    const minimizeButton = document.getElementById('player-minimize');
+
     if (!overlay || !panel || !player) return;
 
     let lastPlayButton = null;
+    let isMinimized = false;
 
     const closePanel = () => {
         player.pause();
+        isMinimized = false;
+        panel.hidden = false;
+        panel.setAttribute('aria-modal', 'true');
+        overlay.classList.remove('is-minimized');
         overlay.hidden = true;
+        if (miniPlayer) miniPlayer.hidden = true;
+        sessionStorage.removeItem('musicverse-player-state');
         if (lastPlayButton) lastPlayButton.focus();
+    };
+
+    const minimizePanel = () => {
+        isMinimized = true;
+        panel.hidden = true;
+        if (miniPlayer) {
+            miniPlayer.hidden = false;
+            miniPlayerTitle.textContent = title.textContent;
+            miniPlayerArtist.textContent = artist.textContent || '';
+        }
+        updateMiniPlayerIcon();
+        overlay.classList.add('is-minimized');
+        panel.setAttribute('aria-modal', 'false');
+    };
+
+    const restorePanel = () => {
+        isMinimized = false;
+        overlay.hidden = false;
+        overlay.classList.remove('is-minimized');
+        panel.hidden = false;
+        panel.setAttribute('aria-modal', 'true');
+        if (miniPlayer) miniPlayer.hidden = true;
+        panel.focus();
+    };
+
+    // Update mini player play/pause icon based on player state
+    const updateMiniPlayerIcon = () => {
+        if (miniPlayerIcon) {
+            miniPlayerIcon.textContent = player.paused ? '▶' : '⏸';
+            if (miniPlayerToggle) {
+                miniPlayerToggle.setAttribute('aria-label', player.paused ? 'Reprendre la lecture' : 'Mettre la lecture en pause');
+            }
+        }
+    };
+
+    const persistPlayerState = () => {
+        if (!player.dataset.audioUrl) return;
+        const state = {
+            audioUrl: player.dataset.audioUrl,
+            currentTime: Number.isFinite(player.currentTime) ? player.currentTime : 0,
+            wasPlaying: !player.paused,
+            minimized: isMinimized,
+            title: title.textContent,
+            artist: artist.textContent,
+            album: album.textContent,
+            coverUrl: cover.hidden ? '' : cover.src,
+            lyrics: lyricsInput.value,
+            lyricsUrl: lyricsForm.action,
+            coverUploadUrl: coverForm.action,
+        };
+        sessionStorage.setItem('musicverse-player-state', JSON.stringify(state));
+    };
+
+    const restorePlayerState = () => {
+        let state;
+        try {
+            state = JSON.parse(sessionStorage.getItem('musicverse-player-state') || 'null');
+        } catch {
+            sessionStorage.removeItem('musicverse-player-state');
+            return;
+        }
+        if (!state || !state.audioUrl || new URL(state.audioUrl, location.href).origin !== location.origin) return;
+
+        title.textContent = state.title || '';
+        artist.textContent = state.artist || '';
+        album.textContent = state.album || '';
+        placeholderAlbum.textContent = state.album || 'Pochette à ajouter';
+        lyricsForm.action = state.lyricsUrl || '';
+        coverForm.action = state.coverUploadUrl || '';
+        lyricsInput.value = state.lyrics || '';
+        lyricsDisplay.textContent = lyricsInput.value;
+        lyricsDisplay.hidden = !lyricsInput.value;
+        lyricsEmpty.hidden = Boolean(lyricsInput.value);
+        lyricsEditToggle.textContent = lyricsInput.value ? 'Modifier' : 'Ajouter';
+        if (state.coverUrl) {
+            cover.src = state.coverUrl;
+            cover.hidden = false;
+            coverPlaceholder.hidden = true;
+        } else {
+            cover.removeAttribute('src');
+            cover.hidden = true;
+            coverPlaceholder.hidden = false;
+        }
+
+        player.dataset.audioUrl = state.audioUrl;
+        player.addEventListener('loadedmetadata', () => {
+            if (Number.isFinite(state.currentTime) && state.currentTime > 0) {
+                player.currentTime = Math.min(state.currentTime, player.duration || state.currentTime);
+            }
+            if (state.wasPlaying) player.play().catch(() => {});
+        }, { once: true });
+        player.src = state.audioUrl;
+        player.load();
+        overlay.hidden = false;
+        if (state.minimized) minimizePanel();
+        updateMiniPlayerIcon();
     };
 
     document.querySelectorAll('.play-track-button').forEach(button => {
         button.addEventListener('click', async () => {
             lastPlayButton = button;
-            overlay.hidden = false;
+            // Si on est minimisé, restaurer le panneau complet
+            if (isMinimized) {
+                restorePanel();
+            } else {
+                overlay.hidden = false;
+                panel.setAttribute('aria-modal', 'true');
+            }
             panel.focus();
             title.textContent = button.dataset.title;
             artist.textContent = button.dataset.artist;
@@ -68,6 +186,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 player.src = nextUrl;
                 player.load();
             }
+            persistPlayerState();
 
             try {
                 await player.play();
@@ -79,11 +198,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     closeButton.addEventListener('click', closePanel);
+
+    // Minimize button handler
+    if (minimizeButton) {
+        minimizeButton.addEventListener('click', minimizePanel);
+    }
+
+    // Listen for play/pause events to update mini player icon
+    player.addEventListener('play', updateMiniPlayerIcon);
+    player.addEventListener('pause', updateMiniPlayerIcon);
+    player.addEventListener('timeupdate', persistPlayerState);
+    player.addEventListener('play', persistPlayerState);
+    player.addEventListener('pause', persistPlayerState);
+    window.addEventListener('pagehide', persistPlayerState);
+
+    // Mini player expand handler
+    if (miniPlayerExpand) {
+        miniPlayerExpand.addEventListener('click', restorePanel);
+    }
+
+    // Mini player toggle play/pause handler
+    if (miniPlayerToggle) {
+        miniPlayerToggle.addEventListener('click', (event) => {
+            event.stopPropagation();
+            if (player.paused) {
+                player.play().catch(e => console.info('Play blocked:', e));
+            } else {
+                player.pause();
+            }
+        });
+    }
+
     overlay.addEventListener('click', event => {
         if (event.target === overlay) closePanel();
     });
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && !overlay.hidden) closePanel();
+        if (event.key === 'Escape' && !overlay.hidden && !isMinimized) closePanel();
     });
 
     lyricsEditToggle.addEventListener('click', () => {
@@ -126,4 +276,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (coverInput.files.length && coverForm.requestSubmit) coverForm.requestSubmit();
         else if (coverInput.files.length) coverForm.submit();
     });
+
+    restorePlayerState();
 });

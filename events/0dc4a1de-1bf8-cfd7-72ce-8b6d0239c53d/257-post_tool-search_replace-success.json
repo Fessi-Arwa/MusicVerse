@@ -1,0 +1,45 @@
+{
+  "seq": 257,
+  "received_at": "2026-11-28T11:48:54.899629+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "5oCaTP2SF",
+    "tool_input": {
+      "file_path": "musicverse/app/static/js/player.js",
+      "old_string": [
+        "    document.querySelectorAll('.play-track-button').forEach(button => {",
+        "        button.addEventListener('click', async () => {",
+        "            lastPlayButton = button;",
+        "            overlay.hidden = false;",
+        "            panel.focus();"
+      ],
+      "new_string": [
+        "    document.querySelectorAll('.play-track-button').forEach(button => {",
+        "        button.addEventListener('click', async () => {",
+        "            lastPlayButton = button;",
+        "            // Si on est minimisé, restaurer le panneau complet",
+        "            if (isMinimized) {",
+        "                restorePanel();",
+        "            } else {",
+        "                overlay.hidden = false;",
+        "            }",
+        "            panel.focus();"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\static\\js\\player.js",
+      "lines_changed": 10,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

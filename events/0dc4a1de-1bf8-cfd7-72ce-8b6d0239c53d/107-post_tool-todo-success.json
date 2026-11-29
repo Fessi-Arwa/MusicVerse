@@ -1,0 +1,89 @@
+{
+  "seq": 107,
+  "received_at": "2026-11-28T09:59:32.072815+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "RvJ2lMCY5",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Lire et analyser le codebase existant",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer le template dashboard.html avec sidebar, recherche, bannière et cartes playlists",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Créer le CSS du dashboard",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Créer la route / dans __init__.py",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Tester et vérifier manuellement",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Lire et analyser le codebase existant",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer le template dashboard.html avec sidebar, recherche, bannière et cartes playlists",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Créer le CSS du dashboard",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Créer la route / dans __init__.py",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Tester et vérifier manuellement",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

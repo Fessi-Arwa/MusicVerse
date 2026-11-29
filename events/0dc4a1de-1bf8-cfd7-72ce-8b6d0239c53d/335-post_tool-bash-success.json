@@ -1,0 +1,45 @@
+{
+  "seq": 335,
+  "received_at": "2026-11-28T11:56:00.111685+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nTJUjI8Di",
+    "tool_input": {
+      "timeout": 30,
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"MINI PLAYER\\|mini-player\" musicverse/app/static/css/library.css | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"MINI PLAYER\\|mini-player\" musicverse/app/static/css/library.css | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "502:   MINI PLAYER - Lecteur audio réduit",
+        "524:.mini-player { ",
+        "542:.mini-player:hover { ",
+        "548:.mini-player-toggle { ",
+        "562:.mini-player-toggle:hover { ",
+        "566:.mini-player-expand { ",
+        "580:.mini-player-expand:hover { ",
+        "587:.mini-player-info { ",
+        "592:.mini-player-title { ",
+        "601:.mini-player-artist { ",
+        "608:    .mini-player {",
+        "614:    .mini-player-toggle { ",
+        "619:    .mini-player-expand { ",
+        "624:    .mini-player-title {",
+        "627:    .mini-player-artist {",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

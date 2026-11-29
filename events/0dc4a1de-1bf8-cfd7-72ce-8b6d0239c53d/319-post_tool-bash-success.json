@@ -1,0 +1,28 @@
+{
+  "seq": 319,
+  "received_at": "2026-11-28T11:53:13.850083+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "GeFGEYMSS",
+    "tool_input": {
+      "timeout": 30,
+      "command": "cd /c/Users/MSI/MusicVerse && head -604 musicverse/app/static/css/library.css > /tmp/library_part2.css && cat /tmp/miniplayer_responsive.txt >> /tmp/library_part2.css && tail -n +605 musicverse/app/static/css/library.css >> /tmp/library_part2.css && mv /tmp/library_part2.css musicverse/app/static/css/library.css"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && head -604 musicverse/app/static/css/library.css > /tmp/library_part2.css && cat /tmp/miniplayer_responsive.txt >> /tmp/library_part2.css && tail -n +605 musicverse/app/static/css/library.css >> /tmp/library_part2.css && mv /tmp/library_part2.css musicverse/app/static/css/library.css",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

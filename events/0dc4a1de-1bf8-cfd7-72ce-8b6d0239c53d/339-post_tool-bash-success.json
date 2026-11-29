@@ -1,0 +1,39 @@
+{
+  "seq": 339,
+  "received_at": "2026-11-28T11:56:18.697397+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "W9sHMU6Rn",
+    "tool_input": {
+      "timeout": 30,
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"mini-player\" musicverse/app/static/css/library.css"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"mini-player\" musicverse/app/static/css/library.css",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "524:.mini-player { ",
+        "542:.mini-player:hover { ",
+        "548:.mini-player-toggle { ",
+        "562:.mini-player-toggle:hover { ",
+        "566:.mini-player-expand { ",
+        "580:.mini-player-expand:hover { ",
+        "587:.mini-player-info { ",
+        "592:.mini-player-title { ",
+        "601:.mini-player-artist { ",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

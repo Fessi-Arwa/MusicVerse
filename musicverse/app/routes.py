@@ -206,7 +206,6 @@ playlists_bp = Blueprint('playlists', __name__, url_prefix='/playlists',
                          template_folder='templates',
                          static_folder='static')
 
-
 @playlists_bp.route('/')
 def list_playlists():
     """Display all playlists."""

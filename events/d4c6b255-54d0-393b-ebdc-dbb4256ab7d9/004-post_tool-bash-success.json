@@ -1,0 +1,44 @@
+{
+  "seq": 4,
+  "received_at": "2026-11-29T18:49:47.544085+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "X8FQ8zBD6",
+    "tool_input": {
+      "command": "ls -la"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 378",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 28 12:40 .",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 29 16:02 ..",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 21 20:29 .dist",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 29 19:49 .git",
+        "-rw-r--r-- 1 MSI 197121    77 Nov 23 16:03 .gitignore",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 23 15:36 .venv",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 21 20:28 .vibe",
+        "-rw-r--r-- 1 MSI 197121  1177 Nov 21 20:28 AGENTS.md",
+        "-rw-r--r-- 1 MSI 197121  5577 Nov 23 16:39 README.md",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 29 19:49 events",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 22 22:34 musicverse",
+        "-rw-r--r-- 1 MSI 197121 28672 Nov 28 12:40 musicverse.db",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 28 12:40 musicverse_audio",
+        "-rw-r--r-- 1 MSI 197121     6 Nov 22 22:29 requirements.txt",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
