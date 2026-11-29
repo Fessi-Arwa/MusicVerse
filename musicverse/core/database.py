@@ -49,13 +49,7 @@ def init_db():
                 titre TEXT NOT NULL,
                 artiste TEXT NOT NULL,
                 album TEXT,
-                duree INTEGER,
-                annee INTEGER,
-                genre TEXT NOT NULL,
-                humeur TEXT NOT NULL,
                 is_favorite BOOLEAN DEFAULT FALSE,
-                ecoutes INTEGER DEFAULT 0,
-                derniere_ecoute TEXT,
                 audio_file TEXT,
                 cover_file TEXT,
                 lyrics TEXT DEFAULT ''
@@ -80,7 +74,12 @@ def init_db():
             )
         """)
 
-        # Add optional local media fields to databases created by older versions.
+        # Remove legacy catalog/statistics columns. This migration preserves
+        # song IDs, favorites, playlist links, and local media references.
+        song_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(songs)")}
+        for legacy_column in ("genre", "humeur", "duree", "ecoutes", "derniere_ecoute", "annee"):
+            if legacy_column in song_columns:
+                cursor.execute(f'ALTER TABLE songs DROP COLUMN "{legacy_column}"')
         song_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(songs)")}
         if "audio_file" not in song_columns:
             cursor.execute("ALTER TABLE songs ADD COLUMN audio_file TEXT")
@@ -100,8 +99,7 @@ def init_db():
 def _load_demo_data(conn):
     """Load demo songs from JSON file into the database.
     
-    Demo data includes 20 songs with stable IDs (104-123) and fixed
-    listen counts for reproducible statistics.
+    Demo data includes stable IDs and only title, artist, and album metadata.
     """
     with open(DEMO_DATA_PATH, "r", encoding="utf-8") as f:
         demo_songs = json.load(f)
@@ -109,20 +107,14 @@ def _load_demo_data(conn):
     cursor = conn.cursor()
     for song_data in demo_songs:
         cursor.execute("""
-            INSERT INTO songs (id, titre, artiste, album, duree, annee, genre, humeur, is_favorite, ecoutes, derniere_ecoute)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO songs (id, titre, artiste, album, is_favorite)
+            VALUES (?, ?, ?, ?, ?)
         """, (
             song_data["id"],
             song_data["titre"],
             song_data["artiste"],
             song_data["album"],
-            song_data["duree"],
-            song_data["annee"],
-            song_data["genre"],
-            song_data["humeur"],
             song_data.get("is_favorite", False),
-            song_data.get("ecoutes", 0),
-            song_data.get("derniere_ecoute")
         ))
     
     conn.commit()

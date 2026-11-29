@@ -1,0 +1,33 @@
+{
+  "seq": 73,
+  "received_at": "2026-11-29T19:44:02.835305+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "e0hAI4wfW",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_sidebar.html",
+      "old_string": [
+        "    <nav class=\"sidebar-nav\">",
+        "        <a href=\"{{ url_for('home') }}\" class=\"sidebar-link {% if active_page == 'home' %}active{% endif %}\" {% if active_page == 'home' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">⌂</span>Accueil</a>",
+        "        <a href=\"{{ url_for('library.library') }}\" class=\"sidebar-link {% if active_page == 'library' %}active{% endif %}\" {% if active_page == 'library' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">▤</span>Ma bibliothèque</a>",
+        "        <a href=\"{{ url_for('playlists.list_playlists') }}\" class=\"sidebar-link {% if active_page == 'playlists' %}active{% endif %}\" {% if active_page == 'playlists' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">♫</span>Playlists</a>",
+        "        <a href=\"{{ url_for('library.library') }}\" class=\"sidebar-link\"><span aria-hidden=\"true\">⌕</span>Explorer</a>",
+        "    </nav>"
+      ],
+      "new_string": [
+        "    <nav class=\"sidebar-nav\">",
+        "        <a href=\"{{ url_for('home') }}\" class=\"sidebar-link {% if active_page == 'home' %}active{% endif %}\" {% if active_page == 'home' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">⌂</span>Accueil</a>",
+        "        <a href=\"{{ url_for('library.library') }}\" class=\"sidebar-link {% if active_page == 'library' %}active{% endif %}\" {% if active_page == 'library' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">▤</span>Ma bibliothèque</a>",
+        "        <a href=\"{{ url_for('playlists.list_playlists') }}\" class=\"sidebar-link {% if active_page == 'playlists' %}active{% endif %}\" {% if active_page == 'playlists' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">♫</span>Playlists</a>",
+        "    </nav>"
+      ],
+      "replace_all": false
+    }
+  }
+}

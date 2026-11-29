@@ -1,0 +1,42 @@
+{
+  "seq": 173,
+  "received_at": "2026-11-29T20:14:56.253731+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "TV5e7u4xf",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "old_string": [
+        "                                        <li>",
+        "                                            <form class=\"audio-upload-form\" action=\"{{ url_for('library.upload_song_audio', song_id=song.id) }}\" method=\"post\" enctype=\"multipart/form-data\">",
+        "                                                <input type=\"hidden\" name=\"return_to\" value=\"{{ request.full_path if request.query_string else request.path }}\">",
+        "                                                <button type=\"submit\" class=\"dropdown-item\" style=\"text-align: left; padding: 0;\">",
+        "                                                    <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16 16v-4h4v4h-4zm-6 0v-4H4v4h4zm6-6v-4h4v4h-4zm-6 0v-4H4v4h4z\"/></svg>",
+        "                                                    {% if song.audio_file %}Remplacer l'audio{% else %}Associer l'audio{% endif %}",
+        "                                                </button>",
+        "                                                <input class=\"audio-file-input\" type=\"file\" name=\"audio_file\" accept=\".mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.webm,audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/flac,audio/webm\" required style=\"display: none;\">",
+        "                                            </form>",
+        "                                        </li>"
+      ],
+      "new_string": [
+        "                                        <li>",
+        "                                            <form class=\"audio-upload-form\" action=\"{{ url_for('library.upload_song_audio', song_id=song.id) }}\" method=\"post\" enctype=\"multipart/form-data\">",
+        "                                                <input type=\"hidden\" name=\"return_to\" value=\"{{ request.full_path if request.query_string else request.path }}\">",
+        "                                                <input class=\"audio-file-input\" type=\"file\" name=\"audio_file\" accept=\".mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.webm,audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/flac,audio/webm\" required style=\"display: none;\" id=\"audio-file-{{ song.id }}\">",
+        "                                                <button type=\"button\" class=\"dropdown-item\" onclick=\"document.getElementById('audio-file-{{ song.id }}').click();\" style=\"text-align: left; padding: 0; width: 100%;\">",
+        "                                                    <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16 16v-4h4v4h-4zm-6 0v-4H4v4h4zm6-6v-4h4v4h-4zm-6 0v-4H4v4h4z\"/></svg>",
+        "                                                    {% if song.audio_file %}Remplacer l'audio{% else %}Associer l'audio{% endif %}",
+        "                                                </button>",
+        "                                            </form>",
+        "                                        </li>"
+      ],
+      "replace_all": false
+    }
+  }
+}

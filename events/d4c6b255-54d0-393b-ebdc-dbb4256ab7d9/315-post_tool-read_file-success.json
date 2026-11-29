@@ -1,0 +1,53 @@
+{
+  "seq": 315,
+  "received_at": "2026-11-29T20:41:16.450349+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "fPBmO6Qdl",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "limit": 20,
+      "offset": 218
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                        <input type=\"text\" id=\"album\" name=\"album\" maxlength=\"200\" value=\"{{ add_song_form.album if add_song_form else '' }}\" placeholder=\"Ex: A Night at the Opera\">\r",
+        "                    </div>\r",
+        "                    <div class=\"form-field\">\r",
+        "                        <label for=\"duree\">Durée (secondes) *</label>\r",
+        "                        <input type=\"number\" id=\"duree\" name=\"duree\" required min=\"1\" max=\"36000\" value=\"{{ add_song_form.duree if add_song_form else '' }}\" placeholder=\"Ex: 354\">\r",
+        "                    </div>\r",
+        "                    <div class=\"form-field\">\r",
+        "                        <label for=\"annee\">Année *</label>\r",
+        "                        <input type=\"number\" id=\"annee\" name=\"annee\" required min=\"1900\" max=\"2100\" value=\"{{ add_song_form.annee if add_song_form else '' }}\" placeholder=\"Ex: 1975\">\r",
+        "                    </div>\r",
+        "                    <div class=\"form-field\">\r",
+        "                        <label for=\"genre\">Genre *</label>\r",
+        "                        <input type=\"text\" id=\"genre\" name=\"genre\" required maxlength=\"100\" value=\"{{ add_song_form.genre if add_song_form else '' }}\" placeholder=\"Ex: Rock\">\r",
+        "                    </div>\r",
+        "                    <div class=\"form-field\">\r",
+        "                        <label for=\"humeur\">Humeur *</label>\r",
+        "                        <input type=\"text\" id=\"humeur\" name=\"humeur\" required maxlength=\"100\" value=\"{{ add_song_form.humeur if add_song_form else '' }}\" placeholder=\"Ex: Épique\">\r",
+        "                    </div>\r",
+        "                </div>\r",
+        "                {% if add_song_errors %}\r",
+        ""
+      ],
+      "file_size_bytes": 19423,
+      "lines_read": 20,
+      "offset": 218,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "returned_bytes": 1551,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seq": 178,
+  "received_at": "2026-11-29T20:15:06.870537+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DjnBPvTxm",
+    "tool_input": {
+      "command": "git diff --name-only musicverse/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "git diff --name-only musicverse/",
+      "returncode": 0,
+      "stderr": [
+        "warning: in the working copy of 'musicverse/app/static/css/library.css', LF will be replaced by CRLF the next time Git touches it",
+        "warning: in the working copy of 'musicverse/app/templates/_song_audio_cell.html', LF will be replaced by CRLF the next time Git touches it",
+        "warning: in the working copy of 'musicverse/app/templates/library.html', LF will be replaced by CRLF the next time Git touches it",
+        ""
+      ],
+      "stdout": [
+        "musicverse/app/static/css/library.css",
+        "musicverse/app/templates/_sidebar.html",
+        "musicverse/app/templates/_song_audio_cell.html",
+        "musicverse/app/templates/library.html",
+        "musicverse/app/templates/playlists.html",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -3,14 +3,7 @@ from pathlib import Path
 from flask import Flask, render_template
 from .routes import library_bp, playlists_bp
 from musicverse.core.database import init_db
-from musicverse.core.services import (
-    get_all_songs_service,
-    get_all_playlists_service,
-    get_playlist_songs,
-    get_favorites,
-    get_statistics,
-    get_unique_moods_service,
-)
+from musicverse.core.services import get_all_songs_service, get_all_playlists_service, get_playlist_songs, get_favorites
 
 
 def create_app():
@@ -42,9 +35,8 @@ def create_app():
                 "songs": playlist_songs[:4],
             })
 
-        recent_songs = sorted(songs, key=lambda song: song.ecoutes, reverse=True)[:8]
-        featured_song = next((song for song in recent_songs if song.audio_file), None)
-        total_listens = sum(song.ecoutes for song in songs)
+        recent_songs = songs[:8]
+        featured_song = next((song for song in songs if song.audio_file), None)
         hero_image = Path(__file__).parent / "static" / "images" / "hero-girl-headphones.png"
 
         return render_template(
@@ -54,9 +46,6 @@ def create_app():
             recent_songs=recent_songs,
             featured_song=featured_song,
             favorites=get_favorites(),
-            moods=get_unique_moods_service(),
-            statistics=get_statistics(),
-            total_listens=total_listens,
             hero_image_available=hero_image.is_file(),
         )
     

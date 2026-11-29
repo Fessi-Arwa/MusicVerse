@@ -1,0 +1,34 @@
+{
+  "seq": 166,
+  "received_at": "2026-11-29T20:14:34.057930+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "iWNZj55Yi",
+    "tool_input": {
+      "command": "sed -n '48,52p' musicverse/app/templates/library.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sed -n '48,52p' musicverse/app/templates/library.html",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "                <button type=\"submit\" class=\"primary-button\">Explorer</button>",
+        "            </form>",
+        "            <button type=\"button\" class=\"primary-button\" onclick=\"showAddSongForm()\" style=\"margin-left: 12px;\">Ajouter une chanson</button>",
+        "            {% if query %}",
+        "            <a href=\"{{ url_for('library.library') }}\" class=\"secondary-button\">Effacer</a>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

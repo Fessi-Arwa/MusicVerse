@@ -1,0 +1,50 @@
+{
+  "seq": 291,
+  "received_at": "2026-11-29T20:39:08.984011+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4yvlG9hSj",
+    "tool_input": {
+      "command": "sed -n '220,240p' musicverse/app/templates/library.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sed -n '220,240p' musicverse/app/templates/library.html",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"duree\">Durée (secondes) *</label>",
+        "                        <input type=\"number\" id=\"duree\" name=\"duree\" required min=\"1\" max=\"36000\" value=\"{{ add_song_form.duree if add_song_form else '' }}\" placeholder=\"Ex: 354\">",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"annee\">Année *</label>",
+        "                        <input type=\"number\" id=\"annee\" name=\"annee\" required min=\"1900\" max=\"2100\" value=\"{{ add_song_form.annee if add_song_form else '' }}\" placeholder=\"Ex: 1975\">",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"genre\">Genre *</label>",
+        "                        <input type=\"text\" id=\"genre\" name=\"genre\" required maxlength=\"100\" value=\"{{ add_song_form.genre if add_song_form else '' }}\" placeholder=\"Ex: Rock\">",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"humeur\">Humeur *</label>",
+        "                        <input type=\"text\" id=\"humeur\" name=\"humeur\" required maxlength=\"100\" value=\"{{ add_song_form.humeur if add_song_form else '' }}\" placeholder=\"Ex: Épique\">",
+        "                    </div>",
+        "                </div>",
+        "                {% if add_song_errors %}",
+        "                <div class=\"form-errors\" style=\"color: #f87171; margin: 12px 0;\">",
+        "                    {% for error in add_song_errors %}",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

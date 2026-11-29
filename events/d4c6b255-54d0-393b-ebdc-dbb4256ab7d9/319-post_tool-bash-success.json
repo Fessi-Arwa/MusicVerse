@@ -1,0 +1,44 @@
+{
+  "seq": 319,
+  "received_at": "2026-11-29T20:41:28.743782+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "mSmtaNti0",
+    "tool_input": {
+      "command": "sed -n '220,234p' musicverse/app/templates/library.html | cat -A"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sed -n '220,234p' musicverse/app/templates/library.html | cat -A",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "                    </div>$",
+        "                    <div class=\"form-field\">$",
+        "                        <label for=\"duree\">DurM-CM-)e (secondes) *</label>$",
+        "                        <input type=\"number\" id=\"duree\" name=\"duree\" required min=\"1\" max=\"36000\" value=\"{{ add_song_form.duree if add_song_form else '' }}\" placeholder=\"Ex: 354\">$",
+        "                    </div>$",
+        "                    <div class=\"form-field\">$",
+        "                        <label for=\"annee\">AnnM-CM-)e *</label>$",
+        "                        <input type=\"number\" id=\"annee\" name=\"annee\" required min=\"1900\" max=\"2100\" value=\"{{ add_song_form.annee if add_song_form else '' }}\" placeholder=\"Ex: 1975\">$",
+        "                    </div>$",
+        "                    <div class=\"form-field\">$",
+        "                        <label for=\"genre\">Genre *</label>$",
+        "                        <input type=\"text\" id=\"genre\" name=\"genre\" required maxlength=\"100\" value=\"{{ add_song_form.genre if add_song_form else '' }}\" placeholder=\"Ex: Rock\">$",
+        "                    </div>$",
+        "                    <div class=\"form-field\">$",
+        "                        <label for=\"humeur\">Humeur *</label>$",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

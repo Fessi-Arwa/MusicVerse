@@ -20,10 +20,11 @@ from ..core.services import (
     search_songs,
     toggle_favorite,
     get_all_playlists_service,
-    create_playlist_by_mood,
+    create_playlist_service,
+    add_song_to_playlist_service,
+    remove_song_from_playlist_service,
     get_playlist_by_id,
     get_playlist_songs,
-    get_unique_moods_service,
     save_song_lyrics,
     create_song,
     update_song,
@@ -67,148 +68,96 @@ def library_search():
 
 @library_bp.route('/add_song', methods=['GET', 'POST'])
 def add_song():
-    """Display form and handle creation of a new song."""
-    if request.method == 'POST':
-        # Get form data
-        titre = request.form.get('titre', '').strip()
-        artiste = request.form.get('artiste', '').strip()
-        album = request.form.get('album', '').strip()
-        duree_str = request.form.get('duree', '').strip()
-        annee_str = request.form.get('annee', '').strip()
-        genre = request.form.get('genre', '').strip()
-        humeur = request.form.get('humeur', '').strip()
-        
-        # Validate required fields
-        errors = []
-        if not titre:
-            errors.append("Le titre est obligatoire")
-        if not artiste:
-            errors.append("L'artiste est obligatoire")
-        if not genre:
-            errors.append("Le genre est obligatoire")
-        if not humeur:
-            errors.append("L'humeur est obligatoire")
-        
-        # Validate numbers
-        try:
-            duree = int(duree_str) if duree_str else 0
-            if duree <= 0:
-                errors.append("La durée doit être un nombre entier positif")
-        except ValueError:
-            errors.append("La durée doit être un nombre entier valide")
-        
-        try:
-            annee = int(annee_str) if annee_str else 0
-            if annee <= 0:
-                errors.append("L'année doit être un nombre entier positif")
-        except ValueError:
-            errors.append("L'année doit être un nombre entier valide")
-        
-        if errors:
-            return render_template('library.html', 
-                                 songs=get_all_songs_service(),
-                                 query='',
-                                 add_song_errors=errors,
-                                 add_song_form={'titre': titre, 'artiste': artiste, 
-                                               'album': album, 'duree': duree_str, 
-                                               'annee': annee_str, 'genre': genre, 'humeur': humeur})
-        
-        # Create the song
-        try:
-            new_song = create_song(titre, artiste, album, duree, annee, genre, humeur)
-            flash(f"Chanson « {new_song.titre} » ajoutée avec succès !", "success")
-            return redirect(url_for('library.library'))
-        except ValueError as e:
-            flash(str(e), "error")
-            return redirect(url_for('library.library'))
-        except Exception as e:
-            flash(f"Erreur lors de l'ajout: {str(e)}", "error")
-            return redirect(url_for('library.library'))
-    
-    # GET request - redirect to library with add form
-    return redirect(url_for('library.library'))
+    """Create a song from its basic metadata and an optional MP3 file."""
+    if request.method != 'POST':
+        return redirect(url_for('library.library'))
+
+    titre = request.form.get('titre', '').strip()
+    artiste = request.form.get('artiste', '').strip()
+    album = request.form.get('album', '').strip() or None
+    uploaded_file = request.files.get('audio_file')
+    has_audio = bool(uploaded_file and uploaded_file.filename)
+
+    errors = []
+    if not titre:
+        errors.append("Le titre est obligatoire.")
+    if not artiste:
+        errors.append("L'artiste est obligatoire.")
+    if has_audio and Path(uploaded_file.filename).suffix.lower() != '.mp3':
+        errors.append("Le fichier audio doit être au format MP3.")
+
+    add_song_form = {
+        'titre': titre,
+        'artiste': artiste,
+        'album': album or '',
+    }
+    if errors:
+        return render_template(
+            'library.html',
+            songs=get_all_songs_service(),
+            query='',
+            add_song_errors=errors,
+            add_song_form=add_song_form,
+        ), 400
+
+    new_song = None
+    saved_audio_path = None
+    try:
+        new_song = create_song(titre, artiste, album)
+        if has_audio:
+            os.makedirs(AUDIO_UPLOAD_DIR, exist_ok=True)
+            audio_filename = f"{new_song.id}.mp3"
+            saved_audio_path = os.path.join(AUDIO_UPLOAD_DIR, audio_filename)
+            uploaded_file.save(saved_audio_path)
+            attach_song_audio(new_song.id, audio_filename)
+
+        flash(f"Chanson « {new_song.titre} » ajoutée avec succès !", "success")
+        return redirect(url_for('library.library'))
+    except Exception as error:
+        if saved_audio_path and os.path.isfile(saved_audio_path):
+            os.remove(saved_audio_path)
+        if new_song is not None:
+            try:
+                delete_song(new_song.id)
+            except Exception:
+                pass
+        return render_template(
+            'library.html',
+            songs=get_all_songs_service(),
+            query='',
+            add_song_errors=[f"Erreur lors de l'ajout : {error}"],
+            add_song_form=add_song_form,
+        ), 400
 
 
 @library_bp.route('/edit_song/<int:song_id>', methods=['GET', 'POST'])
 def edit_song(song_id):
-    """Display form and handle editing of an existing song."""
+    """Edit only the title, artist, and album."""
     song = get_song_by_id(song_id)
     if song is None:
         flash(f"La chanson avec l'ID {song_id} n'existe pas", "error")
         return redirect(url_for('library.library'))
-    
+
     if request.method == 'POST':
-        # Get form data
         titre = request.form.get('titre', '').strip()
         artiste = request.form.get('artiste', '').strip()
-        album = request.form.get('album', '').strip()
-        duree_str = request.form.get('duree', '').strip()
-        annee_str = request.form.get('annee', '').strip()
-        genre = request.form.get('genre', '').strip()
-        humeur = request.form.get('humeur', '').strip()
-        
-        # Validate required fields
-        errors = []
-        if not titre:
-            errors.append("Le titre est obligatoire")
-        if not artiste:
-            errors.append("L'artiste est obligatoire")
-        if not genre:
-            errors.append("Le genre est obligatoire")
-        if not humeur:
-            errors.append("L'humeur est obligatoire")
-        
-        # Validate numbers
+        album = request.form.get('album', '').strip() or None
         try:
-            duree = int(duree_str) if duree_str else 0
-            if duree <= 0:
-                errors.append("La durée doit être un nombre entier positif")
-        except ValueError:
-            errors.append("La durée doit être un nombre entier valide")
-        
-        try:
-            annee = int(annee_str) if annee_str else 0
-            if annee <= 0:
-                errors.append("L'année doit être un nombre entier positif")
-        except ValueError:
-            errors.append("L'année doit être un nombre entier valide")
-        
-        if errors:
-            return render_template('library.html', 
-                                 songs=get_all_songs_service(),
-                                 query='',
-                                 edit_song_errors=errors,
-                                 edit_song_id=song_id,
-                                 edit_song_form={'titre': titre, 'artiste': artiste,
-                                               'album': album, 'duree': duree_str,
-                                               'annee': annee_str, 'genre': genre, 'humeur': humeur})
-        
-        # Update the song
-        try:
-            updated_song = update_song(song_id, titre, artiste, album, duree, annee, genre, humeur)
-            flash(f"Chanson « {updated_song.titre} » modifiée avec succès !", "success")
-            return redirect(url_for('library.library'))
-        except ValueError as e:
-            flash(str(e), "error")
-            return redirect(url_for('library.library'))
-        except Exception as e:
-            flash(f"Erreur lors de la modification: {str(e)}", "error")
-            return redirect(url_for('library.library'))
-    
-    # GET request - show edit form with song data
-    return render_template('library.html',
-                         songs=get_all_songs_service(),
-                         query='',
-                         edit_song_id=song_id,
-                         edit_song_form={
-                             'titre': song.titre,
-                             'artiste': song.artiste,
-                             'album': song.album or '',
-                             'duree': str(song.duree),
-                             'annee': str(song.annee),
-                             'genre': song.genre,
-                             'humeur': song.humeur
-                         })
+            updated_song = update_song(song_id, titre, artiste, album)
+            flash(f"Chanson {updated_song.titre} modifiee avec succes !", "success")
+        except ValueError as error:
+            flash(str(error), "error")
+        except Exception as error:
+            flash(f"Erreur lors de la modification : {error}", "error")
+        return redirect(url_for('library.library'))
+
+    return render_template(
+        'library.html',
+        songs=get_all_songs_service(),
+        query='',
+        edit_song_id=song_id,
+        edit_song_form={'titre': song.titre, 'artiste': song.artiste, 'album': song.album or ''},
+    )
 
 
 @library_bp.route('/delete_song/<int:song_id>', methods=['POST'])
@@ -373,58 +322,47 @@ playlists_bp = Blueprint('playlists', __name__, url_prefix='/playlists',
 
 @playlists_bp.route('/')
 def list_playlists():
-    """Display all playlists."""
+    """Display all playlists and their song counts."""
     playlists = get_all_playlists_service()
-    moods = get_unique_moods_service()
-    # Get song count for each playlist
     playlists_with_count = []
     for playlist in playlists:
-        songs = get_playlist_songs(playlist.id)
         playlists_with_count.append({
             'id': playlist.id,
             'nom': playlist.nom,
-            'song_count': len(songs)
+            'song_count': len(get_playlist_songs(playlist.id)),
         })
-    return render_template('playlists.html', playlists=playlists_with_count, moods=moods)
+    return render_template('playlists.html', playlists=playlists_with_count)
 
 
-@playlists_bp.route('/create', methods=['GET', 'POST'])
+@playlists_bp.route('/create', methods=['POST'])
 def create_playlist():
-    """Create a playlist from a mood."""
-    moods = get_unique_moods_service()
-    playlists = get_all_playlists_service()
-    # Get song count for each playlist
-    playlists_with_count = []
-    for playlist in playlists:
-        songs = get_playlist_songs(playlist.id)
-        playlists_with_count.append({
-            'id': playlist.id,
-            'nom': playlist.nom,
-            'song_count': len(songs)
-        })
-    
-    if request.method == 'POST':
-        name = request.form.get('name', '').strip()
-        mood = request.form.get('mood', '').strip()
-        
-        if not name or not mood:
-            # Return to form with error and preserve data
-            return render_template('playlists.html', 
-                                 playlists=playlists_with_count,
-                                 moods=moods,
-                                 error='Le nom et l\'humeur sont requis')
-        
-        try:
-            playlist = create_playlist_by_mood(name, mood)
-            return redirect(url_for('playlists.view_playlist', playlist_id=playlist.id))
-        except Exception as e:
-            return render_template('playlists.html',
-                                 playlists=playlists_with_count,
-                                 moods=moods,
-                                 error=f'Erreur lors de la creation: {str(e)}')
-    
-    # GET request - show creation form
-    return render_template('playlists.html', playlists=playlists_with_count, moods=moods)
+    """Create an empty playlist; songs can be added from its detail page."""
+    name = request.form.get('name', '').strip()
+    try:
+        playlist = create_playlist_service(name)
+        return redirect(url_for('playlists.view_playlist', playlist_id=playlist.id))
+    except Exception as error:
+        flash(f"Impossible de creer la playlist : {error}", "error")
+        return redirect(url_for('playlists.list_playlists'))
+
+
+@playlists_bp.route('/<int:playlist_id>/add-song', methods=['POST'])
+def add_song_to_playlist(playlist_id):
+    """Add one existing library song to a playlist."""
+    try:
+        song_id = int(request.form.get('song_id', ''))
+        add_song_to_playlist_service(playlist_id, song_id)
+        flash("Chanson ajoutee a la playlist.", "success")
+    except (ValueError, TypeError) as error:
+        flash(f"Impossible d'ajouter cette chanson : {error}", "error")
+    return redirect(url_for('playlists.view_playlist', playlist_id=playlist_id))
+
+
+@playlists_bp.route('/<int:playlist_id>/remove-song/<int:song_id>', methods=['POST'])
+def remove_playlist_song(playlist_id, song_id):
+    """Remove a song from a playlist without deleting it from the library."""
+    remove_song_from_playlist_service(playlist_id, song_id)
+    return redirect(url_for('playlists.view_playlist', playlist_id=playlist_id))
 
 
 @playlists_bp.route('/<int:playlist_id>')
@@ -435,4 +373,9 @@ def view_playlist(playlist_id):
         abort(404)
     
     songs = get_playlist_songs(playlist_id)
-    return render_template('playlist_detail.html', playlist=playlist, songs=songs)
+    song_ids = {song.id for song in songs}
+    available_songs = [song for song in get_all_songs_service() if song.id not in song_ids]
+    return render_template(
+        'playlist_detail.html', playlist=playlist, songs=songs,
+        available_songs=available_songs,
+    )

@@ -1,0 +1,54 @@
+{
+  "seq": 120,
+  "received_at": "2026-11-29T20:07:37.267222+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5j7lezUHi",
+    "tool_input": {
+      "command": "grep -i \"ajouter\\|add\\|upload\" musicverse/app/templates/library.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -i \"ajouter\\|add\\|upload\" musicverse/app/templates/library.html",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "                <a href=\"#add-song-form\" class=\"primary-button add-song-button\" style=\"margin-left: 16px;\" onclick=\"showAddSongForm()\">+ Ajouter</a>",
+        "            <button type=\"button\" class=\"primary-button\" onclick=\"showAddSongForm()\" style=\"margin-left: 12px;\">Ajouter une chanson</button>",
+        "                                <button type=\"button\" class=\"favorite-button {% if song.is_favorite %}favorite{% endif %}\" data-song-id=\"{{ song.id }}\" aria-pressed=\"{{ 'true' if song.is_favorite else 'false' }}\" aria-label=\"{% if song.is_favorite %}Retirer {{ song.titre }} des favoris{% else %}Ajouter {{ song.titre }} aux favoris{% endif %}\" title=\"Basculer le favori\">",
+        "            button.addEventListener('click', async () => {",
+        "                    button.setAttribute('aria-label', `${value ? 'Retirer' : 'Ajouter'} ${button.closest('tr').querySelector('.song-title').textContent} ${value ? 'des' : 'aux'} favoris`);",
+        "        function showAddSongForm() {",
+        "            const form = document.getElementById('add-song-form');",
+        "        function hideAddSongForm() {",
+        "            const form = document.getElementById('add-song-form');",
+        "    <div class=\"modal-overlay\" id=\"add-song-form\" style=\"display: none;\" onclick=\"hideAddSongForm()\">",
+        "                <h3>Ajouter une chanson</h3>",
+        "                <button class=\"modal-close\" onclick=\"hideAddSongForm()\" aria-label=\"Fermer\">×</button>",
+        "            <form action=\"{{ url_for('library.add_song') }}\" method=\"POST\" class=\"add-song-form\">",
+        "                        <input type=\"text\" id=\"titre\" name=\"titre\" required maxlength=\"200\" value=\"{{ add_song_form.titre if add_song_form else '' }}\" placeholder=\"Ex: Bohemian Rhapsody\">",
+        "                        <input type=\"text\" id=\"artiste\" name=\"artiste\" required maxlength=\"200\" value=\"{{ add_song_form.artiste if add_song_form else '' }}\" placeholder=\"Ex: Queen\">",
+        "                        <input type=\"text\" id=\"album\" name=\"album\" maxlength=\"200\" value=\"{{ add_song_form.album if add_song_form else '' }}\" placeholder=\"Ex: A Night at the Opera\">",
+        "                        <input type=\"number\" id=\"duree\" name=\"duree\" required min=\"1\" max=\"36000\" value=\"{{ add_song_form.duree if add_song_form else '' }}\" placeholder=\"Ex: 354\">",
+        "                        <input type=\"number\" id=\"annee\" name=\"annee\" required min=\"1900\" max=\"2100\" value=\"{{ add_song_form.annee if add_song_form else '' }}\" placeholder=\"Ex: 1975\">",
+        "                        <input type=\"text\" id=\"genre\" name=\"genre\" required maxlength=\"100\" value=\"{{ add_song_form.genre if add_song_form else '' }}\" placeholder=\"Ex: Rock\">",
+        "                        <input type=\"text\" id=\"humeur\" name=\"humeur\" required maxlength=\"100\" value=\"{{ add_song_form.humeur if add_song_form else '' }}\" placeholder=\"Ex: Épique\">",
+        "                {% if add_song_errors %}",
+        "                    {% for error in add_song_errors %}",
+        "                    <button type=\"button\" class=\"secondary-button\" onclick=\"hideAddSongForm()\">Annuler</button>",
+        "                    <button type=\"submit\" class=\"primary-button\">Ajouter la chanson</button>",
+        "            <form method=\"POST\" class=\"add-song-form\">",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

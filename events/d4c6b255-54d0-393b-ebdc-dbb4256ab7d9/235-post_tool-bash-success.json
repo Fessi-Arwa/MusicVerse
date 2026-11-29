@@ -1,0 +1,30 @@
+{
+  "seq": 235,
+  "received_at": "2026-11-29T20:31:11.130940+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Q3VUWHK8B",
+    "tool_input": {
+      "command": "grep -n \"def edit_song\" musicverse/app/routes.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"def edit_song\" musicverse/app/routes.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "133:def edit_song(song_id):",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

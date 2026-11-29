@@ -17,7 +17,7 @@
             <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Ouvrir la navigation" aria-controls="dashboard-sidebar" aria-expanded="false">☰</button>
             <form action="{{ url_for('library.library') }}" method="get" class="dashboard-search" role="search">
                 <span aria-hidden="true">⌕</span>
-                <input type="search" name="q" placeholder="Chercher un titre, un artiste ou une humeur…" aria-label="Rechercher dans la bibliothèque">
+                <input type="search" name="q" placeholder="Chercher un titre, un artiste ou un album…" aria-label="Rechercher dans la bibliothèque">
                 <kbd>⌘ K</kbd>
             </form>
             <div class="topbar-actions">
@@ -84,16 +84,13 @@
 
             <section class="dashboard-widgets" aria-label="Ton espace musical">
                 <article class="dashboard-widget mood-widget scroll-animate-up">
-                    <div class="widget-heading"><span class="widget-icon" aria-hidden="true">✦</span><div><p class="section-overline">MIX DU MOMENT</p><h2>Une playlist à ton humeur</h2></div></div>
-                    <p class="widget-description">Choisis une humeur : MusicVerse rassemble les chansons correspondantes.</p>
+                    <div class="widget-heading"><span class="widget-icon" aria-hidden="true">&#9835;</span><div><p class="section-overline">TA COLLECTION</p><h2>Organise ta musique</h2></div></div>
+                    <p class="widget-description">Cree une playlist puis ajoute les morceaux de ta bibliotheque.</p>
                     <form action="{{ url_for('playlists.create_playlist') }}" method="post" class="quick-mix-form">
-                        <input type="text" name="name" placeholder="Ex. Chill pour réviser" aria-label="Nom de la playlist" required maxlength="80">
-                        <select name="mood" aria-label="Choisir une humeur" required>
-                            {% for mood in moods %}<option value="{{ mood }}">{{ mood }}</option>{% endfor %}
-                        </select>
-                        <button type="submit" aria-label="Créer la playlist">→</button>
+                        <input type="text" name="name" placeholder="Ex. Chill pour reviser" aria-label="Nom de la playlist" required maxlength="80">
+                        <button type="submit" aria-label="Creer la playlist">&rarr;</button>
                     </form>
-                    <a href="{{ url_for('playlists.list_playlists') }}" class="widget-text-link">Personnaliser dans Playlists <span aria-hidden="true">↗</span></a>
+                    <a href="{{ url_for('playlists.list_playlists') }}" class="widget-text-link">Gerer mes playlists <span aria-hidden="true">&nearr;</span></a>
                 </article>
 
                 <article class="dashboard-widget listening-widget scroll-animate-up">
@@ -121,16 +118,9 @@
                 </article>
 
                 <article class="dashboard-widget activity-widget scroll-animate-up">
-                    <div class="widget-heading"><span class="widget-icon" aria-hidden="true">◔</span><div><p class="section-overline">TON UNIVERS</p><h2>À l’écoute de tes goûts</h2></div></div>
-                    <div class="activity-total"><strong>{{ total_listens }}</strong><span>écoutes dans ta bibliothèque</span></div>
-                    {% if statistics.top_genres %}
-                    <div class="genre-list"><p class="genre-list-title">Tes genres les plus écoutés</p>
-                        {% for genre in statistics.top_genres[:3] %}
-                        <div class="genre-row"><span>{{ genre.genre }}</span><span class="genre-meter"><i class="genre-meter-fill genre-rank-{{ loop.index }}"></i></span><strong>{{ genre.total_ecoutes }}</strong></div>
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-                    {% if statistics.most_listened %}<p class="most-listened">N° 1 : <strong>{{ statistics.most_listened.titre }}</strong> · {{ statistics.most_listened.artiste }}</p>{% endif %}
+                    <div class="widget-heading"><span class="widget-icon" aria-hidden="true">&#9673;</span><div><p class="section-overline">TON UNIVERS</p><h2>Ta musique, a toi</h2></div></div>
+                    <div class="activity-total"><strong>{{ songs|length }}</strong><span>morceaux dans ta bibliotheque</span></div>
+                    <p class="most-listened"><strong>{{ favorites|length }}</strong> favori(s) &middot; <strong>{{ playlists|length }}</strong> playlist(s)</p>
                 </article>
             </section>
 

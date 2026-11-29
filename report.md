@@ -8,8 +8,6 @@ MusicVerse est une application personnelle de gestion de bibliothèque musicale 
 
 ### Fonctionnalités implémentées et vérifiées
 
-Le projet reçu était déjà très complet avec les fonctionnalités suivantes opérationnelles :
-
 1. **✅ Bibliothèque musicale** : 20 chansons de démonstration (IDs 104-123) avec métadonnées complètes (titre, artiste, album, durée, année, genre, humeur, écoutes, dernière_écoute)
 
 2. **✅ Recherche** : Fonctionne par titre, artiste, album, genre ou humeur (recherche partielle)

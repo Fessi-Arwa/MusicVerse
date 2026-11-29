@@ -1,0 +1,30 @@
+{
+  "seq": 103,
+  "received_at": "2026-11-29T19:56:08.420226+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Rziwpfvko",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && git checkout musicverse/app/templates/library.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && git checkout musicverse/app/templates/library.html",
+      "returncode": 0,
+      "stderr": [
+        "Updated 1 path from the index",
+        ""
+      ],
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

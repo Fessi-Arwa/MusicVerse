@@ -1,0 +1,17 @@
+{
+  "seq": 296,
+  "received_at": "2026-11-29T20:39:23.849598+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nCJ5pWBRk",
+    "tool_input": {
+      "command": "sed -i '221 a\\                    <div class=\"form-field\">\\n                        <label for=\"audio_file\">Fichier MP3</label>\\n                        <input type=\"file\" id=\"audio_file\" name=\"audio_file\" accept=\".mp3,audio/mpeg\" onchange=\"updateSelectedFile(this)\">\\n                        <span id=\"selected-audio-file\" style=\"font-size: 12px; color: var(--muted); margin-top: 4px; display: block;\"></span>\\n                    </div>' musicverse/app/templates/library.html"
+    }
+  }
+}

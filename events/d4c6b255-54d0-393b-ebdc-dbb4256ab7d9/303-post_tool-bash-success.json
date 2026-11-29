@@ -1,0 +1,62 @@
+{
+  "seq": 303,
+  "received_at": "2026-11-29T20:39:42.140679+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "thQi8qNZl",
+    "tool_input": {
+      "command": "sed -n '208,240p' musicverse/app/templates/library.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sed -n '208,240p' musicverse/app/templates/library.html",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "                <div class=\"form-grid\">",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"titre\">Titre *</label>",
+        "                        <input type=\"text\" id=\"titre\" name=\"titre\" required maxlength=\"200\" value=\"{{ add_song_form.titre if add_song_form else '' }}\" placeholder=\"Ex: Bohemian Rhapsody\">",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"artiste\">Artiste *</label>",
+        "                        <input type=\"text\" id=\"artiste\" name=\"artiste\" required maxlength=\"200\" value=\"{{ add_song_form.artiste if add_song_form else '' }}\" placeholder=\"Ex: Queen\">",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"album\">Album</label>",
+        "                        <input type=\"text\" id=\"album\" name=\"album\" maxlength=\"200\" value=\"{{ add_song_form.album if add_song_form else '' }}\" placeholder=\"Ex: A Night at the Opera\">",
+        "                    </div>",
+        "                        <input type=\"number\" id=\"annee\" name=\"annee\" required min=\"1900\" max=\"2100\" value=\"{{ add_song_form.annee if add_song_form else '' }}\" placeholder=\"Ex: 1975\">",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"audio_file\">Fichier MP3</label>",
+        "                        <input type=\"file\" id=\"audio_file\" name=\"audio_file\" accept=\".mp3,audio/mpeg\" onchange=\"updateSelectedFile(this)\">",
+        "                        <span id=\"selected-audio-file\" style=\"font-size: 12px; color: var(--muted); margin-top: 4px; display: block;\"></span>",
+        "                    </div>",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"humeur\">Humeur *</label>",
+        "                        <input type=\"text\" id=\"humeur\" name=\"humeur\" required maxlength=\"100\" value=\"{{ add_song_form.humeur if add_song_form else '' }}\" placeholder=\"Ex: Épique\">",
+        "                    </div>",
+        "                </div>",
+        "                {% if add_song_errors %}",
+        "                <div class=\"form-errors\" style=\"color: #f87171; margin: 12px 0;\">",
+        "                    {% for error in add_song_errors %}",
+        "                    <p style=\"margin: 4px 0;\">{{ error }}</p>",
+        "                    {% endfor %}",
+        "                </div>",
+        "                {% endif %}",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

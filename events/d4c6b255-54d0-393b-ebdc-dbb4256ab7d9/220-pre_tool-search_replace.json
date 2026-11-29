@@ -1,0 +1,40 @@
+{
+  "seq": 220,
+  "received_at": "2026-11-29T20:29:52.996115+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "i019ChKIH",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "old_string": [
+        "    </script>",
+        "    ",
+        "    {# Modal formulaire d'ajout de chanson #}"
+      ],
+      "new_string": [
+        "    </script>",
+        "    ",
+        "    <script>",
+        "        // Display selected file name",
+        "        function updateSelectedFile(input) {",
+        "            const fileNameSpan = document.getElementById('selected-audio-file');",
+        "            if (fileNameSpan && input.files.length > 0) {",
+        "                fileNameSpan.textContent = 'Fichier sélectionné: ' + input.files[0].name;",
+        "            } else if (fileNameSpan) {",
+        "                fileNameSpan.textContent = '';",
+        "            }",
+        "        }",
+        "    </script>",
+        "    ",
+        "    {# Modal formulaire d'ajout de chanson #}"
+      ],
+      "replace_all": false
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "seq": 175,
+  "received_at": "2026-11-29T20:15:03.811404+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "b6GEKGfr0",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "old_string": [
+        "        // Prevent dropdown from closing when clicking inside",
+        "        document.querySelectorAll('.dropdown-menu').forEach(menu => {",
+        "            menu.addEventListener('click', (event) => {",
+        "                event.stopPropagation();",
+        "            });",
+        "        });",
+        "        ",
+        "        function confirmDeleteSong(songId, songTitle) {"
+      ],
+      "new_string": [
+        "        // Prevent dropdown from closing when clicking inside",
+        "        document.querySelectorAll('.dropdown-menu').forEach(menu => {",
+        "            menu.addEventListener('click', (event) => {",
+        "                event.stopPropagation();",
+        "            });",
+        "        });",
+        "        ",
+        "        // Handle audio file selection and auto-submit",
+        "        document.querySelectorAll('.audio-file-input').forEach(input => {",
+        "            input.addEventListener('change', function() {",
+        "                if (this.files.length > 0) {",
+        "                    // Close the dropdown",
+        "                    const dropdown = this.closest('.action-dropdown');",
+        "                    if (dropdown) {",
+        "                        const menu = dropdown.querySelector('.dropdown-menu');",
+        "                        if (menu) menu.setAttribute('hidden', '');",
+        "                        const button = dropdown.querySelector('.dropdown-toggle');",
+        "                        if (button) button.setAttribute('aria-expanded', 'false');",
+        "                    }",
+        "                    // Submit the form",
+        "                    this.form.submit();",
+        "                }",
+        "            });",
+        "        });",
+        "        ",
+        "        function confirmDeleteSong(songId, songTitle) {"
+      ],
+      "replace_all": false
+    }
+  }
+}

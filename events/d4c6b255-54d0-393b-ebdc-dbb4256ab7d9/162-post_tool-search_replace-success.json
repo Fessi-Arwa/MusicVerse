@@ -1,0 +1,28 @@
+{
+  "seq": 162,
+  "received_at": "2026-11-29T20:14:26.414497+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "avSTyGNc7",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "old_string": "        <p class=\"audio-hint\">Clique sur « Choisir l'audio » pour associer ton fichier. Le bouton « Écouter » apparaîtra ensuite pour lancer la chanson.</p>",
+      "new_string": "        <p class=\"audio-hint\">Utilise le menu Actions (⋮) pour associer ou remplacer un fichier audio.</p>",
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "lines_changed": 1,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

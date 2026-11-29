@@ -1,0 +1,17 @@
+{
+  "seq": 302,
+  "received_at": "2026-11-29T20:39:40.603221+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "thQi8qNZl",
+    "tool_input": {
+      "command": "sed -n '208,240p' musicverse/app/templates/library.html"
+    }
+  }
+}

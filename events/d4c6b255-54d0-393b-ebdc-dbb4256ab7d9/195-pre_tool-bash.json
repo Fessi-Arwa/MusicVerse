@@ -1,0 +1,17 @@
+{
+  "seq": 195,
+  "received_at": "2026-11-29T20:16:52.710905+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AHHt2p1DV",
+    "tool_input": {
+      "command": "git diff musicverse/app/templates/_song_audio_cell.html"
+    }
+  }
+}

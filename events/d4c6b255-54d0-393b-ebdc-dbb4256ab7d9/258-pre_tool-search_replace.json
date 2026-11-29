@@ -1,0 +1,41 @@
+{
+  "seq": 258,
+  "received_at": "2026-11-29T20:37:42.533630+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "FS1otfmxU",
+    "tool_input": {
+      "file_path": "musicverse/app/routes.py",
+      "old_string": [
+        "    if request.method == 'POST':",
+        "        # Get form data",
+        "        titre = request.form.get('titre', '').strip()",
+        "        artiste = request.form.get('artiste', '').strip()",
+        "        album = request.form.get('album', '').strip()",
+        "        duree_str = request.form.get('duree', '').strip()",
+        "        annee_str = request.form.get('annee', '').strip()",
+        "        genre = request.form.get('genre', '').strip()",
+        "        humeur = request.form.get('humeur', '').strip()"
+      ],
+      "new_string": [
+        "    if request.method == 'POST':",
+        "        # Get form data",
+        "        titre = request.form.get('titre', '').strip()",
+        "        artiste = request.form.get('artiste', '').strip()",
+        "        album = request.form.get('album', '').strip()",
+        "        genre = request.form.get('genre', '').strip()",
+        "        # Use defaults for optional fields",
+        "        duree_str = request.form.get('duree', '0').strip()",
+        "        annee_str = request.form.get('annee', '0').strip()",
+        "        humeur = request.form.get('humeur', 'Divers').strip()"
+      ],
+      "replace_all": false
+    }
+  }
+}

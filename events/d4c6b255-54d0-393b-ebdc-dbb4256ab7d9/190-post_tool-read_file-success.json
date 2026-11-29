@@ -1,0 +1,40 @@
+{
+  "seq": 190,
+  "received_at": "2026-11-29T20:16:27.341066+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "U4Kjnvfxa",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_song_audio_cell.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "<td class=\"audio-cell\">",
+        "    {% if song.audio_file %}",
+        "    <button type=\"button\" class=\"play-track-button\" data-song-id=\"{{ song.id }}\" data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=song.id) }}\" data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}\" data-cover-upload-url=\"{{ url_for('library.upload_song_cover', song_id=song.id) }}\" data-title=\"{{ song.titre }}\" data-artist=\"{{ song.artiste }}\" data-album=\"{{ song.album or '' }}\" aria-label=\"Écouter {{ song.titre }} de {{ song.artiste }}\">",
+        "        <span aria-hidden=\"true\">▶</span> Écouter",
+        "    </button>",
+        "    {% else %}",
+        "    <span class=\"no-audio\" title=\"Pas de fichier audio associé\">—</span>",
+        "    {% endif %}",
+        "</td>",
+        ""
+      ],
+      "file_size_bytes": 738,
+      "lines_read": 9,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_song_audio_cell.html",
+      "returned_bytes": 738,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

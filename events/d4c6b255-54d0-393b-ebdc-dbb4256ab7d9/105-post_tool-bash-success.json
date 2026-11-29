@@ -1,0 +1,36 @@
+{
+  "seq": 105,
+  "received_at": "2026-11-29T19:56:11.156811+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fCzEhiVbh",
+    "tool_input": {
+      "command": "grep -n \"<th>\" musicverse/app/templates/library.html | head -15"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"<th>\" musicverse/app/templates/library.html | head -15",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "69:                            <th>Titre</th>",
+        "70:                            <th>Artiste</th>",
+        "71:                            <th>Album</th>",
+        "72:                            <th>Genre</th>",
+        "73:                            <th>Humeur</th>",
+        "74:                            <th>Durée</th>",
+        "75:                            <th>Audio</th>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

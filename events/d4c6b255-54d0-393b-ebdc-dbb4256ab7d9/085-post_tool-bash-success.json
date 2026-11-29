@@ -1,0 +1,40 @@
+{
+  "seq": 85,
+  "received_at": "2026-11-29T19:55:29.766308+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "O4DuCxWwL",
+    "tool_input": {
+      "command": "sed -n '53,63p' musicverse/app/templates/library.html | cat -A"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sed -n '53,63p' musicverse/app/templates/library.html | cat -A",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "        {% if query %}$",
+        "        <p class=\"section-subtitle\" style=\"margin: 0 0 14px;\">RM-CM-)sultats pour M-BM-+ {{ query }} M-BM-;</p>$",
+        "        {% endif %}$",
+        "$",
+        "        {% for category, message in get_flashed_messages(with_categories=true) %}$",
+        "        <p class=\"flash-message {{ category }}\" role=\"status\">{{ message }}</p>$",
+        "        {% endfor %}$",
+        "        <p class=\"audio-hint\">Clique sur M-BM-+ Choisir l'audio M-BM-; pour associer ton fichier. Le bouton M-BM-+ M-CM-^Icouter M-BM-; apparaM-CM-.tra ensuite pour lancer la chanson.</p>$",
+        "$",
+        "        <section class=\"surface-card\" aria-label=\"Chansons de la bibliothM-CM-(que\">$",
+        "            {% if songs %}$",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

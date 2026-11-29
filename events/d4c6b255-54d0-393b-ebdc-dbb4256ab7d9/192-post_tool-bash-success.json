@@ -1,0 +1,31 @@
+{
+  "seq": 192,
+  "received_at": "2026-11-29T20:16:33.330069+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "T4nLJ7BxK",
+    "tool_input": {
+      "command": "grep -n \"Ajouter une chanson\\|+ Ajouter\" musicverse/app/templates/library.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"Ajouter une chanson\\|+ Ajouter\" musicverse/app/templates/library.html",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "50:            <button type=\"button\" class=\"primary-button\" onclick=\"showAddSongForm()\" style=\"margin-left: 12px;\">Ajouter une chanson</button>",
+        "276:                <h3>Ajouter une chanson</h3>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

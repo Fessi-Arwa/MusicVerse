@@ -343,6 +343,9 @@ button { color: inherit; }
 .audio-upload-button { position: relative; overflow: hidden; border-color: var(--line); background: rgba(255,255,255,.025); color: #ae9cbe; }
 .audio-file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .audio-upload-button:focus-within { outline: 2px solid #d6adff; outline-offset: 3px; }
+.add-song-audio-field { grid-column: 1 / -1; }
+.add-song-audio-button { width: fit-content; min-height: 42px; margin: 0; padding: 0 14px; }
+.selected-audio-name { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
 .flash-message { margin: 18px 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; }
 .flash-message.success { border-color: rgba(134,239,172,.22); background: rgba(22,101,52,.15); color: #bbf7d0; }
 .flash-message.error { border-color: rgba(248,113,113,.22); background: rgba(127,29,29,.16); color: #fecaca; }
@@ -817,4 +820,11 @@ button { color: inherit; }
 .modal-close:hover {
     background: rgba(255, 255, 255, 0.08);
     color: var(--text);
+}
+
+@media (max-width: 600px) {
+    .modal-overlay { padding: 10px; }
+    .modal-content { padding: 20px 16px; }
+    .form-grid { grid-template-columns: 1fr; gap: 12px; }
+    .add-song-audio-field { grid-column: auto; }
 }

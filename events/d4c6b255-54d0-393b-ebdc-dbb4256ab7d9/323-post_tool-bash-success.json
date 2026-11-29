@@ -1,0 +1,45 @@
+{
+  "seq": 323,
+  "received_at": "2026-11-29T20:41:38.812932+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0JbBT0yVn",
+    "tool_input": {
+      "command": "sed -n '220,235p' musicverse/app/templates/library.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sed -n '220,235p' musicverse/app/templates/library.html",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"genre\">Genre *</label>",
+        "                        <input type=\"text\" id=\"genre\" name=\"genre\" required maxlength=\"100\" value=\"{{ add_song_form.genre if add_song_form else '' }}\" placeholder=\"Ex: Rock\">",
+        "                    </div>",
+        "                    <div class=\"form-field\">",
+        "                        <label for=\"humeur\">Humeur *</label>",
+        "                        <input type=\"text\" id=\"humeur\" name=\"humeur\" required maxlength=\"100\" value=\"{{ add_song_form.humeur if add_song_form else '' }}\" placeholder=\"Ex: Épique\">",
+        "                    </div>",
+        "                </div>",
+        "                {% if add_song_errors %}",
+        "                <div class=\"form-errors\" style=\"color: #f87171; margin: 12px 0;\">",
+        "                    {% for error in add_song_errors %}",
+        "                    <p style=\"margin: 4px 0;\">{{ error }}</p>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

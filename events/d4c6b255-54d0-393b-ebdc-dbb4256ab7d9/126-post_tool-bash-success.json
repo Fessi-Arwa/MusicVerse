@@ -1,0 +1,40 @@
+{
+  "seq": 126,
+  "received_at": "2026-11-29T20:08:05.457594+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "TS5abKknM",
+    "tool_input": {
+      "command": "grep -A 10 \"\\.actions-cell\" musicverse/app/static/css/library.css"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -A 10 \"\\.actions-cell\" musicverse/app/static/css/library.css",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        ".actions-cell {",
+        "    white-space: nowrap;",
+        "    text-align: center;",
+        "}",
+        "",
+        ".action-button {",
+        "    width: 32px;",
+        "    height: 32px;",
+        "    padding: 0;",
+        "    margin: 0 2px;",
+        "    border: none;",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

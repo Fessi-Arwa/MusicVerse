@@ -1,0 +1,40 @@
+{
+  "seq": 260,
+  "received_at": "2026-11-29T20:37:47.480795+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "jlXpNYu9L",
+    "tool_input": {
+      "file_path": "musicverse/app/routes.py",
+      "old_string": [
+        "        # Validate required fields",
+        "        errors = []",
+        "        if not titre:",
+        "            errors.append(\"Le titre est obligatoire\")",
+        "        if not artiste:",
+        "            errors.append(\"L'artiste est obligatoire\")",
+        "        if not genre:",
+        "            errors.append(\"Le genre est obligatoire\")",
+        "        if not humeur:",
+        "            errors.append(\"L'humeur est obligatoire\")"
+      ],
+      "new_string": [
+        "        # Validate required fields",
+        "        errors = []",
+        "        if not titre:",
+        "            errors.append(\"Le titre est obligatoire\")",
+        "        if not artiste:",
+        "            errors.append(\"L'artiste est obligatoire\")",
+        "        if not genre:",
+        "            errors.append(\"Le genre est obligatoire\")"
+      ],
+      "replace_all": false
+    }
+  }
+}

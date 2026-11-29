@@ -3,240 +3,120 @@
     "id": 104,
     "titre": "Around the World",
     "artiste": "Daft Punk",
-    "album": "Homework",
-    "duree": 432,
-    "annee": 1997,
-    "genre": "Electro",
-    "humeur": "énergique",
-    "ecoutes": 42,
-    "derniere_ecoute": "2024-11-10"
+    "album": "Homework"
   },
   {
     "id": 105,
     "titre": "One More Time",
     "artiste": "Daft Punk",
-    "album": "Discovery",
-    "duree": 320,
-    "annee": 2001,
-    "genre": "Electro",
-    "humeur": "énergique",
-    "ecoutes": 58,
-    "derniere_ecoute": "2024-11-15"
+    "album": "Discovery"
   },
   {
     "id": 106,
     "titre": "Harder, Better, Faster, Stronger",
     "artiste": "Daft Punk",
-    "album": "Discovery",
-    "duree": 224,
-    "annee": 2001,
-    "genre": "Electro",
-    "humeur": "énergique",
-    "ecoutes": 35,
-    "derniere_ecoute": "2024-11-08"
+    "album": "Discovery"
   },
   {
     "id": 107,
     "titre": "Something About Us",
     "artiste": "Daft Punk",
-    "album": "Discovery",
-    "duree": 237,
-    "annee": 2001,
-    "genre": "Electro",
-    "humeur": "Calme",
-    "ecoutes": 22,
-    "derniere_ecoute": "2024-11-05"
+    "album": "Discovery"
   },
   {
     "id": 108,
     "titre": "Digital Love",
     "artiste": "Daft Punk",
-    "album": "Discovery",
-    "duree": 296,
-    "annee": 2001,
-    "genre": "Electro",
-    "humeur": "Romantique",
-    "ecoutes": 65,
-    "derniere_ecoute": "2024-11-20"
+    "album": "Discovery"
   },
   {
     "id": 109,
     "titre": "Clocks",
     "artiste": "Coldplay",
-    "album": "A Rush of Blood to the Head",
-    "duree": 311,
-    "annee": 2002,
-    "genre": "Rock",
-    "humeur": "Calme",
-    "ecoutes": 40,
-    "derniere_ecoute": "2024-11-12"
+    "album": "A Rush of Blood to the Head"
   },
   {
     "id": 110,
     "titre": "Fix You",
     "artiste": "Coldplay",
-    "album": "X&Y",
-    "duree": 295,
-    "annee": 2005,
-    "genre": "Rock",
-    "humeur": "Triste",
-    "ecoutes": 28,
-    "derniere_ecoute": "2024-11-03"
+    "album": "X&Y"
   },
   {
     "id": 111,
     "titre": "Viva La Vida",
     "artiste": "Coldplay",
-    "album": "Viva la Vida or Death and All His Friends",
-    "duree": 245,
-    "annee": 2008,
-    "genre": "Rock",
-    "humeur": "Calme",
-    "ecoutes": 50,
-    "derniere_ecoute": "2024-11-18"
+    "album": "Viva la Vida or Death and All His Friends"
   },
   {
     "id": 112,
     "titre": "Yellow",
     "artiste": "Coldplay",
-    "album": "Parachutes",
-    "duree": 259,
-    "annee": 2000,
-    "genre": "Rock",
-    "humeur": "Romantique",
-    "ecoutes": 72,
-    "derniere_ecoute": "2024-11-22"
+    "album": "Parachutes"
   },
   {
     "id": 113,
     "titre": "Bohemian Rhapsody",
     "artiste": "Queen",
-    "album": "A Night at the Opera",
-    "duree": 354,
-    "annee": 1975,
-    "genre": "Rock",
-    "humeur": "épique",
-    "ecoutes": 88,
-    "derniere_ecoute": "2024-11-19"
+    "album": "A Night at the Opera"
   },
   {
     "id": 114,
     "titre": "Don't Stop Me Now",
     "artiste": "Queen",
-    "album": "Jazz",
-    "duree": 210,
-    "annee": 1978,
-    "genre": "Rock",
-    "humeur": "énergique",
-    "ecoutes": 45,
-    "derniere_ecoute": "2024-11-14"
+    "album": "Jazz"
   },
   {
     "id": 115,
     "titre": "Somebody to Love",
     "artiste": "Queen",
-    "album": "A Day at the Races",
-    "duree": 295,
-    "annee": 1976,
-    "genre": "Rock",
-    "humeur": "émotionnel",
-    "ecoutes": 33,
-    "derniere_ecoute": "2024-11-07"
+    "album": "A Day at the Races"
   },
   {
     "id": 116,
     "titre": "Happier",
     "artiste": "Olivia Rodrigo",
-    "album": "SOUR",
-    "duree": 158,
-    "annee": 2021,
-    "genre": "Pop",
-    "humeur": "Triste",
-    "ecoutes": 18,
-    "derniere_ecoute": "2024-10-30"
+    "album": "SOUR"
   },
   {
     "id": 117,
     "titre": "drivers license",
     "artiste": "Olivia Rodrigo",
-    "album": "SOUR",
-    "duree": 242,
-    "annee": 2021,
-    "genre": "Pop",
-    "humeur": "Triste",
-    "ecoutes": 25,
-    "derniere_ecoute": "2024-11-02"
+    "album": "SOUR"
   },
   {
     "id": 118,
     "titre": "good 4 u",
     "artiste": "Olivia Rodrigo",
-    "album": "SOUR",
-    "duree": 178,
-    "annee": 2021,
-    "genre": "Pop",
-    "humeur": "énergique",
-    "ecoutes": 38,
-    "derniere_ecoute": "2024-11-16"
+    "album": "SOUR"
   },
   {
     "id": 119,
     "titre": "Blinding Lights",
     "artiste": "The Weeknd",
-    "album": "After Hours",
-    "duree": 200,
-    "annee": 2020,
-    "genre": "Pop",
-    "humeur": "énergique",
-    "ecoutes": 95,
-    "derniere_ecoute": "2024-11-21"
+    "album": "After Hours"
   },
   {
     "id": 120,
     "titre": "Save Your Tears",
     "artiste": "The Weeknd",
-    "album": "After Hours",
-    "duree": 215,
-    "annee": 2020,
-    "genre": "Pop",
-    "humeur": "Mélancolique",
-    "ecoutes": 48,
-    "derniere_ecoute": "2024-11-09"
+    "album": "After Hours"
   },
   {
     "id": 121,
     "titre": "Levitating",
     "artiste": "Dua Lipa",
-    "album": "Future Nostalgia",
-    "duree": 203,
-    "annee": 2020,
-    "genre": "Pop",
-    "humeur": "énergique",
-    "ecoutes": 62,
-    "derniere_ecoute": "2024-11-11"
+    "album": "Future Nostalgia"
   },
   {
     "id": 122,
     "titre": "Don't Start Now",
     "artiste": "Dua Lipa",
-    "album": "Future Nostalgia",
-    "duree": 183,
-    "annee": 2019,
-    "genre": "Pop",
-    "humeur": "énergique",
-    "ecoutes": 55,
-    "derniere_ecoute": "2024-11-04"
+    "album": "Future Nostalgia"
   },
   {
     "id": 123,
     "titre": "Physical",
     "artiste": "Dua Lipa",
-    "album": "Future Nostalgia",
-    "duree": 194,
-    "annee": 2020,
-    "genre": "Pop",
-    "humeur": "énergique",
-    "ecoutes": 30,
-    "derniere_ecoute": "2024-11-13"
+    "album": "Future Nostalgia"
   }
 ]

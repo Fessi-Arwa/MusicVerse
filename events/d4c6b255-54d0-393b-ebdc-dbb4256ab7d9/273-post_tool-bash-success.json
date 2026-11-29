@@ -1,0 +1,31 @@
+{
+  "seq": 273,
+  "received_at": "2026-11-29T20:38:25.332407+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "p3voB9gr7",
+    "tool_input": {
+      "command": "grep -n \"Durée\\|Année\\|Humeur\" musicverse/app/templates/library.html | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"Durée\\|Année\\|Humeur\" musicverse/app/templates/library.html | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "77:                            <th>Humeur</th>",
+        "78:                            <th>Durée</th>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

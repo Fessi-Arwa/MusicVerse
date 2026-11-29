@@ -50,6 +50,21 @@
             <div class="result-count"><strong>{{ songs|length }}</strong> titre(s)</div>
         </section>
 
+        {% if available_songs %}
+        <section class="surface-card" style="padding: 18px; margin-bottom: 18px;">
+            <form action="{{ url_for('playlists.add_song_to_playlist', playlist_id=playlist.id) }}" method="post" class="search-row">
+                <label class="sr-only" for="playlist-song-choice">Choisir un morceau</label>
+                <select id="playlist-song-choice" name="song_id" class="select-input" required>
+                    <option value="" disabled selected>Choisir un morceau de la bibliothèque</option>
+                    {% for song in available_songs %}
+                    <option value="{{ song.id }}">{{ song.titre }} — {{ song.artiste }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="primary-button">Ajouter à la playlist</button>
+            </form>
+        </section>
+        {% endif %}
+
         {% for category, message in get_flashed_messages(with_categories=true) %}
         <p class="flash-message {{ category }}" role="status">{{ message }}</p>
         {% endfor %}
@@ -61,7 +76,7 @@
                 <table class="song-table">
                     <thead>
                         <tr>
-                            <th class="favorite-cell">♡</th><th>Titre</th><th>Artiste</th><th>Album</th><th>Genre</th><th>Humeur</th><th>Durée</th><th>Audio</th><th class="listens-cell">Écoutes</th>
+                            <th class="favorite-cell">♡</th><th>Titre</th><th>Artiste</th><th>Album</th><th>Audio</th><th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -75,11 +90,12 @@
                             <td class="song-title">{{ song.titre }}</td>
                             <td class="song-artist">{{ song.artiste }}</td>
                             <td class="song-album">{{ song.album or '—' }}</td>
-                            <td><span class="mood-chip">{{ song.genre }}</span></td>
-                            <td><span class="mood-chip">{{ song.humeur }}</span></td>
-                            <td class="duration-cell">{{ "%d:%02d"|format(song.duree // 60, song.duree % 60) }}</td>
                             {% include "_song_audio_cell.html" %}
-                            <td class="listens-cell">{{ song.ecoutes }}</td>
+                            <td>
+                                <form action="{{ url_for('playlists.remove_playlist_song', playlist_id=playlist.id, song_id=song.id) }}" method="post">
+                                    <button type="submit" class="secondary-button">Retirer</button>
+                                </form>
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -87,7 +103,7 @@
             </div>
             {% else %}
             <div class="empty-state">
-                <div><span class="empty-icon">♫</span><strong>Playlist encore silencieuse</strong><br><span>Cette humeur n’a associé aucun morceau à la playlist.</span></div>
+                <div><span class="empty-icon">♫</span><strong>Playlist encore vide</strong><br><span>Ajoute un morceau depuis ta bibliothèque.</span></div>
             </div>
             {% endif %}
         </section>

@@ -1,0 +1,46 @@
+{
+  "seq": 82,
+  "received_at": "2026-11-29T19:55:24.558511+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "GR9E6wPIl",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/library.html",
+      "old_string": [
+        "                    <thead>",
+        "                        <tr>",
+        "                            <th class=\"favorite-cell\"><span class=\"sr-only\">Favori</span>♡</th>",
+        "                            <th>Titre</th>",
+        "                            <th>Artiste</th>",
+        "                            <th>Album</th>",
+        "                            <th>Genre</th>",
+        "                            <th>Humeur</th>",
+        "                            <th>Durée</th>",
+        "                            <th>Audio</th>",
+        "                            <th class=\"listens-cell\">Écoutes</th>",
+        "                        </tr>",
+        "                    </thead>"
+      ],
+      "new_string": [
+        "                    <thead>",
+        "                        <tr>",
+        "                            <th class=\"favorite-cell\"><span class=\"sr-only\">Favori</span>♡</th>",
+        "                            <th>Titre</th>",
+        "                            <th>Artiste</th>",
+        "                            <th>Album</th>",
+        "                            <th>Genre</th>",
+        "                            <th>Audio</th>",
+        "                            <th class=\"listens-cell\">Écoutes</th>",
+        "                        </tr>",
+        "                    </thead>"
+      ],
+      "replace_all": false
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "seq": 289,
+  "received_at": "2026-11-29T20:39:05.027605+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sHEbdbHUw",
+    "tool_input": {
+      "command": "grep -n \"Durée\\|Année\\|Humeur\" musicverse/app/templates/library.html | grep -v \"th>\" | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"Durée\\|Année\\|Humeur\" musicverse/app/templates/library.html | grep -v \"th>\" | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "222:                        <label for=\"duree\">Durée (secondes) *</label>",
+        "226:                        <label for=\"annee\">Année *</label>",
+        "234:                        <label for=\"humeur\">Humeur *</label>",
+        "275:                        <label for=\"edit-duree\">Durée (secondes) *</label>",
+        "279:                        <label for=\"edit-annee\">Année *</label>",
+        "287:                        <label for=\"edit-humeur\">Humeur *</label>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

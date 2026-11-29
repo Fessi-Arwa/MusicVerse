@@ -1,0 +1,17 @@
+{
+  "seq": 151,
+  "received_at": "2026-11-29T20:13:02.153020+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Aubo24vjR",
+    "tool_input": {
+      "command": "tail -20 musicverse/app/static/css/library.css"
+    }
+  }
+}

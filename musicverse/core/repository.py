@@ -20,13 +20,7 @@ def get_all_songs() -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
-                duree=row["duree"],
-                annee=row["annee"],
-                genre=row["genre"],
-                humeur=row["humeur"],
                 is_favorite=bool(row["is_favorite"]),
-                ecoutes=row["ecoutes"],
-                derniere_ecoute=row["derniere_ecoute"],
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
                 lyrics=row["lyrics"] or ""
@@ -47,13 +41,7 @@ def get_song_by_id(song_id: int) -> Optional[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
-                duree=row["duree"],
-                annee=row["annee"],
-                genre=row["genre"],
-                humeur=row["humeur"],
                 is_favorite=bool(row["is_favorite"]),
-                ecoutes=row["ecoutes"],
-                derniere_ecoute=row["derniere_ecoute"],
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
                 lyrics=row["lyrics"] or ""
@@ -62,15 +50,14 @@ def get_song_by_id(song_id: int) -> Optional[Song]:
 
 
 def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:
-    """Search songs by titre, artiste, album, genre, or humeur (partial match)."""
+    """Search songs by title, artist, or album (partial match)."""
     with get_db_connection() as conn:
         cursor = conn.cursor()
         search_pattern = f"%{query}%"
         cursor.execute("""
             SELECT * FROM songs
             WHERE titre LIKE ? OR artiste LIKE ? OR album LIKE ?
-                   OR genre LIKE ? OR humeur LIKE ?
-        """, (search_pattern, search_pattern, search_pattern, search_pattern, search_pattern))
+        """, (search_pattern, search_pattern, search_pattern))
         rows = cursor.fetchall()
         songs = [
             Song(
@@ -78,13 +65,7 @@ def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
-                duree=row["duree"],
-                annee=row["annee"],
-                genre=row["genre"],
-                humeur=row["humeur"],
                 is_favorite=bool(row["is_favorite"]),
-                ecoutes=row["ecoutes"],
-                derniere_ecoute=row["derniere_ecoute"],
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
                 lyrics=row["lyrics"] or ""
@@ -108,13 +89,7 @@ def get_favorite_songs() -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
-                duree=row["duree"],
-                annee=row["annee"],
-                genre=row["genre"],
-                humeur=row["humeur"],
                 is_favorite=True,
-                ecoutes=row["ecoutes"],
-                derniere_ecoute=row["derniere_ecoute"],
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
                 lyrics=row["lyrics"] or ""
@@ -163,15 +138,6 @@ def get_all_playlists() -> List[Playlist]:
         ]
 
 
-def get_unique_moods() -> List[str]:
-    """Get all unique humeurs from the songs database."""
-    with get_db_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute("SELECT DISTINCT humeur FROM songs ORDER BY humeur")
-        rows = cursor.fetchall()
-        return [row["humeur"] for row in rows]
-
-
 def get_playlist_by_id(playlist_id: int) -> Optional[Playlist]:
     """Get a playlist by its ID. Returns None if not found."""
     with get_db_connection() as conn:
@@ -200,13 +166,7 @@ def get_playlist_songs(playlist_id: int) -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
-                duree=row["duree"],
-                annee=row["annee"],
-                genre=row["genre"],
-                humeur=row["humeur"],
                 is_favorite=bool(row["is_favorite"]),
-                ecoutes=row["ecoutes"],
-                derniere_ecoute=row["derniere_ecoute"],
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
                 lyrics=row["lyrics"] or ""
@@ -258,17 +218,6 @@ def delete_playlist(playlist_id: int) -> None:
         conn.commit()
 
 
-def update_song_ecoutes(song_id: int, count: int) -> None:
-    """Increment the écoutes counter for a song by count."""
-    with get_db_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(
-            "UPDATE songs SET ecoutes = ecoutes + ?, derniere_ecoute = date('now') WHERE id = ?",
-            (count, song_id)
-        )
-        conn.commit()
-
-
 def set_song_audio_file(song_id: int, audio_file: str) -> None:
     """Associate a locally uploaded audio file with a song."""
     with get_db_connection() as conn:
@@ -299,57 +248,28 @@ def set_song_lyrics(song_id: int, lyrics: str) -> None:
         conn.commit()
 
 
-def get_songs_by_mood(mood: str) -> List[Song]:
-    """Get all songs with a specific humeur."""
-    with get_db_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute("SELECT * FROM songs WHERE humeur = ?", (mood,))
-        rows = cursor.fetchall()
-        return [
-            Song(
-                id=row["id"],
-                titre=row["titre"],
-                artiste=row["artiste"],
-                album=row["album"],
-                duree=row["duree"],
-                annee=row["annee"],
-                genre=row["genre"],
-                humeur=row["humeur"],
-                is_favorite=bool(row["is_favorite"]),
-                ecoutes=row["ecoutes"],
-                derniere_ecoute=row["derniere_ecoute"],
-                audio_file=row["audio_file"],
-                cover_file=row["cover_file"],
-                lyrics=row["lyrics"] or ""
-            )
-            for row in rows
-        ]
-
-
-def create_song(titre: str, artiste: str, album: str, duree: int, annee: int, genre: str, humeur: str) -> Song:
+def create_song(
+    titre: str,
+    artiste: str,
+    album: Optional[str],
+) -> Song:
     """Create a new song in the database.
     
-    The song is inserted with auto-generated ID, default values for is_favorite,
-    ecoutes, and optional fields.
+    The song is inserted with an auto-generated ID and no statistics.
     
     Args:
         titre: Song title (required)
         artiste: Artist name (required)
         album: Album name (optional)
-        duree: Duration in seconds (required)
-        annee: Year (required)
-        genre: Genre (required)
-        humeur: Mood (required)
-    
     Returns:
         The created Song object with its auto-generated ID.
     """
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
-            INSERT INTO songs (titre, artiste, album, duree, annee, genre, humeur)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-        """, (titre, artiste, album, duree, annee, genre, humeur))
+            INSERT INTO songs (titre, artiste, album)
+            VALUES (?, ?, ?)
+        """, (titre, artiste, album))
         song_id = cursor.lastrowid
         conn.commit()
         
@@ -361,42 +281,22 @@ def create_song(titre: str, artiste: str, album: str, duree: int, annee: int, ge
             titre=row["titre"],
             artiste=row["artiste"],
             album=row["album"],
-            duree=row["duree"],
-            annee=row["annee"],
-            genre=row["genre"],
-            humeur=row["humeur"],
             is_favorite=bool(row["is_favorite"]),
-            ecoutes=row["ecoutes"],
-            derniere_ecoute=row["derniere_ecoute"],
             audio_file=row["audio_file"],
             cover_file=row["cover_file"],
             lyrics=row["lyrics"] or ""
         )
 
 
-def update_song(song_id: int, titre: str, artiste: str, album: str, duree: int, annee: int, genre: str, humeur: str) -> Optional[Song]:
-    """Update an existing song in the database.
-    
-    Args:
-        song_id: ID of the song to update.
-        titre: New title.
-        artiste: New artist.
-        album: New album.
-        duree: New duration in seconds.
-        annee: New year.
-        genre: New genre.
-        humeur: New mood.
-    
-    Returns:
-        The updated Song object, or None if song_id does not exist.
-    """
+def update_song(song_id: int, titre: str, artiste: str, album: Optional[str]) -> Optional[Song]:
+    """Update a song's title, artist, and album."""
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
             UPDATE songs 
-            SET titre = ?, artiste = ?, album = ?, duree = ?, annee = ?, genre = ?, humeur = ?
+            SET titre = ?, artiste = ?, album = ?
             WHERE id = ?
-        """, (titre, artiste, album, duree, annee, genre, humeur, song_id))
+        """, (titre, artiste, album, song_id))
         conn.commit()
         
         if cursor.rowcount == 0:
@@ -411,13 +311,7 @@ def update_song(song_id: int, titre: str, artiste: str, album: str, duree: int, 
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
-                duree=row["duree"],
-                annee=row["annee"],
-                genre=row["genre"],
-                humeur=row["humeur"],
                 is_favorite=bool(row["is_favorite"]),
-                ecoutes=row["ecoutes"],
-                derniere_ecoute=row["derniere_ecoute"],
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
                 lyrics=row["lyrics"] or ""
@@ -439,55 +333,3 @@ def delete_song(song_id: int) -> bool:
         cursor.execute("DELETE FROM songs WHERE id = ?", (song_id,))
         conn.commit()
         return cursor.rowcount > 0
-
-
-def get_stats() -> dict:
-    """Get statistics: top 3 artistes, top 3 genres, most listened song.
-    
-    Artists and genres are ranked by total écoutes (SUM), with stable ordering
-    (alphabetical) in case of ties.
-    """
-    with get_db_connection() as conn:
-        cursor = conn.cursor()
-        
-        # Top 3 artistes (par total d'écoutes)
-        cursor.execute("""
-            SELECT artiste, SUM(ecoutes) as total_ecoutes
-            FROM songs
-            GROUP BY artiste
-            ORDER BY total_ecoutes DESC, artiste ASC
-            LIMIT 3
-        """)
-        top_artistes = [{"artiste": row["artiste"], "total_ecoutes": row["total_ecoutes"]}
-                        for row in cursor.fetchall()]
-        
-        # Top 3 genres (par total d'écoutes)
-        cursor.execute("""
-            SELECT genre, SUM(ecoutes) as total_ecoutes
-            FROM songs
-            GROUP BY genre
-            ORDER BY total_ecoutes DESC, genre ASC
-            LIMIT 3
-        """)
-        top_genres = [{"genre": row["genre"], "total_ecoutes": row["total_ecoutes"]}
-                      for row in cursor.fetchall()]
-        
-        # Chanson la plus écoutée
-        cursor.execute("""
-            SELECT titre, artiste, ecoutes
-            FROM songs
-            ORDER BY ecoutes DESC, titre ASC
-            LIMIT 1
-        """)
-        top_song = cursor.fetchone()
-        most_listened = {
-            "titre": top_song["titre"],
-            "artiste": top_song["artiste"],
-            "ecoutes": top_song["ecoutes"]
-        } if top_song else None
-        
-        return {
-            "top_artistes": top_artistes,
-            "top_genres": top_genres,
-            "most_listened": most_listened
-        }
