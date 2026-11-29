@@ -1,0 +1,59 @@
+{
+  "seq": 39,
+  "received_at": "2026-11-29T19:26:56.876107+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "Y7MMyheI4",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_audio_dock.html",
+      "old_string": [
+        "        <audio id=\"music-player\" controls preload=\"none\">",
+        "            Votre navigateur ne prend pas en charge la lecture audio.",
+        "        </audio>",
+        "",
+        "        <section class=\"lyrics-section\" aria-labelledby=\"lyrics-heading\">",
+        "            <div class=\"lyrics-heading-row\">",
+        "                <div>",
+        "                    <p class=\"eyebrow\">À suivre</p>",
+        "                    <h3 id=\"lyrics-heading\">Paroles</h3>",
+        "                </div>",
+        "                <button class=\"lyrics-edit-toggle\" id=\"lyrics-edit-toggle\" type=\"button\">Modifier</button>",
+        "            </div>",
+        "            <p class=\"lyrics-empty\" id=\"lyrics-empty\">Les paroles ne sont pas ajoutées pour ce morceau.</p>",
+        "            <pre class=\"lyrics-display\" id=\"lyrics-display\" hidden></pre>",
+        "            <form class=\"lyrics-form\" id=\"lyrics-form\" method=\"post\" hidden>",
+        "                <label for=\"lyrics-input\">Colle ou saisis les paroles que tu peux utiliser</label>",
+        "                <textarea id=\"lyrics-input\" name=\"lyrics\" rows=\"9\" maxlength=\"20000\" placeholder=\"Les paroles de la chanson…\"></textarea>",
+        "                <div class=\"lyrics-form-actions\">",
+        "                    <span class=\"lyrics-status\" id=\"lyrics-status\" aria-live=\"polite\"></span>",
+        "                    <button class=\"primary-button\" type=\"submit\">Enregistrer</button>",
+        "                </div>",
+        "            </form>",
+        "        </section>",
+        "        <p class=\"player-credit\">Pochettes et paroles ajoutées depuis tes fichiers ou par toi.</p>"
+      ],
+      "new_string": [
+        "        <audio id=\"music-player\" controls preload=\"none\">",
+        "            Votre navigateur ne prend pas en charge la lecture audio.",
+        "        </audio>",
+        "",
+        "        <p class=\"player-credit\">Pochettes ajoutées depuis tes fichiers ou par toi.</p>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_audio_dock.html",
+      "lines_changed": 24,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

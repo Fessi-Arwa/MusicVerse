@@ -10,12 +10,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const placeholderAlbum = document.getElementById('cover-placeholder-album');
     const coverForm = document.getElementById('cover-upload-form');
     const coverInput = document.getElementById('cover-file-input');
-    const lyricsForm = document.getElementById('lyrics-form');
-    const lyricsInput = document.getElementById('lyrics-input');
-    const lyricsDisplay = document.getElementById('lyrics-display');
-    const lyricsEmpty = document.getElementById('lyrics-empty');
-    const lyricsStatus = document.getElementById('lyrics-status');
-    const lyricsEditToggle = document.getElementById('lyrics-edit-toggle');
     const closeButton = document.getElementById('player-close');
 
     // Mini Player elements
@@ -88,8 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
             artist: artist.textContent,
             album: album.textContent,
             coverUrl: cover.hidden ? '' : cover.src,
-            lyrics: lyricsInput.value,
-            lyricsUrl: lyricsForm.action,
             coverUploadUrl: coverForm.action,
         };
         sessionStorage.setItem('musicverse-player-state', JSON.stringify(state));
@@ -109,13 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
         artist.textContent = state.artist || '';
         album.textContent = state.album || '';
         placeholderAlbum.textContent = state.album || 'Pochette à ajouter';
-        lyricsForm.action = state.lyricsUrl || '';
         coverForm.action = state.coverUploadUrl || '';
-        lyricsInput.value = state.lyrics || '';
-        lyricsDisplay.textContent = lyricsInput.value;
-        lyricsDisplay.hidden = !lyricsInput.value;
-        lyricsEmpty.hidden = Boolean(lyricsInput.value);
-        lyricsEditToggle.textContent = lyricsInput.value ? 'Modifier' : 'Ajouter';
         if (state.coverUrl) {
             cover.src = state.coverUrl;
             cover.hidden = false;
@@ -156,14 +142,6 @@ document.addEventListener('DOMContentLoaded', () => {
             album.textContent = button.dataset.album || 'Album non renseigné';
             placeholderAlbum.textContent = button.dataset.album || 'Pochette à ajouter';
             coverForm.action = button.dataset.coverUploadUrl;
-            lyricsForm.action = button.dataset.lyricsUrl;
-            lyricsInput.value = button.dataset.lyrics || '';
-            lyricsStatus.textContent = '';
-            lyricsForm.hidden = true;
-            lyricsEditToggle.textContent = lyricsInput.value ? 'Modifier' : 'Ajouter';
-            lyricsDisplay.textContent = lyricsInput.value;
-            lyricsDisplay.hidden = !lyricsInput.value;
-            lyricsEmpty.hidden = Boolean(lyricsInput.value);
 
             const coverUrl = button.dataset.coverUrl;
             if (coverUrl) {
@@ -234,35 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !overlay.hidden && !isMinimized) closePanel();
-    });
-
-    lyricsEditToggle.addEventListener('click', () => {
-        lyricsForm.hidden = !lyricsForm.hidden;
-        if (!lyricsForm.hidden) lyricsInput.focus();
-    });
-
-    lyricsForm.addEventListener('submit', async event => {
-        event.preventDefault();
-        lyricsStatus.textContent = 'Enregistrement…';
-        try {
-            const response = await fetch(lyricsForm.action, {
-                method: 'POST',
-                body: new FormData(lyricsForm),
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
-            });
-            const result = await response.json();
-            if (!response.ok || !result.success) throw new Error(result.error || 'Impossible d’enregistrer les paroles.');
-            const currentButton = lastPlayButton;
-            currentButton.dataset.lyrics = lyricsInput.value;
-            lyricsDisplay.textContent = lyricsInput.value;
-            lyricsDisplay.hidden = !lyricsInput.value;
-            lyricsEmpty.hidden = Boolean(lyricsInput.value);
-            lyricsForm.hidden = true;
-            lyricsEditToggle.textContent = lyricsInput.value ? 'Modifier' : 'Ajouter';
-            lyricsStatus.textContent = 'Paroles enregistrées';
-        } catch (error) {
-            lyricsStatus.textContent = error.message;
-        }
     });
 
     document.querySelectorAll('.audio-upload-form input[type="file"]').forEach(input => {

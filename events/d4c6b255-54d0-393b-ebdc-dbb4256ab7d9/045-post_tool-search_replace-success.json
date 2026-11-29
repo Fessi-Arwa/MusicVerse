@@ -1,0 +1,48 @@
+{
+  "seq": 45,
+  "received_at": "2026-11-29T19:27:08.909598+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "e6Xkxg56C",
+    "tool_input": {
+      "file_path": "musicverse/app/static/js/player.js",
+      "old_string": [
+        "        title.textContent = state.title || '';",
+        "        artist.textContent = state.artist || '';",
+        "        album.textContent = state.album || '';",
+        "        placeholderAlbum.textContent = state.album || 'Pochette à ajouter';",
+        "        lyricsForm.action = state.lyricsUrl || '';",
+        "        coverForm.action = state.coverUploadUrl || '';",
+        "        lyricsInput.value = state.lyrics || '';",
+        "        lyricsDisplay.textContent = lyricsInput.value;",
+        "        lyricsDisplay.hidden = !lyricsInput.value;",
+        "        lyricsEmpty.hidden = Boolean(lyricsInput.value);",
+        "        lyricsEditToggle.textContent = lyricsInput.value ? 'Modifier' : 'Ajouter';",
+        "        if (state.coverUrl) {"
+      ],
+      "new_string": [
+        "        title.textContent = state.title || '';",
+        "        artist.textContent = state.artist || '';",
+        "        album.textContent = state.album || '';",
+        "        placeholderAlbum.textContent = state.album || 'Pochette à ajouter';",
+        "        coverForm.action = state.coverUploadUrl || '';",
+        "        if (state.coverUrl) {"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\static\\js\\player.js",
+      "lines_changed": 12,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

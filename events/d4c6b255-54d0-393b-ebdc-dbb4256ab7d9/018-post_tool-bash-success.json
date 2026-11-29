@@ -1,0 +1,30 @@
+{
+  "seq": 18,
+  "received_at": "2026-11-29T19:08:10.288026+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fmHhf8v9N",
+    "tool_input": {
+      "command": "grep -r \"TON PROCHAIN MIX\" . --include=\"*.html\" --include=\"*.js\" --include=\"*.jsx\" --include=\"*.ts\" --include=\"*.tsx\" --include=\"*.css\" --include=\"*.scss\" --include=\"*.py\" --include=\"*.md\" 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -r \"TON PROCHAIN MIX\" . --include=\"*.html\" --include=\"*.js\" --include=\"*.jsx\" --include=\"*.ts\" --include=\"*.tsx\" --include=\"*.css\" --include=\"*.scss\" --include=\"*.py\" --include=\"*.md\" 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./musicverse/app/templates/_sidebar.html:        <span class=\"promo-kicker\">TON PROCHAIN MIX</span>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "seq": 51,
+  "received_at": "2026-11-29T19:27:20.293666+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "v7ZWmiXKh",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_song_audio_cell.html",
+      "old_string": "    <button type=\"button\" class=\"play-track-button\" data-song-id=\"{{ song.id }}\" data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=song.id) }}\" data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}\" data-lyrics-url=\"{{ url_for('library.update_song_lyrics', song_id=song.id) }}\" data-cover-upload-url=\"{{ url_for('library.upload_song_cover', song_id=song.id) }}\" data-title=\"{{ song.titre }}\" data-artist=\"{{ song.artiste }}\" data-album=\"{{ song.album or '' }}\" data-lyrics=\"{{ song.lyrics or '' }}\" aria-label=\"Écouter {{ song.titre }} de {{ song.artiste }}\">",
+      "new_string": "    <button type=\"button\" class=\"play-track-button\" data-song-id=\"{{ song.id }}\" data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=song.id) }}\" data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}\" data-cover-upload-url=\"{{ url_for('library.upload_song_cover', song_id=song.id) }}\" data-title=\"{{ song.titre }}\" data-artist=\"{{ song.artiste }}\" data-album=\"{{ song.album or '' }}\" aria-label=\"Écouter {{ song.titre }} de {{ song.artiste }}\">",
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_song_audio_cell.html",
+      "lines_changed": 1,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

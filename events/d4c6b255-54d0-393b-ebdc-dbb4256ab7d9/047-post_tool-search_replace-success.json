@@ -1,0 +1,52 @@
+{
+  "seq": 47,
+  "received_at": "2026-11-29T19:27:12.580117+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "LqiScWlHl",
+    "tool_input": {
+      "file_path": "musicverse/app/static/js/player.js",
+      "old_string": [
+        "            title.textContent = button.dataset.title;",
+        "            artist.textContent = button.dataset.artist;",
+        "            album.textContent = button.dataset.album || 'Album non renseigné';",
+        "            placeholderAlbum.textContent = button.dataset.album || 'Pochette à ajouter';",
+        "            coverForm.action = button.dataset.coverUploadUrl;",
+        "            lyricsForm.action = button.dataset.lyricsUrl;",
+        "            lyricsInput.value = button.dataset.lyrics || '';",
+        "            lyricsStatus.textContent = '';",
+        "            lyricsForm.hidden = true;",
+        "            lyricsEditToggle.textContent = lyricsInput.value ? 'Modifier' : 'Ajouter';",
+        "            lyricsDisplay.textContent = lyricsInput.value;",
+        "            lyricsDisplay.hidden = !lyricsInput.value;",
+        "            lyricsEmpty.hidden = Boolean(lyricsInput.value);",
+        "",
+        "            const coverUrl = button.dataset.coverUrl;"
+      ],
+      "new_string": [
+        "            title.textContent = button.dataset.title;",
+        "            artist.textContent = button.dataset.artist;",
+        "            album.textContent = button.dataset.album || 'Album non renseigné';",
+        "            placeholderAlbum.textContent = button.dataset.album || 'Pochette à ajouter';",
+        "            coverForm.action = button.dataset.coverUploadUrl;",
+        "",
+        "            const coverUrl = button.dataset.coverUrl;"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\static\\js\\player.js",
+      "lines_changed": 15,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -108,10 +108,9 @@
                             data-song-id="{{ featured_song.id }}"
                             data-audio-url="{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}"
                             data-cover-url="{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}"
-                            data-lyrics-url="{{ url_for('library.update_song_lyrics', song_id=featured_song.id) }}"
                             data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}"
                             data-title="{{ featured_song.titre }}" data-artist="{{ featured_song.artiste }}"
-                            data-album="{{ featured_song.album or '' }}" data-lyrics="{{ featured_song.lyrics or '' }}"
+                            data-album="{{ featured_song.album or '' }}"
                             aria-label="Écouter {{ featured_song.titre }}">▶</button>
                     </div>
                     {% else %}

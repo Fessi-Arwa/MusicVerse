@@ -1,0 +1,34 @@
+{
+  "seq": 24,
+  "received_at": "2026-11-29T19:25:36.665097+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "O3JLiCwI4",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_sidebar.html",
+      "old_string": [
+        "    <section class=\"sidebar-promo\" aria-label=\"Créer un mix\">",
+        "        <span class=\"promo-kicker\">TON PROCHAIN MIX</span>",
+        "        <h2>Une humeur, une playlist.</h2>",
+        "        <p>Choisis ton ambiance et retrouve les titres qui vont avec.</p>",
+        "        <a href=\"{{ url_for('playlists.list_playlists') }}\" class=\"sidebar-promo-link\">Créer un mix <span aria-hidden=\"true\">→</span></a>",
+        "    </section>",
+        "",
+        "    <div class=\"sidebar-bottom\">"
+      ],
+      "new_string": "    <div class=\"sidebar-bottom\">",
+      "replace_all": false
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "block 0: old_str not found in C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_sidebar.html",
+    "tool_error": "block 0: old_str not found in C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_sidebar.html",
+    "duration_ms": 0
+  }
+}

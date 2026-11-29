@@ -1,0 +1,32 @@
+{
+  "seq": 31,
+  "received_at": "2026-11-29T19:26:40.731557+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Z5l2UxRgz",
+    "tool_input": {
+      "command": "find . -type f \\( -name \"*.html\" -o -name \"*.js\" \\) | grep -i -E \"(player|audio|lecteur)\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find . -type f \\( -name \"*.html\" -o -name \"*.js\" \\) | grep -i -E \"(player|audio|lecteur)\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./musicverse/app/static/js/player.js",
+        "./musicverse/app/templates/_audio_dock.html",
+        "./musicverse/app/templates/_song_audio_cell.html",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

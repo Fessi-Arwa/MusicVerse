@@ -1,0 +1,54 @@
+{
+  "seq": 42,
+  "received_at": "2026-11-29T19:27:04.916748+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "QelWurfnx",
+    "tool_input": {
+      "file_path": "musicverse/app/static/js/player.js",
+      "old_string": [
+        "    const persistPlayerState = () => {",
+        "        if (!player.dataset.audioUrl) return;",
+        "        const state = {",
+        "            audioUrl: player.dataset.audioUrl,",
+        "            currentTime: Number.isFinite(player.currentTime) ? player.currentTime : 0,",
+        "            wasPlaying: !player.paused,",
+        "            minimized: isMinimized,",
+        "            title: title.textContent,",
+        "            artist: artist.textContent,",
+        "            album: album.textContent,",
+        "            coverUrl: cover.hidden ? '' : cover.src,",
+        "            lyrics: lyricsInput.value,",
+        "            lyricsUrl: lyricsForm.action,",
+        "            coverUploadUrl: coverForm.action,",
+        "        };",
+        "        sessionStorage.setItem('musicverse-player-state', JSON.stringify(state));",
+        "    };"
+      ],
+      "new_string": [
+        "    const persistPlayerState = () => {",
+        "        if (!player.dataset.audioUrl) return;",
+        "        const state = {",
+        "            audioUrl: player.dataset.audioUrl,",
+        "            currentTime: Number.isFinite(player.currentTime) ? player.currentTime : 0,",
+        "            wasPlaying: !player.paused,",
+        "            minimized: isMinimized,",
+        "            title: title.textContent,",
+        "            artist: artist.textContent,",
+        "            album: album.textContent,",
+        "            coverUrl: cover.hidden ? '' : cover.src,",
+        "            coverUploadUrl: coverForm.action,",
+        "        };",
+        "        sessionStorage.setItem('musicverse-player-state', JSON.stringify(state));",
+        "    };"
+      ],
+      "replace_all": false
+    }
+  }
+}

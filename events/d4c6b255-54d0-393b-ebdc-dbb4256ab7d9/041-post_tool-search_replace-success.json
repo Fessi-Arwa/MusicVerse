@@ -1,0 +1,60 @@
+{
+  "seq": 41,
+  "received_at": "2026-11-29T19:27:01.499896+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "tRo8XQJdt",
+    "tool_input": {
+      "file_path": "musicverse/app/static/js/player.js",
+      "old_string": [
+        "    const overlay = document.getElementById('player-overlay');",
+        "    const panel = document.getElementById('audio-dock');",
+        "    const player = document.getElementById('music-player');",
+        "    const title = document.getElementById('player-title');",
+        "    const artist = document.getElementById('player-artist');",
+        "    const album = document.getElementById('player-album');",
+        "    const cover = document.getElementById('player-cover');",
+        "    const coverPlaceholder = document.getElementById('player-cover-placeholder');",
+        "    const placeholderAlbum = document.getElementById('cover-placeholder-album');",
+        "    const coverForm = document.getElementById('cover-upload-form');",
+        "    const coverInput = document.getElementById('cover-file-input');",
+        "    const lyricsForm = document.getElementById('lyrics-form');",
+        "    const lyricsInput = document.getElementById('lyrics-input');",
+        "    const lyricsDisplay = document.getElementById('lyrics-display');",
+        "    const lyricsEmpty = document.getElementById('lyrics-empty');",
+        "    const lyricsStatus = document.getElementById('lyrics-status');",
+        "    const lyricsEditToggle = document.getElementById('lyrics-edit-toggle');",
+        "    const closeButton = document.getElementById('player-close');"
+      ],
+      "new_string": [
+        "    const overlay = document.getElementById('player-overlay');",
+        "    const panel = document.getElementById('audio-dock');",
+        "    const player = document.getElementById('music-player');",
+        "    const title = document.getElementById('player-title');",
+        "    const artist = document.getElementById('player-artist');",
+        "    const album = document.getElementById('player-album');",
+        "    const cover = document.getElementById('player-cover');",
+        "    const coverPlaceholder = document.getElementById('player-cover-placeholder');",
+        "    const placeholderAlbum = document.getElementById('cover-placeholder-album');",
+        "    const coverForm = document.getElementById('cover-upload-form');",
+        "    const coverInput = document.getElementById('cover-file-input');",
+        "    const closeButton = document.getElementById('player-close');"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\static\\js\\player.js",
+      "lines_changed": 18,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

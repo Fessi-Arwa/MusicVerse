@@ -1,0 +1,39 @@
+{
+  "seq": 52,
+  "received_at": "2026-11-29T19:27:23.524590+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "m0pXncB5J",
+    "tool_input": {
+      "file_path": "musicverse/app/templates/_sidebar.html",
+      "old_string": [
+        "            <button type=\"button\" class=\"mini-play play-track-button\"",
+        "                data-song-id=\"{{ featured_song.id }}\"",
+        "                data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}\"",
+        "                data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}\"",
+        "                data-lyrics-url=\"{{ url_for('library.update_song_lyrics', song_id=featured_song.id) }}\"",
+        "                data-cover-upload-url=\"{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}\"",
+        "                data-title=\"{{ featured_song.titre }}\" data-artist=\"{{ featured_song.artiste }}\"",
+        "                data-album=\"{{ featured_song.album or '' }}\" data-lyrics=\"{{ featured_song.lyrics or '' }}\"",
+        "                aria-label=\"Écouter {{ featured_song.titre }}\">▶</button>"
+      ],
+      "new_string": [
+        "            <button type=\"button\" class=\"mini-play play-track-button\"",
+        "                data-song-id=\"{{ featured_song.id }}\"",
+        "                data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}\"",
+        "                data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}\"",
+        "                data-cover-upload-url=\"{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}\"",
+        "                data-title=\"{{ featured_song.titre }}\" data-artist=\"{{ featured_song.artiste }}\"",
+        "                data-album=\"{{ featured_song.album or '' }}\"",
+        "                aria-label=\"Écouter {{ featured_song.titre }}\">▶</button>"
+      ],
+      "replace_all": false
+    }
+  }
+}

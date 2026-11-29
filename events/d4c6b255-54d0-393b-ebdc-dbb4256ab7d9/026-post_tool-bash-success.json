@@ -1,0 +1,54 @@
+{
+  "seq": 26,
+  "received_at": "2026-11-29T19:25:38.612992+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\d4c6b255-54d0-393b-ebdc-dbb4256ab7d9",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AkLAiwa1L",
+    "tool_input": {
+      "command": "cat -A musicverse/app/templates/_sidebar.html | head -25"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cat -A musicverse/app/templates/_sidebar.html | head -25",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "<div class=\"sidebar-scrim\" id=\"sidebar-scrim\" hidden></div>$",
+        "<aside class=\"sidebar\" id=\"dashboard-sidebar\" aria-label=\"Navigation principale\">$",
+        "    <a href=\"{{ url_for('home') }}\" class=\"dashboard-brand\" aria-label=\"MusicVerse, accueil\">$",
+        "        <span class=\"brand-mark\" aria-hidden=\"true\">M-bM-^YM-+</span>$",
+        "        <span>Music<span class=\"brand-accent\">Verse</span></span>$",
+        "    </a>$",
+        "$",
+        "    <nav class=\"sidebar-nav\">$",
+        "        <a href=\"{{ url_for('home') }}\" class=\"sidebar-link {% if active_page == 'home' %}active{% endif %}\" {% if active_page == 'home' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">M-bM-^LM-^B</span>Accueil</a>$",
+        "        <a href=\"{{ url_for('library.library') }}\" class=\"sidebar-link {% if active_page == 'library' %}active{% endif %}\" {% if active_page == 'library' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">M-bM-^VM-$</span>Ma bibliothM-CM-(que</a>$",
+        "        <a href=\"{{ url_for('playlists.list_playlists') }}\" class=\"sidebar-link {% if active_page == 'playlists' %}active{% endif %}\" {% if active_page == 'playlists' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">M-bM-^YM-+</span>Playlists</a>$",
+        "        <a href=\"{{ url_for('library.library') }}\" class=\"sidebar-link\"><span aria-hidden=\"true\">M-bM-^LM-^U</span>Explorer</a>$",
+        "    </nav>$",
+        "$",
+        "   $",
+        "$",
+        "    <div class=\"sidebar-bottom\">$",
+        "        {% if featured_song is defined and featured_song %}$",
+        "        <div class=\"mini-player\">$",
+        "            <div class=\"mini-player-art\" aria-hidden=\"true\">M-bM-^YM-+</div>$",
+        "            <div class=\"mini-player-copy\"><strong>{{ featured_song.titre }}</strong><span>{{ featured_song.artiste }}</span></div>$",
+        "            <button type=\"button\" class=\"mini-play play-track-button\"$",
+        "                data-song-id=\"{{ featured_song.id }}\"$",
+        "                data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}\"$",
+        "                data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}\"$",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

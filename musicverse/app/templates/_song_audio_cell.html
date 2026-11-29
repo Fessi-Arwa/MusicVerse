@@ -1,6 +1,6 @@
 <td class="audio-cell">
     {% if song.audio_file %}
-    <button type="button" class="play-track-button" data-song-id="{{ song.id }}" data-audio-url="{{ url_for('library.serve_song_audio', song_id=song.id) }}" data-cover-url="{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}" data-lyrics-url="{{ url_for('library.update_song_lyrics', song_id=song.id) }}" data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=song.id) }}" data-title="{{ song.titre }}" data-artist="{{ song.artiste }}" data-album="{{ song.album or '' }}" data-lyrics="{{ song.lyrics or '' }}" aria-label="Écouter {{ song.titre }} de {{ song.artiste }}">
+    <button type="button" class="play-track-button" data-song-id="{{ song.id }}" data-audio-url="{{ url_for('library.serve_song_audio', song_id=song.id) }}" data-cover-url="{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}" data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=song.id) }}" data-title="{{ song.titre }}" data-artist="{{ song.artiste }}" data-album="{{ song.album or '' }}" aria-label="Écouter {{ song.titre }} de {{ song.artiste }}">
         <span aria-hidden="true">▶</span> Écouter
     </button>
     <form class="audio-upload-form" action="{{ url_for('library.upload_song_audio', song_id=song.id) }}" method="post" enctype="multipart/form-data">
