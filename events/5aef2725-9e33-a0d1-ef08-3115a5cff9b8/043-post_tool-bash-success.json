@@ -1,0 +1,69 @@
+{
+  "seq": 43,
+  "received_at": "2026-11-30T13:30:22.489113+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AwD4RzVi3",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "",
+        "# Voir toutes les chansons",
+        "cursor.execute('SELECT id, titre, artiste, album, genre FROM songs ORDER BY id')",
+        "rows = cursor.fetchall()",
+        "print('Chansons actuelles:')",
+        "for row in rows:",
+        "    print(f'  ID {row[0]}: {row[1]} - {row[2]} (Album: {row[3]}, Genre: {row[4]})')",
+        "",
+        "conn.close()",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "",
+        "# Voir toutes les chansons",
+        "cursor.execute('SELECT id, titre, artiste, album, genre FROM songs ORDER BY id')",
+        "rows = cursor.fetchall()",
+        "print('Chansons actuelles:')",
+        "for row in rows:",
+        "    print(f'  ID {row[0]}: {row[1]} - {row[2]} (Album: {row[3]}, Genre: {row[4]})')",
+        "",
+        "conn.close()",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Chansons actuelles:\r",
+        "  ID 124: dynamite - BTS (Album: Permission to dance, Genre: pop)\r",
+        "  ID 125: clocks - coldolay (Album: lovely, Genre: rock)\r",
+        "  ID 126: lovely - billie eilish (Album: the night, Genre: slow)\r",
+        "  ID 127: Shape of You - Ed Sheeran (Album: � (Divide), Genre: Pop)\r",
+        "  ID 128: Shape of You - Ed Sheeran (Album: Divide, Genre: Pop)\r",
+        "  ID 129: Uptown Funk - Mark Ronson ft. Bruno Mars (Album: Uptown Special, Genre: Funk)\r",
+        "  ID 130: Rolling in the Deep - Adele (Album: 21, Genre: Pop)\r",
+        "  ID 131: Someone Like You - Adele (Album: 21, Genre: Pop)\r",
+        "  ID 132: Dance Monkey - Tones and I (Album: The Kids Are Coming, Genre: Pop)\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

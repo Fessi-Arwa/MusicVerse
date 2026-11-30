@@ -1,0 +1,42 @@
+{
+  "seq": 94,
+  "received_at": "2026-11-30T13:51:25.828730+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "P7NuMbomB",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/playlist_detail.html",
+      "old_string": [
+        "                <p class=\"hero-description\">{{ songs|length }} morceau(x) réunis dans cette ambiance.</p>\r",
+        "                <div style=\"margin-top: 22px;\">\r",
+        "                    <a href=\"{{ url_for('playlists.list_playlists') }}\" class=\"secondary-button\"><span aria-hidden=\"true\">←</span> Toutes les playlists</a>\r",
+        "                </div>"
+      ],
+      "new_string": [
+        "                <p class=\"hero-description\">{{ songs|length }} morceau(x) réunis dans cette ambiance.</p>\r",
+        "                <div style=\"margin-top: 22px; display: flex; gap: 10px;\">\r",
+        "                    <a href=\"{{ url_for('playlists.list_playlists') }}\" class=\"secondary-button\"><span aria-hidden=\"true\">←</span> Toutes les playlists</a>\r",
+        "                    <a href=\"{{ url_for('playlists.edit_playlist', playlist_id=playlist.id) }}\" class=\"secondary-button\">✏️ Modifier</a>\r",
+        "                    <form action=\"{{ url_for('playlists.delete_playlist_route', playlist_id=playlist.id) }}\" method=\"post\" onsubmit=\"return confirm('Êtes-vous sûr de vouloir supprimer cette playlist ?')\">\r",
+        "                        <button type=\"submit\" class=\"secondary-button\">🗑️ Supprimer</button>\r",
+        "                    </form>\r",
+        "                </div>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\playlist_detail.html",
+      "lines_changed": 8,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

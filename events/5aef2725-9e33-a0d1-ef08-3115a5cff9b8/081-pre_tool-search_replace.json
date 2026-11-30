@@ -1,0 +1,54 @@
+{
+  "seq": 81,
+  "received_at": "2026-11-30T13:50:52.292011+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "KuEzWRN41",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/playlists.html",
+      "old_string": [
+        "                {% if playlists %}",
+        "                <div class=\"playlist-grid\">",
+        "                    {% for playlist in playlists %}",
+        "                    <a class=\"playlist-card\" href=\"{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}\" style=\"animation-delay: {{ loop.index0 * 55 }}ms;\">",
+        "                        <div class=\"playlist-info\">",
+        "                            <h3>{{ playlist.nom }}</h3>",
+        "                            <span>{{ playlist.song_count }} morceau(x)</span>",
+        "                        </div>",
+        "                        <span class=\"playlist-arrow\" aria-hidden=\"true\">↗</span>",
+        "                    </a>",
+        "                    {% endfor %}",
+        "                </div>"
+      ],
+      "new_string": [
+        "                {% if playlists %}",
+        "                <div class=\"playlist-grid\">",
+        "                    {% for playlist in playlists %}",
+        "                    <div class=\"playlist-card-wrapper\" style=\"animation-delay: {{ loop.index0 * 55 }}ms;\">",
+        "                        <a class=\"playlist-card\" href=\"{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}\">",
+        "                            <div class=\"playlist-info\">",
+        "                                <h3>{{ playlist.nom }}</h3>",
+        "                                <span>{{ playlist.song_count }} morceau(x)</span>",
+        "                            </div>",
+        "                            <span class=\"playlist-arrow\" aria-hidden=\"true\">↗</span>",
+        "                        </a>",
+        "                        <div class=\"playlist-actions\">",
+        "                            <a href=\"{{ url_for('playlists.edit_playlist', playlist_id=playlist.id) }}\" class=\"action-button\" title=\"Modifier\">✏️</a>",
+        "                            <form action=\"{{ url_for('playlists.delete_playlist_route', playlist_id=playlist.id) }}\" method=\"post\" onsubmit=\"return confirm('Êtes-vous sûr de vouloir supprimer cette playlist ?')\">",
+        "                                <button type=\"submit\" class=\"action-button\" title=\"Supprimer\">🗑️</button>",
+        "                            </form>",
+        "                        </div>",
+        "                    </div>",
+        "                    {% endfor %}",
+        "                </div>"
+      ],
+      "replace_all": false
+    }
+  }
+}

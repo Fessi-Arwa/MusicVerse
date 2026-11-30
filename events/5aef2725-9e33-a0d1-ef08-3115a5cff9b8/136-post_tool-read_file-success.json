@@ -1,0 +1,52 @@
+{
+  "seq": 136,
+  "received_at": "2026-11-30T14:01:08.020092+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "t2b5TQIF1",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/playlist_detail.html",
+      "limit": 20,
+      "offset": 130
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                };\r",
+        "                setFavorite(!wasFavorite);\r",
+        "                try {\r",
+        "                    const response = await fetch(`/library/toggle_favorite/${songId}`, { method: 'POST' });\r",
+        "                    const result = await response.json();\r",
+        "                    if (!response.ok || !result.success) throw new Error(result.error || 'La mise à jour a échoué.');\r",
+        "                    setFavorite(result.is_favorite);\r",
+        "                } catch (error) {\r",
+        "                    setFavorite(wasFavorite);\r",
+        "                    console.error(error);\r",
+        "                }\r",
+        "            });\r",
+        "        });\r",
+        "    </script>\r",
+        "    {% include \"_audio_dock.html\" %}\r",
+        "    <script src=\"{{ url_for('library.static', filename='js/player.js') }}\" defer></script>\r",
+        "    <script src=\"{{ url_for('library.static', filename='js/dashboard.js') }}\" defer></script>\r",
+        "</body>\r",
+        "</html>\r",
+        ""
+      ],
+      "file_size_bytes": 9092,
+      "lines_read": 19,
+      "offset": 130,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\playlist_detail.html",
+      "returned_bytes": 863,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

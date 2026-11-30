@@ -1,0 +1,63 @@
+{
+  "seq": 39,
+  "received_at": "2026-11-30T13:29:58.867120+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "GaCNCoRUb",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT * FROM songs ORDER BY id')",
+        "rows = cursor.fetchall()",
+        "print('Toutes les chansons dans la base de donnees:')",
+        "for row in rows:",
+        "    print(f'ID: {row[0]}, Titre: {row[1]}, Artiste: {row[2]}, Album: {row[3]}, Genre: {row[4]}')",
+        "conn.close()",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT * FROM songs ORDER BY id')",
+        "rows = cursor.fetchall()",
+        "print('Toutes les chansons dans la base de donnees:')",
+        "for row in rows:",
+        "    print(f'ID: {row[0]}, Titre: {row[1]}, Artiste: {row[2]}, Album: {row[3]}, Genre: {row[4]}')",
+        "conn.close()",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Toutes les chansons dans la base de donnees:\r",
+        "ID: 124, Titre: dynamite, Artiste: BTS, Album: Permission to dance, Genre: 1\r",
+        "ID: 125, Titre: clocks, Artiste: coldolay, Album: lovely, Genre: 1\r",
+        "ID: 126, Titre: lovely, Artiste: billie eilish, Album: the night, Genre: 0\r",
+        "ID: 127, Titre: Shape of You, Artiste: Ed Sheeran, Album: � (Divide), Genre: 0\r",
+        "ID: 128, Titre: Shape of You, Artiste: Ed Sheeran, Album: Divide, Genre: 0\r",
+        "ID: 129, Titre: Uptown Funk, Artiste: Mark Ronson ft. Bruno Mars, Album: Uptown Special, Genre: 0\r",
+        "ID: 130, Titre: Rolling in the Deep, Artiste: Adele, Album: 21, Genre: 0\r",
+        "ID: 131, Titre: Someone Like You, Artiste: Adele, Album: 21, Genre: 0\r",
+        "ID: 132, Titre: Dance Monkey, Artiste: Tones and I, Album: The Kids Are Coming, Genre: 0\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

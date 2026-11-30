@@ -1,0 +1,54 @@
+{
+  "seq": 154,
+  "received_at": "2026-11-30T14:03:10.092307+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "x3GSXYXeD",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "@playlists_bp.route('/<int:playlist_id>/delete', methods=['POST'])",
+        "def delete_playlist_route(playlist_id):",
+        "    \"\"\"Delete a playlist.\"\"\"",
+        "    try:",
+        "        delete_playlist_service(playlist_id)",
+        "        flash(\"Playlist supprimée avec succès.\", \"success\")",
+        "    except ValueError as e:",
+        "        flash(f\"Erreur: {e}\", \"error\")",
+        "    except Exception as e:",
+        "        flash(f\"Erreur lors de la suppression: {str(e)}\", \"error\")",
+        "    return redirect(url_for('playlists.list_playlists'))"
+      ],
+      "new_string": [
+        "@playlists_bp.route('/<int:playlist_id>/delete', methods=['POST'])",
+        "def delete_playlist_route(playlist_id):",
+        "    \"\"\"Delete a playlist.\"\"\"",
+        "    try:",
+        "        delete_playlist_service(playlist_id)",
+        "        from flask import jsonify",
+        "        return jsonify({'success': True, 'message': 'Playlist supprimée avec succès'})",
+        "    except ValueError as e:",
+        "        from flask import jsonify",
+        "        return jsonify({'success': False, 'error': str(e)}), 400",
+        "    except Exception as e:",
+        "        from flask import jsonify",
+        "        return jsonify({'success': False, 'error': str(e)}), 500"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "lines_changed": 13,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

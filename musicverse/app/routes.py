@@ -28,6 +28,8 @@ from ..core.services import (
     create_song,
     update_song,
     delete_song,
+    delete_playlist_service,
+    update_playlist_service,
 )
 
 AUDIO_UPLOAD_DIR = os.path.join(REPO_ROOT, "musicverse_audio")
@@ -374,4 +376,41 @@ def view_playlist(playlist_id):
     return render_template(
         'playlist_detail.html', playlist=playlist, songs=songs,
         available_songs=available_songs,
+    )
+
+
+@playlists_bp.route('/<int:playlist_id>/delete', methods=['POST'])
+def delete_playlist_route(playlist_id):
+    """Delete a playlist."""
+    try:
+        delete_playlist_service(playlist_id)
+        return jsonify({'success': True, 'message': 'Playlist supprimée avec succès'})
+    except ValueError as e:
+        return jsonify({'success': False, 'error': str(e)}), 400
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
+@playlists_bp.route('/<int:playlist_id>/edit', methods=['GET', 'POST'])
+def edit_playlist(playlist_id):
+    """Edit a playlist's name."""
+    playlist = get_playlist_by_id(playlist_id)
+    if playlist is None:
+        flash(f"La playlist avec l'ID {playlist_id} n'existe pas", "error")
+        return redirect(url_for('playlists.list_playlists'))
+    
+    if request.method == 'POST':
+        new_name = request.form.get('name', '').strip()
+        try:
+            update_playlist_service(playlist_id, new_name)
+            flash("Playlist modifiée avec succès.", "success")
+            return redirect(url_for('playlists.view_playlist', playlist_id=playlist_id))
+        except ValueError as e:
+            flash(f"Erreur: {e}", "error")
+    
+    return render_template(
+        'playlists.html',
+        playlists=get_all_playlists_service(),
+        edit_playlist_id=playlist_id,
+        edit_playlist_form={'name': playlist.nom},
     )

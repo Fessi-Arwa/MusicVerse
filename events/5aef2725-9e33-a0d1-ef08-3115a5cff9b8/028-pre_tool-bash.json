@@ -1,0 +1,30 @@
+{
+  "seq": 28,
+  "received_at": "2026-11-30T13:28:53.284510+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xkOo0F8e1",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python3 -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT * FROM songs')",
+        "rows = cursor.fetchall()",
+        "print('Nombre de chansons:', len(rows))",
+        "print('\\nDernières chansons:')",
+        "for row in rows[-5:]:",
+        "    print(f'ID: {row[0]}, Titre: {row[1]}, Artiste: {row[2]}')",
+        "conn.close()",
+        "\""
+      ]
+    }
+  }
+}

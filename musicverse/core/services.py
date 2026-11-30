@@ -6,6 +6,7 @@ from .repository import (
     add_song_to_playlist,
     create_playlist,
     create_song as repo_create_song,
+    delete_playlist,
     delete_song as repo_delete_song,
     get_all_playlists,
     get_all_songs as repo_get_all_songs,
@@ -18,6 +19,7 @@ from .repository import (
     set_song_audio_file as repo_set_song_audio_file,
     set_song_cover_file as repo_set_song_cover_file,
     toggle_favorite as repo_toggle_favorite,
+    update_playlist,
     update_song as repo_update_song,
 )
 
@@ -70,6 +72,21 @@ def add_song_to_playlist_service(playlist_id: int, song_id: int) -> None:
 
 def remove_song_from_playlist_service(playlist_id: int, song_id: int) -> None:
     remove_song_from_playlist(playlist_id, song_id)
+
+
+def delete_playlist_service(playlist_id: int) -> None:
+    if get_playlist_by_id(playlist_id) is None:
+        raise ValueError(f"La playlist avec l'ID {playlist_id} n'existe pas")
+    delete_playlist(playlist_id)
+
+
+def update_playlist_service(playlist_id: int, new_name: str) -> Playlist:
+    if not new_name or not new_name.strip():
+        raise ValueError("Le nom de la playlist est obligatoire")
+    playlist = update_playlist(playlist_id, new_name.strip())
+    if playlist is None:
+        raise ValueError(f"La playlist avec l'ID {playlist_id} n'existe pas")
+    return playlist
 
 
 def find_similar_songs(song_id: int, limit: int = 3) -> List[Song]:

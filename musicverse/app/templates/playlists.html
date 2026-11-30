@@ -7,6 +7,44 @@
     <title>MusicVerse — Playlists</title>
     <link rel="stylesheet" href="{{ url_for('library.static', filename='css/library.css') }}">
     <link rel="stylesheet" href="{{ url_for('library.static', filename='css/navigation.css') }}">
+    <style>
+        .playlist-card-wrapper {
+            position: relative;
+        }
+        .playlist-actions {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .playlist-card-wrapper:hover .playlist-actions {
+            opacity: 1;
+        }
+        .action-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .action-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .playlist-card {
+            display: block;
+        }
+        .edit-form-container {
+            background: var(--surface-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
 <body class="musicverse-page">
     {% set active_page = 'playlists' %}
@@ -28,7 +66,23 @@
 
     <main class="page-shell">
 
-
+        {% if edit_playlist_id %}
+        <div class="playlist-layout">
+            <section class="surface-card edit-form-container">
+                <h2>Modifier la playlist</h2>
+                <form action="{{ url_for('playlists.edit_playlist', playlist_id=edit_playlist_id) }}" method="post">
+                    <div class="form-field">
+                        <label for="edit-playlist-name">Nouveau nom</label>
+                        <input id="edit-playlist-name" type="text" name="name" class="search-input" value="{{ edit_playlist_form.name }}" required maxlength="80">
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button type="submit" class="primary-button">Enregistrer</button>
+                        <a href="{{ url_for('playlists.list_playlists') }}" class="secondary-button">Annuler</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+        {% else %}
         <div class="playlist-layout">
             <section class="surface-card create-card">
                 <p class="eyebrow"><span class="eyebrow-dot"></span> Instant mix</p>
@@ -54,13 +108,23 @@
                 {% if playlists %}
                 <div class="playlist-grid">
                     {% for playlist in playlists %}
-                    <a class="playlist-card" href="{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}" style="animation-delay: {{ loop.index0 * 55 }}ms;">
-                        <div class="playlist-info">
-                            <h3>{{ playlist.nom }}</h3>
-                            <span>{{ playlist.song_count }} morceau(x)</span>
+                    <div class="playlist-card-wrapper" style="animation-delay: {{ loop.index0 * 55 }}ms;">
+                        <a class="playlist-card" href="{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}">
+                            <div class="playlist-info">
+                                <h3>{{ playlist.nom }}</h3>
+                                <span>{{ playlist.song_count }} morceau(x)</span>
+                            </div>
+                            <span class="playlist-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <div class="playlist-actions">
+                            <a href="{{ url_for('playlists.edit_playlist', playlist_id=playlist.id) }}" class="action-button" title="Modifier">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 18H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm4.24-4.93a1 1 0 0 0-1.41 0L12 8.59 8.27 4.86a1 1 0 0 0-1.41 1.41L10.59 10 7.12 13.47a1 1 0 0 0 1.41 1.41L12 11.41l3.47 3.47a1 1 0 0 0 1.41-1.41L13.41 10l3.47-3.47a1 1 0 0 0 0-1.41z"/></svg>
+                            </a>
+                            <button type="button" class="action-button" title="Supprimer" onclick="confirmDeletePlaylistFromList({{ playlist.id }}, '{{ playlist.nom }}')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            </button>
                         </div>
-                        <span class="playlist-arrow" aria-hidden="true">↗</span>
-                    </a>
+                    </div>
                     {% endfor %}
                 </div>
                 {% else %}
@@ -70,8 +134,60 @@
                 {% endif %}
             </section>
         </div>
+        {% endif %}
         <p class="footer-note">Tes morceaux, tes choix, ton MusicVerse.</p>
     </main>
+    
+    {# Modal de confirmation de suppression de playlist #}
+    <div class="modal-overlay" id="delete-playlist-modal-list" style="display: none;" onclick="document.getElementById('delete-playlist-modal-list').style.display='none'">
+        <div class="modal-content surface-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Supprimer la playlist</h3>
+                <button class="modal-close" onclick="document.getElementById('delete-playlist-modal-list').style.display='none'" aria-label="Fermer">×</button>
+            </div>
+            <div class="modal-body">
+                <p id="delete-playlist-confirmation-text-list">Êtes-vous sûr de vouloir supprimer cette playlist ?</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" onclick="document.getElementById('delete-playlist-modal-list').style.display='none'">Annuler</button>
+                <button type="button" class="danger-button" id="confirm-delete-playlist-button-list">Supprimer</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function confirmDeletePlaylistFromList(playlistId, playlistName) {
+            const modal = document.getElementById('delete-playlist-modal-list');
+            const confirmationText = document.getElementById('delete-playlist-confirmation-text-list');
+            const confirmButton = document.getElementById('confirm-delete-playlist-button-list');
+            
+            confirmationText.textContent = `Êtes-vous sûr de vouloir supprimer la playlist « ${playlistName} » ?`;
+            
+            confirmButton.onclick = async function() {
+                try {
+                    const response = await fetch(`/playlists/${playlistId}/delete`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    const result = await response.json();
+                    if (response.ok && result.success) {
+                        modal.style.display = 'none';
+                        window.location.reload();
+                    } else {
+                        alert(result.error || 'Erreur lors de la suppression');
+                    }
+                } catch (error) {
+                    console.error(error);
+                    alert('Erreur lors de la suppression de la playlist');
+                }
+            };
+            
+            modal.style.display = 'flex';
+        }
+    </script>
+    
     {% include "_audio_dock.html" %}
     <script src="{{ url_for('library.static', filename='js/player.js') }}" defer></script>
     <script src="{{ url_for('library.static', filename='js/dashboard.js') }}" defer></script>

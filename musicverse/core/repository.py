@@ -218,6 +218,23 @@ def delete_playlist(playlist_id: int) -> None:
         conn.commit()
 
 
+def update_playlist(playlist_id: int, new_name: str) -> Optional[Playlist]:
+    """Update a playlist's name. Returns the updated Playlist or None if not found."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("UPDATE playlists SET nom = ? WHERE id = ?", (new_name, playlist_id))
+        conn.commit()
+        
+        if cursor.rowcount == 0:
+            return None
+        
+        cursor.execute("SELECT * FROM playlists WHERE id = ?", (playlist_id,))
+        row = cursor.fetchone()
+        if row:
+            return Playlist(id=row["id"], nom=row["nom"])
+        return None
+
+
 def set_song_audio_file(song_id: int, audio_file: str) -> None:
     """Associate a locally uploaded audio file with a song."""
     with get_db_connection() as conn:

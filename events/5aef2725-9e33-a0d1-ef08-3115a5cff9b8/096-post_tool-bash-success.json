@@ -1,0 +1,46 @@
+{
+  "seq": 96,
+  "received_at": "2026-11-30T13:51:32.419560+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Zvkl9vgjn",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sys",
+        "sys.path.insert(0, 'musicverse')",
+        "from core.repository import update_playlist, delete_playlist",
+        "from core.services import delete_playlist_service, update_playlist_service",
+        "print('Repository et services importes avec succes')",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sys",
+        "sys.path.insert(0, 'musicverse')",
+        "from core.repository import update_playlist, delete_playlist",
+        "from core.services import delete_playlist_service, update_playlist_service",
+        "print('Repository et services importes avec succes')",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Repository et services importes avec succes\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

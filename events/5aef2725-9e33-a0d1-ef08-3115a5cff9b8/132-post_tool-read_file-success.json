@@ -1,0 +1,53 @@
+{
+  "seq": 132,
+  "received_at": "2026-11-30T14:00:38.745214+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "a1LsCelnv",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/library.html",
+      "limit": 20,
+      "offset": 295
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    </div>",
+        "    ",
+        "    {# Modal de confirmation de suppression #}",
+        "    <div class=\"modal-overlay\" id=\"delete-song-modal\" style=\"display: none;\" onclick=\"document.getElementById('delete-song-modal').style.display='none'\">",
+        "        <div class=\"modal-content surface-card\" onclick=\"event.stopPropagation()\">",
+        "            <div class=\"modal-header\">",
+        "                <h3>Supprimer la chanson</h3>",
+        "                <button class=\"modal-close\" onclick=\"document.getElementById('delete-song-modal').style.display='none'\" aria-label=\"Fermer\">×</button>",
+        "            </div>",
+        "            <div class=\"modal-body\">",
+        "                <p id=\"delete-confirmation-text\">Êtes-vous sûr de vouloir supprimer cette chanson ?</p>",
+        "            </div>",
+        "            <div class=\"modal-actions\">",
+        "                <button type=\"button\" class=\"secondary-button\" onclick=\"document.getElementById('delete-song-modal').style.display='none'\">Annuler</button>",
+        "                <button type=\"button\" class=\"danger-button\" id=\"confirm-delete-button\">Supprimer</button>",
+        "            </div>",
+        "        </div>",
+        "    </div>",
+        "    ",
+        "    {% include \"_audio_dock.html\" %}",
+        ""
+      ],
+      "file_size_bytes": 18342,
+      "lines_read": 20,
+      "offset": 295,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\library.html",
+      "returned_bytes": 1107,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

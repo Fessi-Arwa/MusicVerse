@@ -1,0 +1,60 @@
+{
+  "seq": 69,
+  "received_at": "2026-11-30T13:50:25.566520+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "zQpm8wPPh",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/core/services.py",
+      "old_string": [
+        "from .repository import (",
+        "    add_song_to_playlist,",
+        "    create_playlist,",
+        "    create_song as repo_create_song,",
+        "    delete_song as repo_delete_song,",
+        "    get_all_playlists,",
+        "    get_all_songs as repo_get_all_songs,",
+        "    get_favorite_songs,",
+        "    get_playlist_by_id,",
+        "    get_playlist_songs,",
+        "    get_song_by_id,",
+        "    remove_song_from_playlist,",
+        "    search_songs as repo_search_songs,",
+        "    set_song_audio_file as repo_set_song_audio_file,",
+        "    set_song_cover_file as repo_set_song_cover_file,",
+        "    toggle_favorite as repo_toggle_favorite,",
+        "    update_song as repo_update_song,",
+        ")"
+      ],
+      "new_string": [
+        "from .repository import (",
+        "    add_song_to_playlist,",
+        "    create_playlist,",
+        "    create_song as repo_create_song,",
+        "    delete_playlist,",
+        "    delete_song as repo_delete_song,",
+        "    get_all_playlists,",
+        "    get_all_songs as repo_get_all_songs,",
+        "    get_favorite_songs,",
+        "    get_playlist_by_id,",
+        "    get_playlist_songs,",
+        "    get_song_by_id,",
+        "    remove_song_from_playlist,",
+        "    search_songs as repo_search_songs,",
+        "    set_song_audio_file as repo_set_song_audio_file,",
+        "    set_song_cover_file as repo_set_song_cover_file,",
+        "    toggle_favorite as repo_toggle_favorite,",
+        "    update_playlist,",
+        "    update_song as repo_update_song,",
+        ")"
+      ],
+      "replace_all": false
+    }
+  }
+}

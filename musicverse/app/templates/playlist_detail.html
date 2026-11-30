@@ -32,8 +32,14 @@
                 <p class="eyebrow"><span class="eyebrow-dot"></span> Your collection</p>
                 <h1 class="hero-title">{{ playlist.nom }}</h1>
                 <p class="hero-description">{{ songs|length }} morceau(x) réunis dans cette ambiance.</p>
-                <div style="margin-top: 22px;">
+                <div style="margin-top: 22px; display: flex; gap: 10px;">
                     <a href="{{ url_for('playlists.list_playlists') }}" class="secondary-button"><span aria-hidden="true">←</span> Toutes les playlists</a>
+                    <a href="{{ url_for('playlists.edit_playlist', playlist_id=playlist.id) }}" class="secondary-button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 18H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm4.24-4.93a1 1 0 0 0-1.41 0L12 8.59 8.27 4.86a1 1 0 0 0-1.41 1.41L10.59 10 7.12 13.47a1 1 0 0 0 1.41 1.41L12 11.41l3.47 3.47a1 1 0 0 0 1.41-1.41L13.41 10l3.47-3.47a1 1 0 0 0 0-1.41z"/></svg> Modifier
+                    </a>
+                    <button type="button" class="secondary-button" onclick="confirmDeletePlaylist({{ playlist.id }}, '{{ playlist.nom }}')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg> Supprimer
+                    </button>
                 </div>
             </div>
             <div class="hero-art" aria-hidden="true">
@@ -133,6 +139,56 @@
                 }
             });
         });
+    </script>
+    
+    {# Modal de confirmation de suppression de playlist #}
+    <div class="modal-overlay" id="delete-playlist-modal" style="display: none;" onclick="document.getElementById('delete-playlist-modal').style.display='none'">
+        <div class="modal-content surface-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Supprimer la playlist</h3>
+                <button class="modal-close" onclick="document.getElementById('delete-playlist-modal').style.display='none'" aria-label="Fermer">×</button>
+            </div>
+            <div class="modal-body">
+                <p id="delete-playlist-confirmation-text">Êtes-vous sûr de vouloir supprimer cette playlist ?</p>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" onclick="document.getElementById('delete-playlist-modal').style.display='none'">Annuler</button>
+                <button type="button" class="danger-button" id="confirm-delete-playlist-button">Supprimer</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function confirmDeletePlaylist(playlistId, playlistName) {
+            const modal = document.getElementById('delete-playlist-modal');
+            const confirmationText = document.getElementById('delete-playlist-confirmation-text');
+            const confirmButton = document.getElementById('confirm-delete-playlist-button');
+            
+            confirmationText.textContent = `Êtes-vous sûr de vouloir supprimer la playlist « ${playlistName} » ?`;
+            
+            confirmButton.onclick = async function() {
+                try {
+                    const response = await fetch(`/playlists/${playlistId}/delete`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    const result = await response.json();
+                    if (response.ok && result.success) {
+                        modal.style.display = 'none';
+                        window.location.href = '{{ url_for("playlists.list_playlists") }}';
+                    } else {
+                        alert(result.error || 'Erreur lors de la suppression');
+                    }
+                } catch (error) {
+                    console.error(error);
+                    alert('Erreur lors de la suppression de la playlist');
+                }
+            };
+            
+            modal.style.display = 'flex';
+        }
     </script>
     {% include "_audio_dock.html" %}
     <script src="{{ url_for('library.static', filename='js/player.js') }}" defer></script>

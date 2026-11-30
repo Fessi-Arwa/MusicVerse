@@ -1,0 +1,27 @@
+{
+  "seq": 44,
+  "received_at": "2026-11-30T13:30:27.385088+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ujlnh7SWK",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sys",
+        "sys.path.insert(0, 'musicverse')",
+        "from core.repository import delete_song",
+        "",
+        "# Supprimer le doublon Shape of You (ID 128)",
+        "delete_song(128)",
+        "print('Doublon supprime')",
+        "\""
+      ]
+    }
+  }
+}

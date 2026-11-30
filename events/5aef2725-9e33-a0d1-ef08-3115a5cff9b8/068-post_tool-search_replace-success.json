@@ -1,0 +1,65 @@
+{
+  "seq": 68,
+  "received_at": "2026-11-30T13:50:21.304903+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "3ZjPR12Yz",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/core/repository.py",
+      "old_string": [
+        "def delete_playlist(playlist_id: int) -> None:",
+        "    \"\"\"Delete a playlist (and its songs via CASCADE).\"\"\"",
+        "    with get_db_connection() as conn:",
+        "        cursor = conn.cursor()",
+        "        cursor.execute(\"DELETE FROM playlists WHERE id = ?\", (playlist_id,))",
+        "        conn.commit()",
+        "",
+        "",
+        "def set_song_audio_file(song_id: int, audio_file: str) -> None:"
+      ],
+      "new_string": [
+        "def delete_playlist(playlist_id: int) -> None:",
+        "    \"\"\"Delete a playlist (and its songs via CASCADE).\"\"\"",
+        "    with get_db_connection() as conn:",
+        "        cursor = conn.cursor()",
+        "        cursor.execute(\"DELETE FROM playlists WHERE id = ?\", (playlist_id,))",
+        "        conn.commit()",
+        "",
+        "",
+        "def update_playlist(playlist_id: int, new_name: str) -> Optional[Playlist]:",
+        "    \"\"\"Update a playlist's name. Returns the updated Playlist or None if not found.\"\"\"",
+        "    with get_db_connection() as conn:",
+        "        cursor = conn.cursor()",
+        "        cursor.execute(\"UPDATE playlists SET nom = ? WHERE id = ?\", (new_name, playlist_id))",
+        "        conn.commit()",
+        "        ",
+        "        if cursor.rowcount == 0:",
+        "            return None",
+        "        ",
+        "        cursor.execute(\"SELECT * FROM playlists WHERE id = ?\", (playlist_id,))",
+        "        row = cursor.fetchone()",
+        "        if row:",
+        "            return Playlist(id=row[\"id\"], nom=row[\"nom\"])",
+        "        return None",
+        "",
+        "",
+        "def set_song_audio_file(song_id: int, audio_file: str) -> None:"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\repository.py",
+      "lines_changed": 26,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -166,30 +166,34 @@
         }
         
         function confirmDeleteSong(songId, songTitle) {
-            if (confirm(`Êtes-vous sûr de vouloir supprimer la chanson « ${songTitle} » ?`)) {
-                deleteSong(songId, songTitle);
-            }
-        }
-        
-        async function deleteSong(songId, songTitle) {
-            try {
-                const response = await fetch(`/library/delete_song/${songId}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
+            const modal = document.getElementById('delete-song-modal');
+            const confirmationText = document.getElementById('delete-confirmation-text');
+            const confirmButton = document.getElementById('confirm-delete-button');
+            
+            confirmationText.textContent = `Êtes-vous sûr de vouloir supprimer la chanson « ${songTitle} » ?`;
+            
+            confirmButton.onclick = async function() {
+                try {
+                    const response = await fetch(`/library/delete_song/${songId}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    const result = await response.json();
+                    if (response.ok && result.success) {
+                        modal.style.display = 'none';
+                        window.location.reload();
+                    } else {
+                        alert(result.error || 'Erreur lors de la suppression');
                     }
-                });
-                const result = await response.json();
-                if (response.ok && result.success) {
-                    // Reload the page to reflect changes
-                    window.location.reload();
-                } else {
-                    alert(result.error || 'Erreur lors de la suppression');
+                } catch (error) {
+                    console.error(error);
+                    alert('Erreur lors de la suppression de la chanson');
                 }
-            } catch (error) {
-                console.error(error);
-                alert('Erreur lors de la suppression de la chanson');
-            }
+            };
+            
+            modal.style.display = 'flex';
         }
     </script>
     

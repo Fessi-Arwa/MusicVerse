@@ -1,0 +1,53 @@
+{
+  "seq": 152,
+  "received_at": "2026-11-30T14:03:05.538011+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "GeB6EYPcc",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "limit": 20,
+      "offset": 375
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    return render_template(",
+        "        'playlist_detail.html', playlist=playlist, songs=songs,",
+        "        available_songs=available_songs,",
+        "    )",
+        "",
+        "",
+        "@playlists_bp.route('/<int:playlist_id>/delete', methods=['POST'])",
+        "def delete_playlist_route(playlist_id):",
+        "    \"\"\"Delete a playlist.\"\"\"",
+        "    try:",
+        "        delete_playlist_service(playlist_id)",
+        "        flash(\"Playlist supprimée avec succès.\", \"success\")",
+        "    except ValueError as e:",
+        "        flash(f\"Erreur: {e}\", \"error\")",
+        "    except Exception as e:",
+        "        flash(f\"Erreur lors de la suppression: {str(e)}\", \"error\")",
+        "    return redirect(url_for('playlists.list_playlists'))",
+        "",
+        "",
+        "@playlists_bp.route('/<int:playlist_id>/edit', methods=['GET', 'POST'])",
+        ""
+      ],
+      "file_size_bytes": 15272,
+      "lines_read": 20,
+      "offset": 375,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "returned_bytes": 685,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
