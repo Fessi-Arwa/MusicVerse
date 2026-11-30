@@ -1,200 +1,108 @@
-# MusicVerse - Rapport de développement
+# MusicVerse — Rapport de développement
 
-## Contexte
+## 1. Présentation du projet
 
-MusicVerse est une application personnelle de gestion de bibliothèque musicale développée dans le cadre d'un mini-projet. L'objectif était de créer une application non triviale avec une bibliothèque de 20 chansons de démonstration, une interface graphique simple et une CLI utilisable par un agent IA, le tout avec des sorties JSON.
+MusicVerse est une application web locale qui permet de créer et d’organiser une bibliothèque musicale personnelle. On peut ajouter ses morceaux, les rechercher, les marquer comme favoris, les réunir dans des playlists et écouter les fichiers audio associés.
 
-## État du projet à la réception
+Le projet comprend une interface web développée avec Flask et une interface en ligne de commande (CLI) qui renvoie du JSON. Ces deux interfaces utilisent les mêmes services et la même base SQLite. Le dépôt utilise Mistral Vibe et son hook pour enregistrer les événements de développement dans `events/`.
 
-### Fonctionnalités implémentées et vérifiées
+## 2. Fonctionnalités actuelles
 
-1. **✅ Bibliothèque musicale** : 20 chansons de démonstration (IDs 104-123) avec métadonnées complètes (titre, artiste, album, durée, année, genre, humeur, écoutes, dernière_écoute)
+### Interface web
 
-2. **✅ Recherche** : Fonctionne par titre, artiste, album, genre ou humeur (recherche partielle)
+- Tableau de bord avec accès à la bibliothèque, aux playlists et au lecteur.
+- Ajout et modification d’un morceau avec titre, artiste, genre et album facultatif.
+- Sélection facultative d’un fichier MP3 lors de l’ajout d’un morceau.
+- Recherche par titre, artiste, album ou genre.
+- Ajout et retrait des favoris.
+- Création de playlists, puis ajout ou retrait manuel de morceaux.
+- Lecture dans le navigateur des fichiers audio locaux associés aux morceaux.
+- Association d’une pochette d’album.
 
-3. **✅ Gestion des favoris** : Marquer/démarquer des chansons via l'interface web et la CLI
+### CLI utilisable par un agent
 
-4. **✅ Playlists** : 
-   - Création, modification, suppression de playlists
-   - Gestion des chansons (ajout/suppression par ID)
-   - Création automatique par humeur
+Les commandes CLI renvoient leurs résultats au format JSON. Un agent peut consulter la bibliothèque, rechercher des titres, afficher les favoris, créer une playlist vide et obtenir des suggestions.
 
-5. **✅ Statistiques** : 
-   - Top 3 artistes par nombre total d'écoutes
-   - Top 3 genres par nombre total d'écoutes
-   - Chanson la plus écoutée
-
-6. **✅ Suggestions** : Trouver des titres similaires (même genre OU même humeur)
-
-7. **✅ CLI JSON** : Toutes les commandes mentionnées dans le README fonctionnent :
-   - `musicverse search --query "terme"`
-   - `musicverse create-playlist --name "Nom" --mood "humeur"`
-   - `musicverse similar --song-id ID --limit N`
-   - `musicverse simulate-listens --song-id ID --count N`
-   - `musicverse list --favorites`
-   - `musicverse stats`
-
-8. **✅ Interface web** : Flask avec templates pour bibliothèque, playlists, détail des playlists
-
-9. **✅ Lecture audio locale** : 
-   - Upload de fichiers audio (MP3, WAV, OGG, OPUS, M4A, AAC, FLAC, WEBM)
-   - Upload de pochettes d'album
-   - Saisie des paroles
-   - Panneau latéral de lecture
-
-10. **✅ Architecture technique** :
-    - Modèle MVC avec séparation claire (models, repository, services)
-    - Base de données SQLite avec tables bien structurées
-    - Communication entre CLI et GUI via le même cœur métier
-
-11. **✅ Dossier events/** : Présent avec configuration Vibe (hooks.toml et log_event.py)
-
-### Problèmes identifiés et résolus
-
-1. **Fichier report.md manquant** : Créé dans le cadre de ce travail
-
-2. **Documentation incomplète** : 
-   - Pas d'instructions d'installation détaillées
-   - Pas d'exemples concrets de commandes CLI
-   - Améliorée dans le README.md
-
-3. **Problème d'encodage UTF-8** : 
-   - Les caractères accentués (Énergique, Calme, etc.) étaient mal encodés dans le fichier demo_songs.json
-   - Ce problème affecte l'affichage dans la console Windows/Git Bash
-   - Les données dans la base de données restent correctes
-   - Solution : Le fichier demo_songs.json a été recréé avec le bon encodage UTF-8
-
-## Architecture du projet
-
-### Structure des fichiers
-
+```powershell
+python -m musicverse.cli search --query "BTS"
+python -m musicverse.cli create-playlist --name "Mes favoris du soir"
+python -m musicverse.cli similar --song-id 124 --limit 3
+python -m musicverse.cli list --favorites
 ```
+
+La commande `similar` propose des morceaux du même artiste, du même album ou du même genre. La CLI donne à un agent un moyen concret d’interagir avec les données sans naviguer dans les pages web.
+
+## 3. Données et stockage
+
+La table `songs` conserve l’identifiant, le titre, l’artiste, l’album, le genre, le statut favori et les références vers les fichiers audio et les pochettes. Les playlists et leurs associations avec les morceaux sont conservées dans les tables `playlists` et `playlist_songs`.
+
+Les fichiers audio et les pochettes sont enregistrés localement dans `musicverse_audio/`. SQLite conserve leurs noms de fichiers, pas leur contenu binaire. La base ne contient pas de paroles, d’humeur, de durée, d’année ni de compteurs ou dates d’écoute.
+
+Les nouvelles bases démarrent sans morceaux préchargés. Une migration retire les chansons de démonstration historiques portant les IDs 104 à 123 et leurs associations aux playlists, tout en conservant les autres morceaux. Le fichier `musicverse/data/demo_songs.json` reste un ancien jeu de démonstration et n’est pas chargé dans la base.
+
+## 4. Architecture
+
+```text
 musicverse/
-├── __init__.py
 ├── app/
-│   ├── __init__.py          # Factory Flask
-│   ├── routes.py            # Routes web (bibliothèque, playlists)
-│   ├── static/
-│   │   ├── css/
-│   │   │   └── library.css   # Styles CSS
-│   │   └── js/
-│   │       └── player.js     # Lecteur audio
-│   └── templates/
-│       ├── _audio_dock.html  # Panneau de lecture
-│       ├── _song_audio_cell.html # Cellule audio
-│       ├── library.html      # Bibliothèque
-│       ├── playlist_detail.html # Détail playlist
-│       └── playlists.html    # Liste des playlists
+│   ├── __init__.py          # Création de l’application Flask et tableau de bord
+│   ├── routes.py            # Routes de la bibliothèque, du lecteur et des playlists
+│   ├── templates/           # Pages et composants HTML/Jinja
+│   └── static/              # CSS, JavaScript et visuels
 ├── cli/
-│   ├── __init__.py
-│   └── __main__.py          # CLI avec argparse
+│   └── __main__.py          # Commandes pour l’agent, sorties JSON
 ├── core/
-│   ├── __init__.py
-│   ├── database.py          # Initialisation DB SQLite
-│   ├── models.py            # Dataclasses Song, Playlist
-│   ├── repository.py        # CRUD operations
-│   └── services.py          # Logique métier
+│   ├── database.py          # SQLite, initialisation et migrations
+│   ├── models.py            # Modèles Song et Playlist
+│   ├── repository.py        # Requêtes et opérations SQL
+│   └── services.py          # Logique métier partagée par le web et la CLI
 └── data/
-    └── demo_songs.json      # 20 chansons de démonstration
-
-musicverse.db                # Base de données SQLite
-musicverse_audio/            # Dossier pour fichiers audio (exclu de Git)
-.vibe/                       # Configuration Vibe hooks
-events/                      # Logs des événements Vibe
+    └── demo_songs.json      # Ancien jeu de démonstration, non chargé
 ```
 
-### Technologie utilisée
+Les routes Flask et la CLI appellent les services. Les services appliquent les règles métier et utilisent le repository pour lire ou modifier les données SQLite. Cette organisation évite de dupliquer la logique entre les deux interfaces.
 
-- **Backend** : Python 3, Flask, SQLite
-- **CLI** : argparse avec sorties JSON
-- **Frontend** : HTML/CSS/JavaScript natif
-- **Base de données** : SQLite avec foreign keys
-- **Modèle de données** : Dataclasses Python
+## 5. Technologies
 
-## Scénarios de démonstration
+- Python et Flask pour l’application web.
+- HTML, CSS et JavaScript pour les pages et le lecteur audio.
+- SQLite pour les morceaux, les favoris et les playlists.
+- `argparse` pour la CLI et `json` pour ses sorties.
+- Mistral Vibe et un hook pour consigner les événements de développement.
 
-Les trois scénarios mentionnés dans le README ont été testés et fonctionnent correctement :
+## 6. Installation et lancement
 
-### 1. Recherche et favoris
-```bash
-musicverse search --query "Calme"
-# → Affiche les chansons avec humeur "Calme"
-# GUI : Marquer une chanson comme favorite
-musicverse list --favorites
-# → Vérifie que la chanson est bien dans les favoris
+Depuis la racine du dépôt, dans PowerShell :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m flask --app musicverse.app run --debug
 ```
 
-### 2. Création de playlist par humeur
-```bash
-musicverse create-playlist --name "Déprime" --mood "Triste"
-# → Crée une playlist avec toutes les chansons d'humeur "Triste"
-# GUI : Vérifier que la playlist "Déprime" contient bien les chansons attendues
-```
+L’application est accessible à l’adresse `http://127.0.0.1:5000/`.
 
-### 3. Titres similaires et statistiques
-```bash
-musicverse similar --song-id 104 --limit 3
-# → Affiche 3 chansons similaires (même genre/humeur)
-musicverse simulate-listens --song-id 104 --count 5
-# → Met à jour les stats
-musicverse stats
-# → Affiche les tops (artistes, genres, chansons) mis à jour
-```
+## 7. Scénarios de vérification manuelle
 
-## Points forts du projet
+Ces étapes permettent de vérifier le fonctionnement depuis l’interface et la CLI :
 
-1. **Séparation des préoccupations** : La logique métier est bien séparée de l'interface (CLI et GUI partagent les mêmes services)
+1. Ajouter un morceau avec un titre, un artiste et un genre, puis vérifier qu’il apparaît dans la bibliothèque.
+2. Sélectionner un MP3 et lancer sa lecture avec le bouton « Écouter ».
+3. Rechercher un morceau par une partie de son titre, de son artiste, de son album ou de son genre.
+4. Marquer un morceau comme favori et afficher les favoris avec `python -m musicverse.cli list --favorites`.
+5. Créer une playlist, y ajouter plusieurs morceaux, puis en retirer un.
+6. Lancer les commandes de recherche, de création de playlist et de suggestions ; vérifier que la sortie est un JSON valide.
+7. Vérifier que le hook enregistre les événements dans `events/` et que le dossier reste suivi par Git.
 
-2. **Architecture modulaire** : Chaque couche a sa responsabilité (models, repository, services, routes/cli)
+## 8. Limites et améliorations possibles
 
-3. **Données reproductibles** : Les 20 chansons ont des IDs fixes (104-123) et des comptes d'écoutes fixes pour des statistiques reproductibles
+MusicVerse lit les fichiers audio présents sur l’ordinateur de l’utilisateur. L’application ne se connecte pas à Spotify, Deezer ni à un autre service de streaming. Les suggestions reposent sur l’artiste, l’album et le genre. Il n’y a pas de statistiques d’écoute ni de recommandations par humeur.
 
-4. **Gestion des médias locaux** : Possibilité d'associer des fichiers audio, pochettes et paroles aux chansons
+Parmi les améliorations possibles : ajouter des tests automatisés, importer les métadonnées depuis les fichiers audio, faciliter les sauvegardes des MP3, exporter les playlists et améliorer la gestion des erreurs et des fichiers manquants.
 
-5. **Accessibilité** : Interface web avec bonnes pratiques (ARIA labels, navigation clavier)
+## 9. Retour d’expérience sur Mistral Vibe
 
-6. **Respect du périmètre** : Pas d'intégration avec des services de streaming, conformément aux exigences
+L’utilisation de Mistral Vibe m’a permis de travailler progressivement sur le projet, mais j’ai constaté que certaines tâches prenaient plus de temps que prévu, surtout lorsqu’une demande touchait plusieurs fichiers ou plusieurs fonctionnalités à la fois. Dans ces cas, il fallait expliquer le contexte et les liens entre les composants pour obtenir une modification cohérente.
 
-## Limites et améliorations possibles
+J’ai appris à découper les demandes en étapes plus petites. Pour chaque étape, je précise l’objectif, le comportement attendu, les fichiers concernés et les contraintes à respecter. J’indique aussi ce qui doit rester compatible avec le reste du projet, puis je demande à Vibe de résumer les fichiers modifiés et la façon de vérifier le résultat. Cette méthode rend les échanges plus clairs et facilite la revue des changements avant de passer à la tâche suivante.
 
-### Limites identifiées
-
-1. **Encodage UTF-8** : Problème d'affichage des caractères accentués dans la console Windows/Git Bash (le JSON est valide, mais l'affichage est corrompu)
-
-2. **Base de données** : La base de données est recréée à chaque initialisation si elle n'existe pas, mais il n'y a pas de mechanism de migration pour les schémas existants
-
-3. **Gestion des erreurs** : Certaines erreurs pourraient avoir des messages plus clairs
-
-4. **Tests automatisés** : Absence de tests unitaires/integration
-
-### Améliorations possibles (hors périmètre du MVP)
-
-- Ajouter des tests unitaires
-- Implémenter un système de migration de base de données
-- Ajouter la pagination pour les grandes bibliothèques
-- Implémenter une recherche avancée avec filtres combinés
-- Ajouter un historique d'écoute
-- Exporter/importer des playlists
-
-## Réflexion sur le processus de développement
-
-Ce projet démontre une bonne application des principes de développement logiciel :
-
-- **Modularité** : Chaque composant a une responsabilité unique
-- **Réutilisabilité** : CLI et GUI partagent la même logique métier
-- **Maintenabilité** : Code bien structuré et commenté
-- **Extensibilité** : Architecture facile à étendre
-
-Le projet a été développé de manière itérative, en commençant par les modèles de données, puis le stockage, la logique métier, et enfin les interfaces utilisateur. Cette approche bottom-up a permis de créer une base solide avant d'ajouter les interfaces.
-
-**Points à compléter par le groupe** :
-- Tester l'application avec différents terminaux pour vérifier l'encodage UTF-8
-- Valider les scénarios de démonstration avec les utilisateurs finaux
-- Documenter les choix d'architecture (pourquoi Flask, pourquoi SQLite, etc.)
-- Ajouter des tests automatisés pour garantir la stabilité
-
-## Conclusion
-
-MusicVerse est un projet bien conçu et implémenté qui répond à toutes les exigences du MVP. Les fonctionnalités de base (bibliothèque, recherche, favoris, playlists, statistiques, suggestions) sont toutes opérationnelles et fonctionnent comme prévu. La séparation entre CLI et GUI est bien faite, et les deux interfaces utilisent les mêmes données et la même logique métier.
-
-Les seuls problèmes identifiés étaient mineurs (documentation incomplète, fichier report.md manquant, problème d'encodage UTF-8 dans la console) et ont été résolus dans le cadre de ce travail.
+Le projet m’a également montré qu’il est utile de ne pas se limiter à la première réponse de l’agent : il faut relire les changements, les comparer au périmètre demandé et vérifier l’application manuellement. L’agent accélère certaines étapes, mais la formulation des demandes et le contrôle du résultat font partie du travail de développement.

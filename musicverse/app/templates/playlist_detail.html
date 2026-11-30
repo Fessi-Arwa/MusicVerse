@@ -76,7 +76,7 @@
                 <table class="song-table">
                     <thead>
                         <tr>
-                            <th class="favorite-cell">♡</th><th>Titre</th><th>Artiste</th><th>Album</th><th>Audio</th><th>Action</th>
+                            <th class="favorite-cell">♡</th><th>Titre</th><th>Artiste</th><th>Album</th><th>Genre</th><th>Audio</th><th>Action</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -90,6 +90,7 @@
                             <td class="song-title">{{ song.titre }}</td>
                             <td class="song-artist">{{ song.artiste }}</td>
                             <td class="song-album">{{ song.album or '—' }}</td>
+                            <td><span class="genre-chip">{{ song.genre or '—' }}</span></td>
                             {% include "_song_audio_cell.html" %}
                             <td>
                                 <form action="{{ url_for('playlists.remove_playlist_song', playlist_id=playlist.id, song_id=song.id) }}" method="post">

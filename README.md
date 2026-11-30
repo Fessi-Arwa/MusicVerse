@@ -4,7 +4,7 @@ MusicVerse est une application locale pour organiser une bibliotheque musicale, 
 
 ## Fonctionnalites
 
-- Bibliotheque personnelle qui ne se remplit qu'avec les morceaux ajoutes par l'utilisateur.
+- Bibliotheque personnelle avec titre, artiste, album et genre musical ; elle ne se remplit qu'avec les morceaux ajoutes par l'utilisateur.
 - Ajout, modification, recherche et suppression de morceaux.
 - Association facultative d'un fichier MP3 depuis le formulaire d'ajout.
 - Stockage local des fichiers audio et pochettes dans `musicverse_audio/` ; SQLite garde uniquement leur nom.
@@ -16,7 +16,7 @@ La base ne precharge pas de morceaux de demonstration. Pour ecouter de la musiqu
 
 ## Donnees conservees
 
-La table `songs` ne contient que les morceaux ajoutes par l'utilisateur. Elle conserve l'identifiant, le titre, l'artiste, l'album, le statut favori et les references vers le fichier audio, la pochette et les paroles. Elle ne conserve pas le genre, l'humeur, la duree, l'annee ni les compteurs ou dates d'ecoute. La migration supprime les chansons de demonstration (IDs 104 a 123) et leurs associations aux playlists, tout en conservant les autres morceaux et les playlists.
+La table `songs` ne contient que les morceaux ajoutes par l'utilisateur. Elle conserve l'identifiant, le titre, l'artiste, l'album, le genre, le statut favori et les references vers les fichiers audio et les pochettes. Elle ne conserve pas les paroles, l'humeur, la duree, l'annee ni les compteurs ou dates d'ecoute. Les migrations ajoutent le champ genre et retirent les anciennes paroles et chansons de demonstration (IDs 104 a 123), tout en conservant les autres morceaux.
 
 ## Installation et lancement
 
@@ -40,7 +40,7 @@ Lancer les commandes depuis la racine du depot :
 .\.venv\Scripts\python.exe -m musicverse.cli list --favorites
 ```
 
-La recherche porte sur le titre, l'artiste et l'album. Les suggestions cherchent des morceaux du meme artiste ou du meme album.
+La recherche porte sur le titre, l'artiste, l'album et le genre. Les suggestions cherchent des morceaux du meme artiste, du meme album ou du meme genre.
 
 ## Configuration Vibe
 

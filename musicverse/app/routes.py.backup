@@ -24,7 +24,6 @@ from ..core.services import (
     get_playlist_by_id,
     get_playlist_songs,
     get_unique_moods_service,
-    save_song_lyrics,
     create_song,
     update_song,
     delete_song,
@@ -348,19 +347,6 @@ def serve_song_cover(song_id):
         mimetype=mime_type,
         conditional=True,
     )
-
-
-@library_bp.route('/lyrics/<int:song_id>', methods=['POST'])
-def update_song_lyrics(song_id):
-    """Save lyrics supplied by the user for a song."""
-    if get_song_by_id(song_id) is None:
-        abort(404)
-    lyrics = request.form.get('lyrics', '')
-    try:
-        save_song_lyrics(song_id, lyrics)
-    except ValueError as error:
-        return jsonify({"success": False, "error": str(error)}), 400
-    return jsonify({"success": True})
 
 
 def _safe_audio_return():

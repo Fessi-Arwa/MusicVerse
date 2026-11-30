@@ -19,6 +19,7 @@ def song_to_dict(song) -> dict:
         "titre": song.titre,
         "artiste": song.artiste,
         "album": song.album,
+        "genre": song.genre,
         "is_favorite": song.is_favorite,
         "audio_file": song.audio_file,
         "cover_file": song.cover_file,
@@ -30,14 +31,14 @@ def main():
     parser = argparse.ArgumentParser(description="MusicVerse CLI - Manage your music library")
     commands = parser.add_subparsers(dest="command")
 
-    search = commands.add_parser("search", help="Search by title, artist, or album")
+    search = commands.add_parser("search", help="Search by title, artist, album, or genre")
     search.add_argument("--query", required=True)
     search.add_argument("--limit", type=int)
 
     playlist = commands.add_parser("create-playlist", help="Create an empty playlist")
     playlist.add_argument("--name", required=True)
 
-    similar = commands.add_parser("similar", help="Find tracks by the same artist or album")
+    similar = commands.add_parser("similar", help="Find tracks by artist, album, or genre")
     similar.add_argument("--song-id", type=int, required=True)
     similar.add_argument("--limit", type=int, default=3)
 

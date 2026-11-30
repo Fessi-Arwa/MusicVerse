@@ -20,10 +20,10 @@ def get_all_songs() -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
+                genre=row["genre"] or "",
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
-                lyrics=row["lyrics"] or ""
             )
             for row in rows
         ]
@@ -41,23 +41,23 @@ def get_song_by_id(song_id: int) -> Optional[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
+                genre=row["genre"] or "",
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
-                lyrics=row["lyrics"] or ""
             )
         return None
 
 
 def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:
-    """Search songs by title, artist, or album (partial match)."""
+    """Search songs by title, artist, album, or genre (partial match)."""
     with get_db_connection() as conn:
         cursor = conn.cursor()
         search_pattern = f"%{query}%"
         cursor.execute("""
             SELECT * FROM songs
-            WHERE titre LIKE ? OR artiste LIKE ? OR album LIKE ?
-        """, (search_pattern, search_pattern, search_pattern))
+            WHERE titre LIKE ? OR artiste LIKE ? OR album LIKE ? OR genre LIKE ?
+        """, (search_pattern, search_pattern, search_pattern, search_pattern))
         rows = cursor.fetchall()
         songs = [
             Song(
@@ -65,10 +65,10 @@ def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
+                genre=row["genre"] or "",
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
-                lyrics=row["lyrics"] or ""
             )
             for row in rows
         ]
@@ -89,10 +89,10 @@ def get_favorite_songs() -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
+                genre=row["genre"] or "",
                 is_favorite=True,
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
-                lyrics=row["lyrics"] or ""
             )
             for row in rows
         ]
@@ -166,10 +166,10 @@ def get_playlist_songs(playlist_id: int) -> List[Song]:
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
+                genre=row["genre"] or "",
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
-                lyrics=row["lyrics"] or ""
             )
             for row in rows
         ]
@@ -238,22 +238,13 @@ def set_song_cover_file(song_id: int, cover_file: str) -> None:
         conn.commit()
 
 
-def set_song_lyrics(song_id: int, lyrics: str) -> None:
-    """Save user-provided lyrics for a song."""
-    with get_db_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute("UPDATE songs SET lyrics = ? WHERE id = ?", (lyrics, song_id))
-        if cursor.rowcount == 0:
-            raise ValueError(f"Song with ID {song_id} not found")
-        conn.commit()
-
-
 def create_song(
     titre: str,
     artiste: str,
     album: Optional[str],
+    genre: str,
 ) -> Song:
-    """Create a new song in the database.
+    """Create a song with its title, artist, album, and genre.
     
     The song is inserted with an auto-generated ID and no statistics.
     
@@ -261,15 +252,16 @@ def create_song(
         titre: Song title (required)
         artiste: Artist name (required)
         album: Album name (optional)
+        genre: Music genre (required)
     Returns:
         The created Song object with its auto-generated ID.
     """
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
-            INSERT INTO songs (titre, artiste, album)
-            VALUES (?, ?, ?)
-        """, (titre, artiste, album))
+            INSERT INTO songs (titre, artiste, album, genre)
+            VALUES (?, ?, ?, ?)
+        """, (titre, artiste, album, genre))
         song_id = cursor.lastrowid
         conn.commit()
         
@@ -281,22 +273,22 @@ def create_song(
             titre=row["titre"],
             artiste=row["artiste"],
             album=row["album"],
+            genre=row["genre"] or "",
             is_favorite=bool(row["is_favorite"]),
             audio_file=row["audio_file"],
             cover_file=row["cover_file"],
-            lyrics=row["lyrics"] or ""
         )
 
 
-def update_song(song_id: int, titre: str, artiste: str, album: Optional[str]) -> Optional[Song]:
-    """Update a song's title, artist, and album."""
+def update_song(song_id: int, titre: str, artiste: str, album: Optional[str], genre: str) -> Optional[Song]:
+    """Update a song's title, artist, album, and genre."""
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("""
             UPDATE songs 
-            SET titre = ?, artiste = ?, album = ?
+            SET titre = ?, artiste = ?, album = ?, genre = ?
             WHERE id = ?
-        """, (titre, artiste, album, song_id))
+        """, (titre, artiste, album, genre, song_id))
         conn.commit()
         
         if cursor.rowcount == 0:
@@ -311,10 +303,10 @@ def update_song(song_id: int, titre: str, artiste: str, album: Optional[str]) ->
                 titre=row["titre"],
                 artiste=row["artiste"],
                 album=row["album"],
+                genre=row["genre"] or "",
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
-                lyrics=row["lyrics"] or ""
             )
         return None
 

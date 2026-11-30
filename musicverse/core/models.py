@@ -10,10 +10,10 @@ class Song:
     titre: str
     artiste: str
     album: str
+    genre: str = ""
     is_favorite: bool = False
     audio_file: Optional[str] = None
     cover_file: Optional[str] = None
-    lyrics: str = ""
 
 
 @dataclass

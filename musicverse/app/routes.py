@@ -25,7 +25,6 @@ from ..core.services import (
     remove_song_from_playlist_service,
     get_playlist_by_id,
     get_playlist_songs,
-    save_song_lyrics,
     create_song,
     update_song,
     delete_song,
@@ -75,6 +74,7 @@ def add_song():
     titre = request.form.get('titre', '').strip()
     artiste = request.form.get('artiste', '').strip()
     album = request.form.get('album', '').strip() or None
+    genre = request.form.get('genre', '').strip()
     uploaded_file = request.files.get('audio_file')
     has_audio = bool(uploaded_file and uploaded_file.filename)
 
@@ -83,6 +83,8 @@ def add_song():
         errors.append("Le titre est obligatoire.")
     if not artiste:
         errors.append("L'artiste est obligatoire.")
+    if not genre:
+        errors.append("Le genre musical est obligatoire.")
     if has_audio and Path(uploaded_file.filename).suffix.lower() != '.mp3':
         errors.append("Le fichier audio doit être au format MP3.")
 
@@ -90,6 +92,7 @@ def add_song():
         'titre': titre,
         'artiste': artiste,
         'album': album or '',
+        'genre': genre,
     }
     if errors:
         return render_template(
@@ -103,7 +106,7 @@ def add_song():
     new_song = None
     saved_audio_path = None
     try:
-        new_song = create_song(titre, artiste, album)
+        new_song = create_song(titre, artiste, album, genre)
         if has_audio:
             os.makedirs(AUDIO_UPLOAD_DIR, exist_ok=True)
             audio_filename = f"{new_song.id}.mp3"
@@ -132,7 +135,7 @@ def add_song():
 
 @library_bp.route('/edit_song/<int:song_id>', methods=['GET', 'POST'])
 def edit_song(song_id):
-    """Edit only the title, artist, and album."""
+    """Edit the title, artist, album, and genre."""
     song = get_song_by_id(song_id)
     if song is None:
         flash(f"La chanson avec l'ID {song_id} n'existe pas", "error")
@@ -142,8 +145,9 @@ def edit_song(song_id):
         titre = request.form.get('titre', '').strip()
         artiste = request.form.get('artiste', '').strip()
         album = request.form.get('album', '').strip() or None
+        genre = request.form.get('genre', '').strip()
         try:
-            updated_song = update_song(song_id, titre, artiste, album)
+            updated_song = update_song(song_id, titre, artiste, album, genre)
             flash(f"Chanson {updated_song.titre} modifiee avec succes !", "success")
         except ValueError as error:
             flash(str(error), "error")
@@ -156,7 +160,12 @@ def edit_song(song_id):
         songs=get_all_songs_service(),
         query='',
         edit_song_id=song_id,
-        edit_song_form={'titre': song.titre, 'artiste': song.artiste, 'album': song.album or ''},
+        edit_song_form={
+            'titre': song.titre,
+            'artiste': song.artiste,
+            'album': song.album or '',
+            'genre': song.genre,
+        },
     )
 
 
@@ -291,19 +300,6 @@ def serve_song_cover(song_id):
         mimetype=mime_type,
         conditional=True,
     )
-
-
-@library_bp.route('/lyrics/<int:song_id>', methods=['POST'])
-def update_song_lyrics(song_id):
-    """Save lyrics supplied by the user for a song."""
-    if get_song_by_id(song_id) is None:
-        abort(404)
-    lyrics = request.form.get('lyrics', '')
-    try:
-        save_song_lyrics(song_id, lyrics)
-    except ValueError as error:
-        return jsonify({"success": False, "error": str(error)}), 400
-    return jsonify({"success": True})
 
 
 def _safe_audio_return():

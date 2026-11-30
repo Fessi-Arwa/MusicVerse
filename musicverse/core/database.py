@@ -43,10 +43,10 @@ def init_db():
                 titre TEXT NOT NULL,
                 artiste TEXT NOT NULL,
                 album TEXT,
+                genre TEXT NOT NULL DEFAULT '',
                 is_favorite BOOLEAN DEFAULT FALSE,
                 audio_file TEXT,
-                cover_file TEXT,
-                lyrics TEXT DEFAULT ''
+                cover_file TEXT
             )
         """)
         
@@ -75,20 +75,21 @@ def init_db():
             )
         """)
 
-        # Remove legacy catalog/statistics columns. This migration preserves
+        # Remove legacy catalog/statistics columns. Genre is retained as a
+        # supported catalog field. This migration preserves
         # song IDs, favorites, playlist links, and local media references.
         song_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(songs)")}
-        for legacy_column in ("genre", "humeur", "duree", "ecoutes", "derniere_ecoute", "annee"):
+        for legacy_column in ("humeur", "duree", "ecoutes", "derniere_ecoute", "annee", "lyrics"):
             if legacy_column in song_columns:
                 cursor.execute(f'ALTER TABLE songs DROP COLUMN "{legacy_column}"')
+        song_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(songs)")}
+        if "genre" not in song_columns:
+            cursor.execute("ALTER TABLE songs ADD COLUMN genre TEXT NOT NULL DEFAULT ''")
         song_columns = {row["name"] for row in cursor.execute("PRAGMA table_info(songs)")}
         if "audio_file" not in song_columns:
             cursor.execute("ALTER TABLE songs ADD COLUMN audio_file TEXT")
         if "cover_file" not in song_columns:
             cursor.execute("ALTER TABLE songs ADD COLUMN cover_file TEXT")
-        if "lyrics" not in song_columns:
-            cursor.execute("ALTER TABLE songs ADD COLUMN lyrics TEXT DEFAULT ''")
-
         # Remove the fixed demonstration tracks once. User-created songs and
         # their media references remain in place; playlist links cascade away.
         migration_name = "remove_seeded_demo_songs_v1"

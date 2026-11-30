@@ -44,7 +44,7 @@
                     <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>
                     </svg>
-                    <input type="search" name="q" value="{{ query }}" placeholder="Chercher un titre, un artiste ou un album…" class="search-input" autocomplete="off">
+                    <input type="search" name="q" value="{{ query }}" placeholder="Chercher un titre, un artiste, un album ou un genre…" class="search-input" autocomplete="off">
                 </div>
             </form>
         </div>
@@ -68,6 +68,7 @@
                             <th>Titre</th>
                             <th>Artiste</th>
                             <th>Album</th>
+                            <th>Genre</th>
                             <th>Audio</th>
                             <th class="actions-cell"><span class="sr-only">Actions</span>⋮</th>
                         </tr>
@@ -83,9 +84,10 @@
                             <td class="song-title">{{ song.titre }}</td>
                             <td class="song-artist">{{ song.artiste }}</td>
                             <td class="song-album">{{ song.album or '—' }}</td>
+                            <td><span class="genre-chip">{{ song.genre or '—' }}</span></td>
                             {% include "_song_audio_cell.html" %}
                             <td class="actions-cell">
-                                <button type="button" class="action-button edit-button" data-song-id="{{ song.id }}" onclick="showEditSongForm({{ song.id }})" title="Modifier">
+                                <button type="button" class="action-button edit-button" data-song-id="{{ song.id }}" data-title="{{ song.titre }}" data-artist="{{ song.artiste }}" data-album="{{ song.album or '' }}" data-genre="{{ song.genre or '' }}" onclick="showEditSongForm({{ song.id }})" title="Modifier">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 18H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm4.24-4.93a1 1 0 0 0-1.41 0L12 8.59 8.27 4.86a1 1 0 0 0-1.41 1.41L10.59 10 7.12 13.47a1 1 0 0 0 1.41 1.41L12 11.41l3.47 3.47a1 1 0 0 0 1.41-1.41L13.41 10l3.47-3.47a1 1 0 0 0 0-1.41z"/></svg>
                                 </button>
                                 <button type="button" class="action-button delete-button" data-song-id="{{ song.id }}" onclick="confirmDeleteSong({{ song.id }}, '{{ song.titre }}')" title="Supprimer">
@@ -99,7 +101,7 @@
             </div>
             {% else %}
             <div class="empty-state">
-                <div><span class="empty-icon">♫</span><strong>Aucun morceau trouvé</strong><br><span>Essaie un autre titre, artiste ou album.</span></div>
+                <div><span class="empty-icon">♫</span><strong>Aucun morceau trouvé</strong><br><span>Essaie un titre, un artiste, un album ou un genre.</span></div>
             </div>
             {% endif %}
         </section>
@@ -142,11 +144,18 @@
         function showEditSongForm(songId) {
             const modal = document.getElementById('edit-song-modal');
             if (modal) {
-                modal.style.display = 'block';
+                modal.style.display = 'flex';
                 // Set the form action to include the song ID
                 const form = modal.querySelector('form');
                 if (form) {
                     form.action = `/library/edit_song/${songId}`;
+                }
+                const button = document.querySelector(`.edit-button[data-song-id="${songId}"]`);
+                if (button) {
+                    document.getElementById('edit-titre').value = button.dataset.title;
+                    document.getElementById('edit-artiste').value = button.dataset.artist;
+                    document.getElementById('edit-album').value = button.dataset.album;
+                    document.getElementById('edit-genre').value = button.dataset.genre;
                 }
             }
         }
@@ -205,6 +214,10 @@
                         <label for="album">Album</label>
                         <input type="text" id="album" name="album" maxlength="200" value="{{ add_song_form.album if add_song_form else '' }}" placeholder="Ex: A Night at the Opera">
                     </div>
+                    <div class="form-field">
+                        <label for="genre">Genre musical *</label>
+                        <input type="text" id="genre" name="genre" required maxlength="100" value="{{ add_song_form.genre if add_song_form else '' }}" placeholder="Ex: Pop, Rock, Electro">
+                    </div>
                     <div class="form-field add-song-audio-field">
                         <label for="new-song-audio-file">Morceau MP3 (facultatif)</label>
                         <label class="audio-upload-button add-song-audio-button" for="new-song-audio-file">
@@ -261,6 +274,10 @@
                     <div class="form-field">
                         <label for="edit-album">Album</label>
                         <input type="text" id="edit-album" name="album" maxlength="200" value="{{ edit_song_form.album if edit_song_form else '' }}" placeholder="Ex: A Night at the Opera">
+                    </div>
+                    <div class="form-field">
+                        <label for="edit-genre">Genre musical *</label>
+                        <input type="text" id="edit-genre" name="genre" required maxlength="100" value="{{ edit_song_form.genre if edit_song_form else '' }}" placeholder="Ex: Pop, Rock, Electro">
                     </div>
                 </div>
                 {% if edit_song_errors %}

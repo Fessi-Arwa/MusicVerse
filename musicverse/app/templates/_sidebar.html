@@ -13,20 +13,5 @@
 
    
 
-    <div class="sidebar-bottom">
-        {% if featured_song is defined and featured_song %}
-        <div class="mini-player">
-            <div class="mini-player-art" aria-hidden="true">♫</div>
-            <div class="mini-player-copy"><strong>{{ featured_song.titre }}</strong><span>{{ featured_song.artiste }}</span></div>
-            <button type="button" class="mini-play play-track-button"
-                data-song-id="{{ featured_song.id }}"
-                data-audio-url="{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}"
-                data-cover-url="{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}"
-                data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}"
-                data-title="{{ featured_song.titre }}" data-artist="{{ featured_song.artiste }}"
-                data-album="{{ featured_song.album or '' }}"
-                aria-label="Écouter {{ featured_song.titre }}">▶</button>
-        </div>
-        {% endif %}
-    </div>
+    
 </aside>

@@ -25,8 +25,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let lastPlayButton = null;
     let isMinimized = false;
+    let isOpen = false;
 
     const closePanel = () => {
+        isOpen = false;
         player.pause();
         isMinimized = false;
         panel.hidden = false;
@@ -39,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const minimizePanel = () => {
+        isOpen = true;
         isMinimized = true;
         panel.hidden = true;
         if (miniPlayer) {
@@ -52,6 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const restorePanel = () => {
+        isOpen = true;
         isMinimized = false;
         overlay.hidden = false;
         overlay.classList.remove('is-minimized');
@@ -72,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const persistPlayerState = () => {
-        if (!player.dataset.audioUrl) return;
+        if (!isOpen || !player.dataset.audioUrl) return;
         const state = {
             audioUrl: player.dataset.audioUrl,
             currentTime: Number.isFinite(player.currentTime) ? player.currentTime : 0,
@@ -121,6 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { once: true });
         player.src = state.audioUrl;
         player.load();
+        isOpen = true;
         overlay.hidden = false;
         if (state.minimized) minimizePanel();
         updateMiniPlayerIcon();
@@ -133,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isMinimized) {
                 restorePanel();
             } else {
+                isOpen = true;
                 overlay.hidden = false;
                 panel.setAttribute('aria-modal', 'true');
             }

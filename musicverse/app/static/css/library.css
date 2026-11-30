@@ -366,7 +366,7 @@ button { color: inherit; }
 .favorite-button.favorite { color: #ed8bfa; filter: drop-shadow(0 0 7px rgba(232,121,249,.42)); }
 .favorite-button.favorite svg { fill: rgba(232,121,249,.22); }
 .favorite-button:active { animation: favorite-pop .28s ease; }
-.mood-chip { display: inline-flex; padding: 4px 9px; border: 1px solid rgba(192,132,252,.14); border-radius: 999px; background: rgba(155,109,255,.08); color: #d7b8fb; font-size: 11px; white-space: nowrap; }
+.genre-chip { display: inline-flex; padding: 4px 9px; border: 1px solid rgba(192,132,252,.14); border-radius: 999px; background: rgba(155,109,255,.08); color: #d7b8fb; font-size: 11px; white-space: nowrap; }
 .empty-state { display: grid; min-height: 210px; place-items: center; padding: 32px; color: var(--muted); text-align: center; }
 .empty-icon { display: grid; width: 48px; height: 48px; margin: 0 auto 12px; place-items: center; border: 1px solid var(--line); border-radius: 16px; background: rgba(155,109,255,.1); color: #ddb9ff; font-size: 21px; }
 
@@ -420,7 +420,7 @@ button { color: inherit; }
     box-shadow: -24px 0 80px rgba(0,0,0,.45);
     animation: panel-slide-in .32s cubic-bezier(.2,.7,.2,1) both;
 }
-.player-panel-header, .player-song-details, .lyrics-heading-row, .lyrics-form-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.player-panel-header, .player-song-details { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .player-panel-header { margin-bottom: 22px; }
 .player-panel-header .eyebrow { margin-bottom: 3px; }
 .player-panel-label { margin: 0; color: var(--muted); font-size: 12px; }
@@ -443,19 +443,6 @@ button { color: inherit; }
 .cover-upload-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .cover-upload-button:focus-within { outline: 2px solid #d6adff; outline-offset: 3px; }
 .player-panel audio { width: 100%; margin: 3px 0 24px; accent-color: #a66cff; }
-.lyrics-section { padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.035); }
-.lyrics-heading-row { align-items: flex-end; margin-bottom: 14px; }
-.lyrics-heading-row .eyebrow { margin-bottom: 3px; }
-.lyrics-heading-row h3 { margin: 0; color: #f4eaff; font: 600 20px 'Space Grotesk', sans-serif; }
-.lyrics-edit-toggle { padding: 7px 10px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: #d7b8fb; cursor: pointer; font-size: 11px; font-weight: 700; }
-.lyrics-empty { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.lyrics-display { max-height: 30vh; overflow-y: auto; margin: 0; color: #ded1e8; font: 13px/1.8 'DM Sans', sans-serif; white-space: pre-wrap; }
-.lyrics-form label { display: block; margin: 4px 0 8px; color: #c9b8d9; font-size: 11px; }
-.lyrics-form textarea { width: 100%; min-height: 130px; resize: vertical; padding: 12px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: rgba(10,7,14,.65); color: var(--text); font: 13px/1.6 'DM Sans', sans-serif; }
-.lyrics-form textarea:focus { border-color: rgba(192,132,252,.6); box-shadow: 0 0 0 3px rgba(155,109,255,.12); }
-.lyrics-form-actions { margin-top: 10px; }
-.lyrics-status { color: var(--muted); font-size: 11px; }
-.lyrics-form .primary-button { min-height: 36px; padding: 0 12px; font-size: 11px; }
 .player-credit { margin: 15px 0 0; color: #74697d; font-size: 10px; text-align: center; }
 
 .footer-note { margin-top: 28px; color: #74697d; font-size: 11px; text-align: center; }

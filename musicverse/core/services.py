@@ -17,14 +17,13 @@ from .repository import (
     search_songs as repo_search_songs,
     set_song_audio_file as repo_set_song_audio_file,
     set_song_cover_file as repo_set_song_cover_file,
-    set_song_lyrics as repo_set_song_lyrics,
     toggle_favorite as repo_toggle_favorite,
     update_song as repo_update_song,
 )
 
 
 def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:
-    """Search the title, artist, and album fields."""
+    """Search the title, artist, album, and genre fields."""
     return repo_search_songs(query, limit)
 
 
@@ -74,7 +73,7 @@ def remove_song_from_playlist_service(playlist_id: int, song_id: int) -> None:
 
 
 def find_similar_songs(song_id: int, limit: int = 3) -> List[Song]:
-    """Find other songs by the same artist or from the same album."""
+    """Find other songs by the same artist, album, or genre."""
     source = get_song_by_id(song_id)
     if source is None:
         raise ValueError(f"Song with ID {song_id} not found")
@@ -83,6 +82,7 @@ def find_similar_songs(song_id: int, limit: int = 3) -> List[Song]:
         if song.id != song_id and (
             song.artiste.casefold() == source.artiste.casefold()
             or (source.album and song.album and song.album.casefold() == source.album.casefold())
+            or (source.genre and song.genre and song.genre.casefold() == source.genre.casefold())
         )
     ]
     return matches[:max(0, limit)]
@@ -100,31 +100,36 @@ def attach_song_cover(song_id: int, cover_file: str) -> None:
     repo_set_song_cover_file(song_id, cover_file)
 
 
-def save_song_lyrics(song_id: int, lyrics: str) -> None:
-    if get_song_by_id(song_id) is None:
-        raise ValueError(f"Song with ID {song_id} not found")
-    if len(lyrics) > 20000:
-        raise ValueError("Les paroles ne peuvent pas dépasser 20 000 caractères.")
-    repo_set_song_lyrics(song_id, lyrics)
-
-
-def create_song(titre: str, artiste: str, album: Optional[str] = None) -> Song:
-    """Create a song with only title, artist, and optional album metadata."""
+def create_song(
+    titre: str,
+    artiste: str,
+    album: Optional[str] = None,
+    genre: str = "",
+) -> Song:
+    """Create a song with title, artist, optional album, and genre."""
     if not titre or not titre.strip():
         raise ValueError("Le titre est obligatoire")
     if not artiste or not artiste.strip():
         raise ValueError("L'artiste est obligatoire")
-    return repo_create_song(titre.strip(), artiste.strip(), album.strip() if album else None)
+    if not genre or not genre.strip():
+        raise ValueError("Le genre musical est obligatoire")
+    return repo_create_song(
+        titre.strip(), artiste.strip(), album.strip() if album else None, genre.strip()
+    )
 
 
-def update_song(song_id: int, titre: str, artiste: str, album: Optional[str]) -> Song:
+def update_song(song_id: int, titre: str, artiste: str, album: Optional[str], genre: str) -> Song:
     if get_song_by_id(song_id) is None:
         raise ValueError(f"La chanson avec l'ID {song_id} n'existe pas")
     if not titre or not titre.strip():
         raise ValueError("Le titre est obligatoire")
     if not artiste or not artiste.strip():
         raise ValueError("L'artiste est obligatoire")
-    song = repo_update_song(song_id, titre.strip(), artiste.strip(), album.strip() if album else None)
+    if not genre or not genre.strip():
+        raise ValueError("Le genre musical est obligatoire")
+    song = repo_update_song(
+        song_id, titre.strip(), artiste.strip(), album.strip() if album else None, genre.strip()
+    )
     if song is None:
         raise ValueError(f"La chanson avec l'ID {song_id} n'existe pas")
     return song
