@@ -1,0 +1,51 @@
+{
+  "seq": 277,
+  "received_at": "2026-12-03T20:47:21.806583+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "0owO3nAAB",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/__init__.py",
+      "old_string": [
+        "from pathlib import Path",
+        "",
+        "from flask import Flask, render_template",
+        "from .routes import library_bp, playlists_bp",
+        "from musicverse.core.database import init_db",
+        "from musicverse.core.services import get_all_songs_service, get_all_playlists_service, get_playlist_songs, get_favorites",
+        "",
+        "",
+        "",
+        "def create_app():"
+      ],
+      "new_string": [
+        "from pathlib import Path",
+        "",
+        "from flask import Flask, render_template",
+        "from flask_login import LoginManager, UserMixin",
+        "from .routes import library_bp, playlists_bp",
+        "from musicverse.core.database import init_db",
+        "from musicverse.core.services import get_all_songs_service, get_all_playlists_service, get_playlist_songs, get_favorites",
+        "from musicverse.core.repository import get_user_by_id",
+        "",
+        "",
+        "# Flask-Login User class wrapper",
+        "class FlaskLoginUser(UserMixin):",
+        "    def __init__(self, user_data):",
+        "        self.id = user_data[\"id\"]",
+        "        self.username = user_data[\"username\"]",
+        "        self.is_admin = bool(user_data.get(\"is_admin\", False))",
+        "",
+        "",
+        "def create_app():"
+      ],
+      "replace_all": false
+    }
+  }
+}

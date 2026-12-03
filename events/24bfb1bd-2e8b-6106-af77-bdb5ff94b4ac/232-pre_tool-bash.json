@@ -1,0 +1,39 @@
+{
+  "seq": 232,
+  "received_at": "2026-12-03T20:35:43.545972+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "y5PrZ4qeK",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "conn.execute('PRAGMA readonly = ON')  # Mode lecture seule",
+        "cursor = conn.cursor()",
+        "",
+        "# 1. Tables",
+        "print('=== TABLES ===')",
+        "cursor.execute(\\\"SELECT name, type FROM sqlite_master WHERE type='table' ORDER BY name\\\")",
+        "for row in cursor.fetchall():",
+        "    print(f'  {row[0]} ({row[1]})')",
+        "",
+        "# 2. Marqueurs de migration",
+        "print('\\n=== MIGRATIONS (app_migrations) ===')",
+        "cursor.execute(\\\"SELECT name, applied_at FROM app_migrations ORDER BY applied_at\\\")",
+        "for row in cursor.fetchall():",
+        "    print(f'  {row[0]}: {row[1]}')",
+        "",
+        "conn.close()",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "seq": 230,
+  "received_at": "2026-12-03T20:35:22.356398+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gnwcxSLIY",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && sqlite3 musicverse.db \"SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;\""
+    }
+  }
+}

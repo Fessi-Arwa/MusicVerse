@@ -1,0 +1,32 @@
+{
+  "seq": 256,
+  "received_at": "2026-11-30T14:31:13.328813+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2wmPVIQC5",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && grep -n \"playlist-grid\" musicverse/app/static/css/library.css"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && grep -n \"playlist-grid\" musicverse/app/static/css/library.css",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "380:.playlist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }",
+        "465:    .playlist-grid { order: 1; }",
+        "483:    .playlist-grid { grid-template-columns: 1fr; }",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

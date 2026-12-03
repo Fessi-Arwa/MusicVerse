@@ -1,0 +1,64 @@
+{
+  "seq": 188,
+  "received_at": "2026-11-30T14:14:36.601490+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "MqV7kfLWT",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/playlists.html",
+      "old_string": [
+        "                {% if playlists %}",
+        "                <div class=\"playlist-grid\">",
+        "                    {% for playlist in playlists %}",
+        "                    <div class=\"playlist-card-wrapper\" style=\"animation-delay: {{ loop.index0 * 55 }}ms;\">",
+        "                        <a class=\"playlist-card\" href=\"{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}\">",
+        "                            <div class=\"playlist-info\">",
+        "                                <h3>{{ playlist.nom }}</h3>",
+        "                                <span>{{ playlist.song_count }} morceau(x)</span>",
+        "                            </div>",
+        "                            <span class=\"playlist-arrow\" aria-hidden=\"true\">↗</span>",
+        "                        </a>",
+        "                        <div class=\"playlist-actions\">",
+        "                            <a href=\"{{ url_for('playlists.edit_playlist', playlist_id=playlist.id) }}\" class=\"action-button\" title=\"Modifier\">",
+        "                                <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11 18H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm4.24-4.93a1 1 0 0 0-1.41 0L12 8.59 8.27 4.86a1 1 0 0 0-1.41 1.41L10.59 10 7.12 13.47a1 1 0 0 0 1.41 1.41L12 11.41l3.47 3.47a1 1 0 0 0 1.41-1.41L13.41 10l3.47-3.47a1 1 0 0 0 0-1.41z\"/></svg>",
+        "                            </a>",
+        "                            <button type=\"button\" class=\"action-button\" title=\"Supprimer\" onclick=\"confirmDeletePlaylistFromList({{ playlist.id }}, '{{ playlist.nom }}')\">",
+        "                                <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\"/></svg>",
+        "                            </button>",
+        "                        </div>",
+        "                    </div>",
+        "                    {% endfor %}",
+        "                </div>"
+      ],
+      "new_string": [
+        "                {% if playlists %}",
+        "                <div class=\"playlist-grid\">",
+        "                    {% for playlist in playlists %}",
+        "                    <a class=\"playlist-card\" href=\"{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}\" style=\"animation-delay: {{ loop.index0 * 55 }}ms;\">",
+        "                        <div class=\"playlist-info\">",
+        "                            <h3>{{ playlist.nom }}</h3>",
+        "                            <span>{{ playlist.song_count }} morceau(x)</span>",
+        "                        </div>",
+        "                        <span class=\"playlist-arrow\" aria-hidden=\"true\">↗</span>",
+        "                    </a>",
+        "                    {% endfor %}",
+        "                </div>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\playlists.html",
+      "lines_changed": 22,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

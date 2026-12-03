@@ -1,0 +1,30 @@
+{
+  "seq": 231,
+  "received_at": "2026-12-03T20:35:34.285037+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gnwcxSLIY",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && sqlite3 musicverse.db \"SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && sqlite3 musicverse.db \"SELECT name, sql FROM sqlite_master WHERE type='table' ORDER BY name;\"",
+      "returncode": 127,
+      "stderr": [
+        "/usr/bin/bash: line 1: sqlite3: command not found",
+        ""
+      ],
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

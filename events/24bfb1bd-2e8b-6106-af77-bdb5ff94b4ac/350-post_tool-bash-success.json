@@ -1,0 +1,34 @@
+{
+  "seq": 350,
+  "received_at": "2026-12-03T21:04:28.062169+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "608gNHV55",
+    "tool_input": {
+      "command": "ls -la \"C:/Users/MSI/MusicVerse/musicverse/app/templates/auth/\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la \"C:/Users/MSI/MusicVerse/musicverse/app/templates/auth/\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 12",
+        "drwxr-xr-x 1 MSI 197121    0 Dec  3 21:57 .",
+        "drwxr-xr-x 1 MSI 197121    0 Dec  3 21:56 ..",
+        "-rw-r--r-- 1 MSI 197121 2184 Dec  3 21:56 login.html",
+        "-rw-r--r-- 1 MSI 197121 2643 Dec  3 21:57 register.html",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

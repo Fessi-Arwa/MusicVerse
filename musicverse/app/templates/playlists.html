@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#09070d">
-    <title>MusicVerse — Playlists</title>
+    <title>MusicVerse - Playlists</title>
     <link rel="stylesheet" href="{{ url_for('library.static', filename='css/library.css') }}">
     <link rel="stylesheet" href="{{ url_for('library.static', filename='css/navigation.css') }}">
     <style>
@@ -67,9 +67,8 @@
     <main class="page-shell">
 
         {% if edit_playlist_id %}
-        <div class="playlist-layout">
-            <section class="surface-card edit-form-container">
-                <h2>Modifier la playlist</h2>
+        <section class="surface-card" style="max-width: 600px; margin: 20px auto;">
+            <h2>Modifier la playlist</h2>
                 <form action="{{ url_for('playlists.edit_playlist', playlist_id=edit_playlist_id) }}" method="post">
                     <div class="form-field">
                         <label for="edit-playlist-name">Nouveau nom</label>
@@ -83,30 +82,25 @@
             </section>
         </div>
         {% else %}
-        <div class="playlist-layout">
-            <section class="surface-card create-card">
-                <p class="eyebrow"><span class="eyebrow-dot"></span> Instant mix</p>
-                <h2>Créer une ambiance</h2>
-                <p>Crée tes collections et choisis toi-même les morceaux à y ajouter.</p>
-                {% if error %}<div class="notice" role="alert">{{ error }}</div>{% endif %}
-                <form action="{{ url_for('playlists.create_playlist') }}" method="post">
-                    <div class="form-field">
-                        <label for="playlist-name">Nom de la playlist</label>
-                        <input id="playlist-name" type="text" name="name" class="search-input" placeholder="Ex. Nuit mauve" required maxlength="80">
-                    </div>
-                    <button type="submit" class="primary-button"><span class="button-icon">＋</span> Créer la playlist</button>
-                </form>
-            </section>
-
-            <section>
-                <div class="section-heading" style="margin: 0 0 16px;">
-                    <div>
-                        <h2 class="section-title">Tes collections</h2>
-                        <p class="section-subtitle">{{ playlists|length }} playlist(s) dans ton univers</p>
-                    </div>
-                </div>
-                {% if playlists %}
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div>
+                <h2 class="section-title">Tes collections</h2>
+                <p class="section-subtitle">{{ playlists|length }} playlist(s) dans ton univers</p>
+            </div>
+            <a href="#add-playlist-form" class="primary-button" onclick="showAddPlaylistForm()" style="white-space: nowrap;">+ Ajouter</a>
+        </div>
                 <div class="playlist-grid">
+                    {# Favorites playlist card #}
+                    <div class="playlist-card-wrapper" style="animation-delay: 0ms;">
+                        <a class="playlist-card" href="{{ url_for('playlists.view_favorites_playlist') }}">
+                            <div class="playlist-info">
+                                <h3>❤️ Favoris</h3>
+                                <span>{{ favorites_count }} morceau(x)</span>
+                            </div>
+                            <span class="playlist-arrow" aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                    {% if playlists %}
                     {% for playlist in playlists %}
                     <div class="playlist-card-wrapper" style="animation-delay: {{ loop.index0 * 55 }}ms;">
                         <a class="playlist-card" href="{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}">
@@ -126,6 +120,7 @@
                         </div>
                     </div>
                     {% endfor %}
+                    {% endif %}
                 </div>
                 {% else %}
                 <div class="surface-card empty-state">
@@ -133,7 +128,6 @@
                 </div>
                 {% endif %}
             </section>
-        </div>
         {% endif %}
         <p class="footer-note">Tes morceaux, tes choix, ton MusicVerse.</p>
     </main>
@@ -191,5 +185,44 @@
     {% include "_audio_dock.html" %}
     <script src="{{ url_for('library.static', filename='js/player.js') }}" defer></script>
     <script src="{{ url_for('library.static', filename='js/dashboard.js') }}" defer></script>
+    {# Modal formulaire d'ajout de playlist #}
+    <div class="modal-overlay" id="add-playlist-form" style="display: none;" onclick="hideAddPlaylistForm()">
+        <div class="modal-content surface-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Ajouter une playlist</h3>
+                <button class="modal-close" onclick="hideAddPlaylistForm()" aria-label="Fermer">×</button>
+            </div>
+            <form action="{{ url_for('playlists.create_playlist') }}" method="post" class="add-song-form">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="playlist-name-modal">Nom de la playlist *</label>
+                        <input type="text" id="playlist-name-modal" name="name" required maxlength="80" placeholder="Ex: Ma playlist">
+                    </div>
+                </div>
+                {% if error %}
+                <div class="form-errors" style="color: #f87171; margin: 12px 0;">
+                    <p style="margin: 4px 0;">{{ error }}</p>
+                </div>
+                {% endif %}
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" onclick="hideAddPlaylistForm()">Annuler</button>
+                    <button type="submit" class="primary-button">Créer la playlist</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        function showAddPlaylistForm() {
+            const form = document.getElementById('add-playlist-form');
+            if (form) form.style.display = 'flex';
+        }
+        
+        function hideAddPlaylistForm() {
+            const form = document.getElementById('add-playlist-form');
+            if (form) form.style.display = 'none';
+        }
+    </script>
+
 </body>
 </html>

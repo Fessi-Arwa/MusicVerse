@@ -1,0 +1,56 @@
+{
+  "seq": 4,
+  "received_at": "2026-12-03T15:18:53.949640+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "JBcBObWoN",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\AGENTS.md"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "# mini-project-template\r",
+        "\r",
+        "Minimal project template that ships one Mistral Vibe hook: an event logger.\r",
+        "\r",
+        "## Hook\r",
+        "\r",
+        "- Config: `.vibe/hooks.toml` — one `[[hooks]]` row per event type\r",
+        "  (`session_start`, `pre_agent`, `pre_tool`, `post_tool`, `post_agent`,\r",
+        "  `notification`, `session_end`).\r",
+        "- Script: `.vibe/hooks/log_event.py` — Vibe pipes each event's JSON payload\r",
+        "  to the script on stdin; the script appends it as one JSON file to\r",
+        "  `events/<session_id>/NNN-<slug>.json` in the project directory.\r",
+        "\r",
+        "The hook always exits 0 with empty stdout, so it is a pure passthrough and\r",
+        "never interferes with the agent. Hook commands run from the project root,\r",
+        "which is why the script path in `hooks.toml` is relative.\r",
+        "\r",
+        "Do not delete the `events/` directory, and never add `events/` to\r",
+        "`.gitignore` — it is the hook's log output and is meant to be committed\r",
+        "to git like any other file. The events data will be used for data\r",
+        "analysis, which is why it is important to keep.\r",
+        "\r",
+        "To reuse in another project: copy the `.vibe/` directory into that project's\r",
+        "root and trust the folder. New event types need no script changes — just add\r",
+        "a `[[hooks]]` row in `hooks.toml`.\r",
+        ""
+      ],
+      "file_size_bytes": 1177,
+      "lines_read": 25,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\AGENTS.md",
+      "returned_bytes": 1177,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

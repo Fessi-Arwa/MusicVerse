@@ -1,0 +1,17 @@
+{
+  "seq": 353,
+  "received_at": "2026-12-03T21:04:39.422747+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "GebiqC68o",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -m musicverse.cli list --favorites 2>&1 | head -10"
+    }
+  }
+}

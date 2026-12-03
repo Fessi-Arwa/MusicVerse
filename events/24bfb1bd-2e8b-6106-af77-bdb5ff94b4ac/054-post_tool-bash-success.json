@@ -1,0 +1,35 @@
+{
+  "seq": 54,
+  "received_at": "2026-12-03T15:23:33.864754+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HOGVxWJWC",
+    "tool_input": {
+      "command": "ls -la \"C:/Users/MSI/MusicVerse/musicverse/app/static/js\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la \"C:/Users/MSI/MusicVerse/musicverse/app/static/js\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 28",
+        "drwxr-xr-x 1 MSI 197121    0 Nov 29 20:27 .",
+        "drwxr-xr-x 1 MSI 197121    0 Nov 28 11:42 ..",
+        "-rw-r--r-- 1 MSI 197121 5100 Nov 28 10:53 animations.js",
+        "-rw-r--r-- 1 MSI 197121  958 Nov 28 11:42 dashboard.js",
+        "-rw-r--r-- 1 MSI 197121 9195 Nov 30 12:54 player.js",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

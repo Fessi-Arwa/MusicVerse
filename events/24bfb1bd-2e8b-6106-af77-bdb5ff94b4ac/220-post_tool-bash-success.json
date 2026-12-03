@@ -1,0 +1,31 @@
+{
+  "seq": 220,
+  "received_at": "2026-12-03T19:48:02.638682+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "c15nWzkPd",
+    "tool_input": {
+      "command": "grep -n \"is_favorite\" \"C:/Users/MSI/MusicVerse/musicverse/core/database.py\" | head -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"is_favorite\" \"C:/Users/MSI/MusicVerse/musicverse/core/database.py\" | head -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "47:                is_favorite BOOLEAN DEFAULT FALSE,",
+        "90:        # User favorites table (replaces global is_favorite on songs)",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

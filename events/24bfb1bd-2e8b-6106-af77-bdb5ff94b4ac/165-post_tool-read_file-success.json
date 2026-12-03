@@ -1,0 +1,48 @@
+{
+  "seq": 165,
+  "received_at": "2026-12-03T16:08:23.884652+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "Wy1UVF5uU",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/core/database.py",
+      "limit": 15,
+      "offset": 85
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP",
+        "            )",
+        "        \"\"\")",
+        "",
+        "        # User favorites table (replaces global is_favorite on songs)",
+        "        cursor.execute(\"\"\"",
+        "            CREATE TABLE IF NOT EXISTS user_favorites (",
+        "                user_id INTEGER NOT NULL,",
+        "                song_id INTEGER NOT NULL,",
+        "                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,",
+        "                PRIMARY KEY (user_id, song_id),",
+        "                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,",
+        "                FOREIGN KEY (song_id) REFERENCES songs(id) ON DELETE CASCADE",
+        "            )",
+        "        \"\"\")",
+        ""
+      ],
+      "file_size_bytes": 7070,
+      "lines_read": 15,
+      "offset": 85,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\database.py",
+      "returned_bytes": 630,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

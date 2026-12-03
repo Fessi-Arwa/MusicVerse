@@ -1,0 +1,17 @@
+{
+  "seq": 158,
+  "received_at": "2026-12-03T16:08:07.768835+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "W6tKgNtX2",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -c \"from musicverse.core.database import init_db, get_db_connection; print('Database import OK')\""
+    }
+  }
+}

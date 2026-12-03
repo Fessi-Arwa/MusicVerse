@@ -1,0 +1,38 @@
+{
+  "seq": 240,
+  "received_at": "2026-12-03T20:36:23.711831+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "cXxwYH1We",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "conn.execute('PRAGMA readonly = ON')",
+        "cursor = conn.cursor()",
+        "",
+        "# Vérifier si legacy_user a un password_hash",
+        "print('=== LEGACY USER PASSWORD ===')",
+        "cursor.execute('SELECT id, username, password_hash FROM users WHERE id = 1')",
+        "user = cursor.fetchone()",
+        "if user:",
+        "    # Ne pas révéler le hash, juste confirmer qu'il existe",
+        "    has_password = bool(user[2] and len(user[2]) > 0)",
+        "    print(f'  ID={user[0]}, username={user[1]}, has_password_hash={has_password}')",
+        "    print(f'  Hash length: {len(user[2]) if user[2] else 0} characters')",
+        "    print(f'  Is empty placeholder: {\\\"legacy_hash_placeholder\\\" in user[2] if user[2] else False}')",
+        "",
+        "conn.close()",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

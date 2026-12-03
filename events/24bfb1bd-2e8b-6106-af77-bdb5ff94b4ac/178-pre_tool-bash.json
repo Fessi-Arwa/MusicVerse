@@ -1,0 +1,31 @@
+{
+  "seq": 178,
+  "received_at": "2026-12-03T16:09:04.841874+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "F7BsivCYI",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "from musicverse.core.services import get_all_songs_service, get_favorites",
+        "",
+        "# Tester que les services existants fonctionnent toujours",
+        "songs = get_all_songs_service()",
+        "print(f'Service get_all_songs: {len(songs)} songs')",
+        "",
+        "favorites = get_favorites()",
+        "print(f'Service get_favorites (legacy): {len(favorites)} songs')",
+        "",
+        "print('Services OK')",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

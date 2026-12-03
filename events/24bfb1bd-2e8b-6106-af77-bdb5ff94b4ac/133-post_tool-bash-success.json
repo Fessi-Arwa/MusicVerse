@@ -1,0 +1,37 @@
+{
+  "seq": 133,
+  "received_at": "2026-12-03T15:54:56.074871+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Okjrn7iwG",
+    "tool_input": {
+      "command": "grep -n \"Song(\" \"C:/Users/MSI/MusicVerse/musicverse/core/repository.py\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"Song(\" \"C:/Users/MSI/MusicVerse/musicverse/core/repository.py\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "18:            Song(",
+        "40:            return Song(",
+        "65:            Song(",
+        "90:            Song(",
+        "168:            Song(",
+        "301:        return Song(",
+        "332:            return Song(",
+        "580:            Song(",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

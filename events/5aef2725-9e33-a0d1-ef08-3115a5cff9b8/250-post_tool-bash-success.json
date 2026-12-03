@@ -1,0 +1,33 @@
+{
+  "seq": 250,
+  "received_at": "2026-11-30T14:30:31.744176+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "R5diV2Oyu",
+    "tool_input": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse/app/static\" -name \"*.css\" -type f"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse/app/static\" -name \"*.css\" -type f",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "C:/Users/MSI/MusicVerse/musicverse/app/static/css/animations.css",
+        "C:/Users/MSI/MusicVerse/musicverse/app/static/css/dashboard.css",
+        "C:/Users/MSI/MusicVerse/musicverse/app/static/css/library.css",
+        "C:/Users/MSI/MusicVerse/musicverse/app/static/css/navigation.css",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "seq": 226,
+  "received_at": "2026-11-30T14:21:22.093961+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "md1N3PKb1",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/playlists.html",
+      "old_string": [
+        "            <section>",
+        "                <div class=\"section-heading\" style=\"margin: 0 0 16px;\">",
+        "                    <div>",
+        "                        <h2 class=\"section-title\">Tes collections</h2>",
+        "                        <p class=\"section-subtitle\">{{ playlists|length }} playlist(s) dans ton univers</p>",
+        "                    </div>",
+        "                </div>"
+      ],
+      "new_string": [
+        "            <section>",
+        "                <div class=\"section-heading\" style=\"margin: 0 0 16px;\">",
+        "                    <div>",
+        "                        <h2 class=\"section-title\">Tes collections</h2>",
+        "                        <p class=\"section-subtitle\">{{ playlists|length }} playlist(s) dans ton univers</p>",
+        "                    </div>",
+        "                    <div class=\"result-count\">",
+        "                        <a href=\"#add-playlist-form\" class=\"primary-button add-song-button\" onclick=\"showAddPlaylistForm()\">+ Ajouter</a>",
+        "                    </div>",
+        "                </div>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "block 0: old_str not found in C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\playlists.html",
+    "tool_error": "block 0: old_str not found in C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\playlists.html",
+    "duration_ms": 0
+  }
+}

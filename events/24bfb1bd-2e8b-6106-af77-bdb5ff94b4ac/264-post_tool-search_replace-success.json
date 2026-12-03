@@ -1,0 +1,32 @@
+{
+  "seq": 264,
+  "received_at": "2026-12-03T20:46:27.087372+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "jQgXuz1Oh",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/requirements.txt",
+      "old_string": "flask",
+      "new_string": [
+        "flask",
+        "Flask-Login>=0.6.0",
+        "Werkzeug>=2.0.0"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\requirements.txt",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "seq": 247,
+  "received_at": "2026-12-03T20:38:52.195097+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2JafGKYLg",
+    "tool_input": {
+      "command": "grep -n \"legacy\" \"C:/Users/MSI/MusicVerse/musicverse/core/database.py\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"legacy\" \"C:/Users/MSI/MusicVerse/musicverse/core/database.py\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "102:        # Remove legacy catalog/statistics columns. Genre is retained as a",
+        "106:        for legacy_column in (\"humeur\", \"duree\", \"ecoutes\", \"derniere_ecoute\", \"annee\", \"lyrics\"):",
+        "107:            if legacy_column in song_columns:",
+        "108:                cursor.execute(f'ALTER TABLE songs DROP COLUMN \"{legacy_column}\"')",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

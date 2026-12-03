@@ -1,0 +1,37 @@
+{
+  "seq": 322,
+  "received_at": "2026-12-03T21:00:24.890807+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pbsGPkJGu",
+    "tool_input": {
+      "command": "grep -n \"@playlists_bp.route\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\" | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"@playlists_bp.route\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\" | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "333:@playlists_bp.route('/')",
+        "349:@playlists_bp.route('/favorites')",
+        "375:@playlists_bp.route('/create', methods=['POST'])",
+        "388:@playlists_bp.route('/<int:playlist_id>/add-song', methods=['POST'])",
+        "401:@playlists_bp.route('/<int:playlist_id>/remove-song/<int:song_id>', methods=['POST'])",
+        "409:@playlists_bp.route('/<int:playlist_id>')",
+        "426:@playlists_bp.route('/<int:playlist_id>/delete', methods=['POST'])",
+        "439:@playlists_bp.route('/<int:playlist_id>/edit', methods=['GET', 'POST'])",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

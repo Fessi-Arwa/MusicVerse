@@ -1,0 +1,37 @@
+{
+  "seq": 327,
+  "received_at": "2026-12-03T21:00:43.789788+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "XvmuYLAQU",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/__init__.py",
+      "old_string": [
+        "    # Register blueprints",
+        "    app.register_blueprint(library_bp)",
+        "    app.register_blueprint(playlists_bp)",
+        "    app.register_blueprint(auth_bp)",
+        "",
+        "    @app.route(\"/\")",
+        "    def home():"
+      ],
+      "new_string": [
+        "    # Register blueprints",
+        "    app.register_blueprint(library_bp)",
+        "    app.register_blueprint(playlists_bp)",
+        "    app.register_blueprint(auth_bp)",
+        "",
+        "    @app.route(\"/\")",
+        "    @login_required",
+        "    def home():"
+      ],
+      "replace_all": false
+    }
+  }
+}

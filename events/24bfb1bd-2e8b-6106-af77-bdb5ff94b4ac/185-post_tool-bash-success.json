@@ -1,0 +1,61 @@
+{
+  "seq": 185,
+  "received_at": "2026-12-03T19:44:42.583301+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BEJVH3T9Z",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -m musicverse.cli list --favorites 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -m musicverse.cli list --favorites 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\r",
+        "  {\r",
+        "    \"id\": 124,\r",
+        "    \"titre\": \"dynamite\",\r",
+        "    \"artiste\": \"BTS\",\r",
+        "    \"album\": \"Permission to dance\",\r",
+        "    \"genre\": \"pop\",\r",
+        "    \"is_favorite\": true,\r",
+        "    \"audio_file\": \"124.mp3\",\r",
+        "    \"cover_file\": null\r",
+        "  },\r",
+        "  {\r",
+        "    \"id\": 125,\r",
+        "    \"titre\": \"clocks\",\r",
+        "    \"artiste\": \"coldolay\",\r",
+        "    \"album\": \"lovely\",\r",
+        "    \"genre\": \"rock\",\r",
+        "    \"is_favorite\": true,\r",
+        "    \"audio_file\": \"125.mp3\",\r",
+        "    \"cover_file\": null\r",
+        "  },\r",
+        "  {\r",
+        "    \"id\": 126,\r",
+        "    \"titre\": \"lovely\",\r",
+        "    \"artiste\": \"billie eilish\",\r",
+        "    \"album\": \"the night\",\r",
+        "    \"genre\": \"slow\",\r",
+        "    \"is_favorite\": true,\r",
+        "    \"audio_file\": \"126.mp3\",\r",
+        "    \"cover_file\": null\r",
+        "  }\r",
+        "]\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

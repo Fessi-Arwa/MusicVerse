@@ -5,7 +5,7 @@ All functions use database.py for connections.
 """
 from typing import List, Optional
 from .database import get_db_connection
-from .models import Song, Playlist, PlaylistSong
+from .models import Song, Playlist, PlaylistSong, User, UserFavorite
 
 
 def get_all_songs() -> List[Song]:
@@ -24,6 +24,7 @@ def get_all_songs() -> List[Song]:
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
+                created_by=row["created_by"],
             )
             for row in rows
         ]
@@ -45,6 +46,7 @@ def get_song_by_id(song_id: int) -> Optional[Song]:
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
+                created_by=row["created_by"],
             )
         return None
 
@@ -69,6 +71,7 @@ def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
+                created_by=row["created_by"],
             )
             for row in rows
         ]
@@ -78,7 +81,7 @@ def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:
 
 
 def get_favorite_songs() -> List[Song]:
-    """Get all songs marked as favorites."""
+    """Get all songs marked as favorites (global is_favorite flag preserved for backward compatibility)."""
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM songs WHERE is_favorite = 1")
@@ -93,6 +96,7 @@ def get_favorite_songs() -> List[Song]:
                 is_favorite=True,
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
+                created_by=row["created_by"],
             )
             for row in rows
         ]
@@ -170,6 +174,7 @@ def get_playlist_songs(playlist_id: int) -> List[Song]:
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
+                created_by=row["created_by"],
             )
             for row in rows
         ]
@@ -260,8 +265,9 @@ def create_song(
     artiste: str,
     album: Optional[str],
     genre: str,
+    created_by: Optional[int] = None,
 ) -> Song:
-    """Create a song with its title, artist, album, and genre.
+    """Create a song with its title, artist, album, genre, and optional creator.
     
     The song is inserted with an auto-generated ID and no statistics.
     
@@ -270,15 +276,22 @@ def create_song(
         artiste: Artist name (required)
         album: Album name (optional)
         genre: Music genre (required)
+        created_by: User ID who created the song (optional, for admin tracking)
     Returns:
         The created Song object with its auto-generated ID.
     """
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute("""
-            INSERT INTO songs (titre, artiste, album, genre)
-            VALUES (?, ?, ?, ?)
-        """, (titre, artiste, album, genre))
+        if created_by is not None:
+            cursor.execute("""
+                INSERT INTO songs (titre, artiste, album, genre, created_by)
+                VALUES (?, ?, ?, ?, ?)
+            """, (titre, artiste, album, genre, created_by))
+        else:
+            cursor.execute("""
+                INSERT INTO songs (titre, artiste, album, genre)
+                VALUES (?, ?, ?, ?)
+            """, (titre, artiste, album, genre))
         song_id = cursor.lastrowid
         conn.commit()
         
@@ -294,6 +307,7 @@ def create_song(
             is_favorite=bool(row["is_favorite"]),
             audio_file=row["audio_file"],
             cover_file=row["cover_file"],
+            created_by=row["created_by"],
         )
 
 
@@ -324,6 +338,7 @@ def update_song(song_id: int, titre: str, artiste: str, album: Optional[str], ge
                 is_favorite=bool(row["is_favorite"]),
                 audio_file=row["audio_file"],
                 cover_file=row["cover_file"],
+                created_by=row["created_by"],
             )
         return None
 
@@ -342,3 +357,248 @@ def delete_song(song_id: int) -> bool:
         cursor.execute("DELETE FROM songs WHERE id = ?", (song_id,))
         conn.commit()
         return cursor.rowcount > 0
+
+
+# ============================================================================
+# USER REPOSITORY FUNCTIONS
+# ============================================================================
+
+def create_user(
+    username: str,
+    email: str,
+    password_hash: str,
+    is_admin: bool = False
+) -> User:
+    """Create a new user.
+    
+    Args:
+        username: Unique username
+        email: Unique email
+        password_hash: Hashed password (bcrypt, scrypt, etc.)
+        is_admin: Whether the user has admin privileges
+    
+    Returns:
+        The created User object
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            """INSERT INTO users (username, email, password_hash, is_admin)
+               VALUES (?, ?, ?, ?)""",
+            (username, email, password_hash, int(is_admin))
+        )
+        user_id = cursor.lastrowid
+        conn.commit()
+        
+        cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
+        row = cursor.fetchone()
+        return User(
+            id=row["id"],
+            username=row["username"],
+            email=row["email"],
+            password_hash=row["password_hash"],
+            is_admin=bool(row["is_admin"]),
+            created_at=row["created_at"],
+        )
+
+
+def get_user_by_id(user_id: int) -> Optional[User]:
+    """Get a user by ID. Returns None if not found."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM users WHERE id = ?", (user_id,))
+        row = cursor.fetchone()
+        if row:
+            return User(
+                id=row["id"],
+                username=row["username"],
+                email=row["email"],
+                password_hash=row["password_hash"],
+                is_admin=bool(row["is_admin"]),
+                created_at=row["created_at"],
+            )
+        return None
+
+
+def get_user_by_username(username: str) -> Optional[User]:
+    """Get a user by username. Returns None if not found."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM users WHERE username = ?", (username,))
+        row = cursor.fetchone()
+        if row:
+            return User(
+                id=row["id"],
+                username=row["username"],
+                email=row["email"],
+                password_hash=row["password_hash"],
+                is_admin=bool(row["is_admin"]),
+                created_at=row["created_at"],
+            )
+        return None
+
+
+def get_user_by_email(email: str) -> Optional[User]:
+    """Get a user by email. Returns None if not found."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM users WHERE email = ?", (email,))
+        row = cursor.fetchone()
+        if row:
+            return User(
+                id=row["id"],
+                username=row["username"],
+                email=row["email"],
+                password_hash=row["password_hash"],
+                is_admin=bool(row["is_admin"]),
+                created_at=row["created_at"],
+            )
+        return None
+
+
+def get_all_users() -> List[User]:
+    """Get all users from the database."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM users ORDER BY username")
+        rows = cursor.fetchall()
+        return [
+            User(
+                id=row["id"],
+                username=row["username"],
+                email=row["email"],
+                password_hash=row["password_hash"],
+                is_admin=bool(row["is_admin"]),
+                created_at=row["created_at"],
+            )
+            for row in rows
+        ]
+
+
+def update_user_password(user_id: int, new_password_hash: str) -> bool:
+    """Update a user's password hash.
+    
+    Returns:
+        True if the user was found and updated, False otherwise.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE users SET password_hash = ? WHERE id = ?",
+            (new_password_hash, user_id)
+        )
+        conn.commit()
+        return cursor.rowcount > 0
+
+
+def update_user_admin_status(user_id: int, is_admin: bool) -> bool:
+    """Update a user's admin status.
+    
+    Returns:
+        True if the user was found and updated, False otherwise.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE users SET is_admin = ? WHERE id = ?",
+            (int(is_admin), user_id)
+        )
+        conn.commit()
+        return cursor.rowcount > 0
+
+
+def delete_user(user_id: int) -> bool:
+    """Delete a user from the database.
+    
+    Note: This will cascade delete user_favorites due to ON DELETE CASCADE.
+    
+    Returns:
+        True if the user was deleted, False otherwise.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        # Note: Songs created by this user will NOT be deleted (created_by is just a reference)
+        cursor.execute("DELETE FROM users WHERE id = ?", (user_id,))
+        conn.commit()
+        return cursor.rowcount > 0
+
+
+# ============================================================================
+# USER FAVORITES REPOSITORY FUNCTIONS
+# ============================================================================
+
+def add_user_favorite(user_id: int, song_id: int) -> None:
+    """Add a song to a user's favorites."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            """INSERT OR IGNORE INTO user_favorites (user_id, song_id)
+               VALUES (?, ?)""",
+            (user_id, song_id)
+        )
+        conn.commit()
+
+
+def remove_user_favorite(user_id: int, song_id: int) -> None:
+    """Remove a song from a user's favorites."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "DELETE FROM user_favorites WHERE user_id = ? AND song_id = ?",
+            (user_id, song_id)
+        )
+        conn.commit()
+
+
+def check_user_favorite(user_id: int, song_id: int) -> bool:
+    """Check if a song is in a user's favorites.
+    
+    Returns:
+        True if the song is favorited by the user, False otherwise.
+    """
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT 1 FROM user_favorites WHERE user_id = ? AND song_id = ?",
+            (user_id, song_id)
+        )
+        return cursor.fetchone() is not None
+
+
+def get_user_favorites(user_id: int) -> List[Song]:
+    """Get all songs that a user has favorited."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+            SELECT s.* FROM songs s
+            JOIN user_favorites uf ON s.id = uf.song_id
+            WHERE uf.user_id = ?
+            ORDER BY uf.created_at DESC
+        """, (user_id,))
+        rows = cursor.fetchall()
+        return [
+            Song(
+                id=row["id"],
+                titre=row["titre"],
+                artiste=row["artiste"],
+                album=row["album"],
+                genre=row["genre"] or "",
+                is_favorite=True,  # Always True for user favorites
+                audio_file=row["audio_file"],
+                cover_file=row["cover_file"],
+                created_by=row["created_by"],
+            )
+            for row in rows
+        ]
+
+
+def get_user_favorites_count(user_id: int) -> int:
+    """Get the number of favorites for a user."""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT COUNT(*) FROM user_favorites WHERE user_id = ?",
+            (user_id,)
+        )
+        row = cursor.fetchone()
+        return row["COUNT(*)"] if row else 0

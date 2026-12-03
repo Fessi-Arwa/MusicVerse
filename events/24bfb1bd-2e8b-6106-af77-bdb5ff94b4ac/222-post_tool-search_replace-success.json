@@ -1,0 +1,36 @@
+{
+  "seq": 222,
+  "received_at": "2026-12-03T19:48:07.380193+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "Zn4BET8k6",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/core/database.py",
+      "old_string": [
+        "        # User favorites table (replaces global is_favorite on songs)",
+        "        cursor.execute(\"\"\"",
+        "            CREATE TABLE IF NOT EXISTS user_favorites ("
+      ],
+      "new_string": [
+        "        # User favorites table for per-user favorites (is_favorite column on songs remains for backward compatibility)",
+        "        cursor.execute(\"\"\"",
+        "            CREATE TABLE IF NOT EXISTS user_favorites ("
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\database.py",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

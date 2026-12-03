@@ -1,0 +1,48 @@
+{
+  "seq": 66,
+  "received_at": "2026-12-03T15:23:55.085014+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "EJpqHeFvm",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/_sidebar.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "<div class=\"sidebar-scrim\" id=\"sidebar-scrim\" hidden></div>\r",
+        "<aside class=\"sidebar\" id=\"dashboard-sidebar\" aria-label=\"Navigation principale\">\r",
+        "    <a href=\"{{ url_for('home') }}\" class=\"dashboard-brand\" aria-label=\"MusicVerse, accueil\">\r",
+        "        <span class=\"brand-mark\" aria-hidden=\"true\">♫</span>\r",
+        "        <span>Music<span class=\"brand-accent\">Verse</span></span>\r",
+        "    </a>\r",
+        "\r",
+        "    <nav class=\"sidebar-nav\">\r",
+        "        <a href=\"{{ url_for('home') }}\" class=\"sidebar-link {% if active_page == 'home' %}active{% endif %}\" {% if active_page == 'home' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">⌂</span>Accueil</a>\r",
+        "        <a href=\"{{ url_for('library.library') }}\" class=\"sidebar-link {% if active_page == 'library' %}active{% endif %}\" {% if active_page == 'library' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">▤</span>Ma bibliothèque</a>\r",
+        "        <a href=\"{{ url_for('playlists.list_playlists') }}\" class=\"sidebar-link {% if active_page == 'playlists' %}active{% endif %}\" {% if active_page == 'playlists' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">♫</span>Playlists</a>\r",
+        "    </nav>\r",
+        "\r",
+        "   \r",
+        "\r",
+        "    \r",
+        "</aside>\r",
+        ""
+      ],
+      "file_size_bytes": 1162,
+      "lines_read": 17,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_sidebar.html",
+      "returned_bytes": 1162,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

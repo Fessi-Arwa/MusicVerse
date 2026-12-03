@@ -106,3 +106,4 @@ L’utilisation de Mistral Vibe m’a permis de travailler progressivement sur l
 J’ai appris à découper les demandes en étapes plus petites. Pour chaque étape, je précise l’objectif, le comportement attendu, les fichiers concernés et les contraintes à respecter. J’indique aussi ce qui doit rester compatible avec le reste du projet, puis je demande à Vibe de résumer les fichiers modifiés et la façon de vérifier le résultat. Cette méthode rend les échanges plus clairs et facilite la revue des changements avant de passer à la tâche suivante.
 
 Le projet m’a également montré qu’il est utile de ne pas se limiter à la première réponse de l’agent : il faut relire les changements, les comparer au périmètre demandé et vérifier l’application manuellement. L’agent accélère certaines étapes, mais la formulation des demandes et le contrôle du résultat font partie du travail de développement.
+

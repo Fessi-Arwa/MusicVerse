@@ -1,0 +1,33 @@
+{
+  "seq": 298,
+  "received_at": "2026-11-30T14:40:31.558311+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "v8qaQyYXu",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && grep -n \"—\" musicverse/app/templates/playlist_detail.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && grep -n \"—\" musicverse/app/templates/playlist_detail.html",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "7:    <title>MusicVerse — {{ playlist.nom }}</title>",
+        "68:                    <option value=\"{{ song.id }}\">{{ song.titre }} — {{ song.artiste }}</option>",
+        "100:                            <td class=\"song-album\">{{ song.album or '—' }}</td>",
+        "101:                            <td><span class=\"genre-chip\">{{ song.genre or '—' }}</span></td>",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

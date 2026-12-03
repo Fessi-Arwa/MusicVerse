@@ -1,0 +1,19 @@
+{
+  "seq": 122,
+  "received_at": "2026-12-03T15:54:31.345574+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "hDnq92WCz",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/core/repository.py",
+      "offset": 80,
+      "limit": 20
+    }
+  }
+}

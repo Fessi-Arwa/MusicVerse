@@ -1,0 +1,61 @@
+{
+  "seq": 87,
+  "received_at": "2026-12-03T15:52:38.582546+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "WYkj5Fk83",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/core/database.py",
+      "old_string": [
+        "        for legacy_column in (\"humeur\", \"duree\", \"ecoutes\", \"derniere_ecoute\", \"annee\", \"lyrics\"):",
+        "            if legacy_column in song_columns:",
+        "                cursor.execute(f'ALTER TABLE songs DROP COLUMN \"{legacy_column}\"')",
+        "        song_columns = {row[\"name\"] for row in cursor.execute(\"PRAGMA table_info(songs)\")}",
+        "        if \"genre\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN genre TEXT NOT NULL DEFAULT ''\")",
+        "        song_columns = {row[\"name\"] for row in cursor.execute(\"PRAGMA table_info(songs)\")}",
+        "        if \"audio_file\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN audio_file TEXT\")",
+        "        if \"cover_file\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN cover_file TEXT\")"
+      ],
+      "new_string": [
+        "        for legacy_column in (\"humeur\", \"duree\", \"ecoutes\", \"derniere_ecoute\", \"annee\", \"lyrics\"):",
+        "            if legacy_column in song_columns:",
+        "                cursor.execute(f'ALTER TABLE songs DROP COLUMN \"{legacy_column}\"')",
+        "        song_columns = {row[\"name\"] for row in cursor.execute(\"PRAGMA table_info(songs)\")}",
+        "        if \"genre\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN genre TEXT NOT NULL DEFAULT ''\")",
+        "        song_columns = {row[\"name\"] for row in cursor.execute(\"PRAGMA table_info(songs)\")}",
+        "        if \"audio_file\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN audio_file TEXT\")",
+        "        if \"cover_file\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN cover_file TEXT\")",
+        "        ",
+        "        # Add created_by column for multi-user support (nullable for backward compatibility)",
+        "        song_columns = {row[\"name\"] for row in cursor.execute(\"PRAGMA table_info(songs)\")}",
+        "        if \"created_by\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN created_by INTEGER\")",
+        "            cursor.execute(\"\"\"",
+        "                ALTER TABLE songs ADD CONSTRAINT fk_songs_created_by ",
+        "                FOREIGN KEY (created_by) REFERENCES users(id)",
+        "            \"\"\")"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\database.py",
+      "lines_changed": 20,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

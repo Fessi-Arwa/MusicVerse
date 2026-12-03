@@ -1,0 +1,43 @@
+{
+  "seq": 236,
+  "received_at": "2026-12-03T20:36:07.148205+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "yeVWqwSsJ",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "conn.execute('PRAGMA readonly = ON')",
+        "cursor = conn.cursor()",
+        "",
+        "# Playlists",
+        "print('=== PLAYLISTS ===')",
+        "cursor.execute('SELECT id, nom FROM playlists')",
+        "playlists = cursor.fetchall()",
+        "print(f'  Nombre: {len(playlists)}')",
+        "for p in playlists:",
+        "    print(f'  ID={p[0]}, nom={p[1]}')",
+        "",
+        "# Playlist songs",
+        "print('\\n=== PLAYLIST_SONGS ===')",
+        "cursor.execute('SELECT playlist_id, song_id, position FROM playlist_songs ORDER BY playlist_id, position')",
+        "pl_songs = cursor.fetchall()",
+        "print(f'  Nombre: {len(pl_songs)}')",
+        "for ps in pl_songs:",
+        "    print(f'  playlist_id={ps[0]}, song_id={ps[1]}, position={ps[2]}')",
+        "",
+        "conn.close()",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

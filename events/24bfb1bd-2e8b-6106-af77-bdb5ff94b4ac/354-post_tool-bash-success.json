@@ -1,0 +1,39 @@
+{
+  "seq": 354,
+  "received_at": "2026-12-03T21:04:39.949852+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "GebiqC68o",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -m musicverse.cli list --favorites 2>&1 | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -m musicverse.cli list --favorites 2>&1 | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "[\r",
+        "  {\r",
+        "    \"id\": 124,\r",
+        "    \"titre\": \"dynamite\",\r",
+        "    \"artiste\": \"BTS\",\r",
+        "    \"album\": \"Permission to dance\",\r",
+        "    \"genre\": \"pop\",\r",
+        "    \"is_favorite\": true,\r",
+        "    \"audio_file\": \"124.mp3\",\r",
+        "    \"cover_file\": null\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

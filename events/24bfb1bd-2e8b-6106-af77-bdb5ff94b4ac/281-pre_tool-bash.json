@@ -1,0 +1,28 @@
+{
+  "seq": 281,
+  "received_at": "2026-12-03T20:49:04.107366+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "klf6R24BZ",
+    "tool_input": {
+      "command": [
+        "python << 'EOF'",
+        "# Lire le fichier original",
+        "with open('C:/Users/MSI/MusicVerse/musicverse/app/__init__.py', 'r', encoding='utf-8') as f:",
+        "    lines = f.readlines()",
+        "",
+        "print(\"Lignes du fichier:\")",
+        "for i, line in enumerate(lines[:15]):",
+        "    print(f\"{i}: {repr(line)}\")",
+        "EOF",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 274,
+  "received_at": "2026-12-03T20:46:58.724975+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ax1rvHHIC",
+    "tool_input": {
+      "command": "head -10 \"C:/Users/MSI/MusicVerse/musicverse/app/__init__.py\" | od -c | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "head -10 \"C:/Users/MSI/MusicVerse/musicverse/app/__init__.py\" | od -c | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "0000000   f   r   o   m       p   a   t   h   l   i   b       i   m   p",
+        "0000020   o   r   t       P   a   t   h  \\r  \\n  \\r  \\n   f   r   o   m",
+        "0000040       f   l   a   s   k       i   m   p   o   r   t       F   l",
+        "0000060   a   s   k   ,       r   e   n   d   e   r   _   t   e   m   p",
+        "0000100   l   a   t   e  \\r  \\n   f   r   o   m       .   r   o   u   t",
+        "0000120   e   s       i   m   p   o   r   t       l   i   b   r   a   r",
+        "0000140   y   _   b   p   ,       p   l   a   y   l   i   s   t   s   _",
+        "0000160   b   p  \\r  \\n   f   r   o   m       m   u   s   i   c   v   e",
+        "0000200   r   s   e   .   c   o   r   e   .   d   a   t   a   b   a   s",
+        "0000220   e       i   m   p   o   r   t       i   n   i   t   _   d   b",
+        "0000240  \\r  \\n   f   r   o   m       m   u   s   i   c   v   e   r   s",
+        "0000260   e   .   c   o   r   e   .   s   e   r   v   i   c   e   s    ",
+        "0000300   i   m   p   o   r   t       g   e   t   _   a   l   l   _   s",
+        "0000320   o   n   g   s   _   s   e   r   v   i   c   e   ,       g   e",
+        "0000340   t   _   a   l   l   _   p   l   a   y   l   i   s   t   s   _",
+        "0000360   s   e   r   v   i   c   e   ,       g   e   t   _   p   l   a",
+        "0000400   y   l   i   s   t   _   s   o   n   g   s   ,       g   e   t",
+        "0000420   _   f   a   v   o   r   i   t   e   s  \\r  \\n  \\r  \\n  \\r  \\n",
+        "0000440   d   e   f       c   r   e   a   t   e   _   a   p   p   (   )",
+        "0000460   :  \\r  \\n                   \"   \"   \"   F   a   c   t   o   r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

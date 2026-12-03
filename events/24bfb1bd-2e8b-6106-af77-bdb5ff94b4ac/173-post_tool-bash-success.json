@@ -1,0 +1,83 @@
+{
+  "seq": 173,
+  "received_at": "2026-12-03T16:08:45.233462+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "doeiSAQKN",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "",
+        "# Vérifier les tables",
+        "cursor.execute(\\\"SELECT name FROM sqlite_master WHERE type='table' ORDER BY name\\\")",
+        "tables = [row[0] for row in cursor.fetchall()]",
+        "print('Tables:', tables)",
+        "",
+        "# Vérifier la structure de songs",
+        "cursor.execute(\\\"PRAGMA table_info(songs)\\\")",
+        "columns = cursor.fetchall()",
+        "print('\\\\nSongs columns:')",
+        "for col in columns:",
+        "    print(f'  {col}')",
+        "",
+        "conn.close()",
+        "\"",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "",
+        "# Vérifier les tables",
+        "cursor.execute(\\\"SELECT name FROM sqlite_master WHERE type='table' ORDER BY name\\\")",
+        "tables = [row[0] for row in cursor.fetchall()]",
+        "print('Tables:', tables)",
+        "",
+        "# Vérifier la structure de songs",
+        "cursor.execute(\\\"PRAGMA table_info(songs)\\\")",
+        "columns = cursor.fetchall()",
+        "print('\\\\nSongs columns:')",
+        "for col in columns:",
+        "    print(f'  {col}')",
+        "",
+        "conn.close()",
+        "\"",
+        ""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Tables: ['app_migrations', 'playlist_songs', 'playlists', 'songs', 'sqlite_sequence', 'user_favorites', 'users']\r",
+        "\r",
+        "Songs columns:\r",
+        "  (0, 'id', 'INTEGER', 0, None, 1)\r",
+        "  (1, 'titre', 'TEXT', 1, None, 0)\r",
+        "  (2, 'artiste', 'TEXT', 1, None, 0)\r",
+        "  (3, 'album', 'TEXT', 0, None, 0)\r",
+        "  (4, 'is_favorite', 'BOOLEAN', 0, 'FALSE', 0)\r",
+        "  (5, 'audio_file', 'TEXT', 0, None, 0)\r",
+        "  (6, 'cover_file', 'TEXT', 0, None, 0)\r",
+        "  (7, 'genre', 'TEXT', 1, \"''\", 0)\r",
+        "  (8, 'created_by', 'INTEGER', 0, None, 0)\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

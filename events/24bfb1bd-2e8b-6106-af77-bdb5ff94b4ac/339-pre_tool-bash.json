@@ -1,0 +1,47 @@
+{
+  "seq": 339,
+  "received_at": "2026-12-03T21:01:43.408200+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "inVWg8u2j",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "# Tester les imports",
+        "try:",
+        "    from musicverse.app import create_app",
+        "    print('✅ create_app import OK')",
+        "except Exception as e:",
+        "    print(f'❌ create_app import ERROR: {e}')",
+        "",
+        "try:",
+        "    from musicverse.app.routes_auth import auth_bp",
+        "    print('✅ auth_bp import OK')",
+        "except Exception as e:",
+        "    print(f'❌ auth_bp import ERROR: {e}')",
+        "",
+        "try:",
+        "    from flask_login import LoginManager",
+        "    print('✅ Flask-Login import OK')",
+        "except Exception as e:",
+        "    print(f'❌ Flask-Login import ERROR: {e}')",
+        "",
+        "try:",
+        "    from werkzeug.security import generate_password_hash",
+        "    print('✅ Werkzeug security import OK')",
+        "except Exception as e:",
+        "    print(f'❌ Werkzeug security import ERROR: {e}')",
+        "",
+        "print('\\n✅ Tous les imports de base fonctionnent')",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

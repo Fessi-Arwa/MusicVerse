@@ -1,0 +1,48 @@
+{
+  "seq": 167,
+  "received_at": "2026-12-03T16:08:28.025380+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "1xklfbLSz",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/core/database.py",
+      "limit": 15,
+      "offset": 115
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN cover_file TEXT\")",
+        "        ",
+        "        # Add created_by column for multi-user support (nullable for backward compatibility)",
+        "        song_columns = {row[\"name\"] for row in cursor.execute(\"PRAGMA table_info(songs)\")}",
+        "        if \"created_by\" not in song_columns:",
+        "            cursor.execute(\"ALTER TABLE songs ADD COLUMN created_by INTEGER\")",
+        "            cursor.execute(\"\"\"",
+        "                ALTER TABLE songs ADD CONSTRAINT fk_songs_created_by ",
+        "                FOREIGN KEY (created_by) REFERENCES users(id)",
+        "            \"\"\")",
+        "        # Remove the fixed demonstration tracks once. User-created songs and",
+        "        # their media references remain in place; playlist links cascade away.",
+        "        migration_name = \"remove_seeded_demo_songs_v1\"",
+        "        already_applied = cursor.execute(",
+        "            \"SELECT 1 FROM app_migrations WHERE name = ?\", (migration_name,)",
+        ""
+      ],
+      "file_size_bytes": 7070,
+      "lines_read": 15,
+      "offset": 115,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\database.py",
+      "returned_bytes": 901,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

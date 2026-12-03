@@ -10,8 +10,9 @@
         <a href="{{ url_for('library.library') }}" class="sidebar-link {% if active_page == 'library' %}active{% endif %}" {% if active_page == 'library' %}aria-current="page"{% endif %}><span aria-hidden="true">▤</span>Ma bibliothèque</a>
         <a href="{{ url_for('playlists.list_playlists') }}" class="sidebar-link {% if active_page == 'playlists' %}active{% endif %}" {% if active_page == 'playlists' %}aria-current="page"{% endif %}><span aria-hidden="true">♫</span>Playlists</a>
     </nav>
-
-   
-
-    
+    {% if current_user.is_authenticated %}
+    <form method="post" action="{{ url_for('auth.logout') }}" class="sidebar-logout-form">
+        <button type="submit" class="sidebar-link sidebar-logout"><span aria-hidden="true">↪</span>Déconnexion</button>
+    </form>
+    {% endif %}
 </aside>

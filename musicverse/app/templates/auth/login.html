@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090610">
+    <title>Connexion — MusicVerse</title>
+    <link rel="stylesheet" href="{{ url_for('library.static', filename='css/library.css') }}">
+    <link rel="stylesheet" href="{{ url_for('library.static', filename='css/auth.css') }}">
+</head>
+<body class="auth-page">
+    <main class="auth-layout">
+        <section class="auth-story" aria-label="Bienvenue dans MusicVerse">
+            <a class="auth-brand" href="{{ url_for('auth.login') }}" aria-label="MusicVerse">
+                <span class="auth-brand-mark" aria-hidden="true">♫</span>
+                <span>Music<span>Verse</span></span>
+            </a>
+
+            <div class="auth-art" aria-hidden="true">
+                <div class="auth-orbit auth-orbit-one"></div>
+                <div class="auth-orbit auth-orbit-two"></div>
+                <div class="auth-note">♫</div>
+                <div class="auth-wave">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+            </div>
+
+            <div class="auth-story-copy">
+                <p class="auth-eyebrow"><span></span> TON UNIVERS MUSICAL</p>
+                <h2>La musique qui te ressemble, au même endroit.</h2>
+                <p>Retrouve tes morceaux, tes favoris et tes playlists dans ton espace MusicVerse.</p>
+            </div>
+            <p class="auth-story-foot">Une bibliothèque. Tes découvertes. Ton univers.</p>
+        </section>
+
+        <section class="auth-card" aria-labelledby="login-title">
+            <div class="auth-card-topline">
+                <span class="auth-status-dot"></span>
+                <span>ESPACE PERSONNEL</span>
+            </div>
+            <header class="auth-header">
+                <h1 id="login-title">Ravi de te revoir</h1>
+                <p>Connecte-toi pour retrouver ta musique.</p>
+            </header>
+
+            {% for category, message in get_flashed_messages(with_categories=true) %}
+            <div class="auth-flash {{ category }}" role="alert">{{ message }}</div>
+            {% endfor %}
+
+            <form method="POST" action="{{ url_for('auth.login') }}{% if request.args.get('next') %}?next={{ request.args.get('next')|urlencode }}{% endif %}" class="auth-form">
+                <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+
+                <div class="auth-field">
+                    <label for="username">Nom d’utilisateur</label>
+                    <div class="auth-input-wrap">
+                        <span aria-hidden="true">♙</span>
+                        <input type="text" id="username" name="username" required autocomplete="username"
+                               placeholder="Ton nom d’utilisateur" autofocus>
+                    </div>
+                </div>
+
+                <div class="auth-field">
+                    <label for="password">Mot de passe</label>
+                    <div class="auth-input-wrap">
+                        <span aria-hidden="true">⌑</span>
+                        <input type="password" id="password" name="password" required autocomplete="current-password"
+                               placeholder="Ton mot de passe">
+                    </div>
+                </div>
+
+                <label class="auth-remember">
+                    <input type="checkbox" name="remember" value="1">
+                    <span class="auth-checkmark" aria-hidden="true"></span>
+                    <span>Se souvenir de moi</span>
+                </label>
+
+                <button type="submit" class="auth-submit">
+                    <span>Se connecter</span><span class="auth-submit-arrow" aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <span>Pas encore de compte ?</span>
+                <a href="{{ url_for('auth.register') }}">Créer un compte <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="auth-safe-note"><span aria-hidden="true">✦</span> Ton espace musical t’attend.</p>
+        </section>
+    </main>
+</body>
+</html>

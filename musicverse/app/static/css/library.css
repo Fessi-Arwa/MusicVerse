@@ -377,7 +377,7 @@ button { color: inherit; }
 .form-field { display: grid; gap: 8px; margin-bottom: 14px; }
 .form-field label { color: #c9b8d9; font-size: 12px; font-weight: 700; }
 .create-card .primary-button { width: 100%; margin-top: 4px; }
-.playlist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.playlist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .playlist-card {
     position: relative;
     display: flex;

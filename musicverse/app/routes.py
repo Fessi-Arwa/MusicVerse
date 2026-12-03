@@ -11,11 +11,13 @@ from flask import (
     Blueprint, abort, flash, jsonify, redirect, render_template, request,
     send_from_directory, url_for,
 )
+from flask_login import login_required
 from ..core.database import REPO_ROOT
 from ..core.services import (
     attach_song_cover,
     attach_song_audio,
     get_all_songs_service,
+    get_favorites,
     get_song_by_id,
     search_songs,
     toggle_favorite,
@@ -48,6 +50,7 @@ library_bp = Blueprint('library', __name__, url_prefix='/library',
 
 
 @library_bp.route('/')
+@login_required
 def library():
     """Display the library page with all songs."""
     query = request.args.get('q', '')
@@ -61,6 +64,7 @@ def library():
 
 
 @library_bp.route('/search')
+@login_required
 def library_search():
     """Search endpoint - redirects to library with query parameter."""
     query = request.args.get('q', '')
@@ -68,6 +72,7 @@ def library_search():
 
 
 @library_bp.route('/add_song', methods=['GET', 'POST'])
+@login_required
 def add_song():
     """Create a song from its basic metadata and an optional MP3 file."""
     if request.method != 'POST':
@@ -136,6 +141,7 @@ def add_song():
 
 
 @library_bp.route('/edit_song/<int:song_id>', methods=['GET', 'POST'])
+@login_required
 def edit_song(song_id):
     """Edit the title, artist, album, and genre."""
     song = get_song_by_id(song_id)
@@ -172,6 +178,7 @@ def edit_song(song_id):
 
 
 @library_bp.route('/delete_song/<int:song_id>', methods=['POST'])
+@login_required
 def delete_song_route(song_id):
     """Delete a song from the library."""
     try:
@@ -188,6 +195,7 @@ def delete_song_route(song_id):
 
 
 @library_bp.route('/toggle_favorite/<int:song_id>', methods=['POST'])
+@login_required
 def toggle_favorite_route(song_id):
     """Toggle the favorite status of a song.
     
@@ -213,6 +221,7 @@ def toggle_favorite_route(song_id):
 
 
 @library_bp.route('/upload-audio/<int:song_id>', methods=['POST'])
+@login_required
 def upload_song_audio(song_id):
     """Store a user's audio file locally and associate it with a song."""
     song = get_song_by_id(song_id)
@@ -244,6 +253,7 @@ def upload_song_audio(song_id):
 
 
 @library_bp.route('/audio/<int:song_id>')
+@login_required
 def serve_song_audio(song_id):
     """Stream an audio file previously uploaded for a song."""
     song = get_song_by_id(song_id)
@@ -259,6 +269,7 @@ def serve_song_audio(song_id):
 
 
 @library_bp.route('/upload-cover/<int:song_id>', methods=['POST'])
+@login_required
 def upload_song_cover(song_id):
     """Store a user's album cover image locally."""
     song = get_song_by_id(song_id)
@@ -289,6 +300,7 @@ def upload_song_cover(song_id):
 
 
 @library_bp.route('/cover/<int:song_id>')
+@login_required
 def serve_song_cover(song_id):
     """Serve a cover image previously uploaded for a song."""
     song = get_song_by_id(song_id)
@@ -319,6 +331,7 @@ playlists_bp = Blueprint('playlists', __name__, url_prefix='/playlists',
                          static_folder='static')
 
 @playlists_bp.route('/')
+@login_required
 def list_playlists():
     """Display all playlists and their song counts."""
     playlists = get_all_playlists_service()
@@ -329,10 +342,38 @@ def list_playlists():
             'nom': playlist.nom,
             'song_count': len(get_playlist_songs(playlist.id)),
         })
-    return render_template('playlists.html', playlists=playlists_with_count)
+    favorites_count = len(get_favorites())
+    return render_template('playlists.html', playlists=playlists_with_count, favorites_count=favorites_count)
+
+
+@playlists_bp.route('/favorites')
+@login_required
+def view_favorites_playlist():
+    """Display all favorite songs as a virtual playlist."""
+    from .models import Playlist
+    from datetime import datetime
+    
+    # Create a virtual playlist object
+    favorites_playlist = Playlist(
+        id=0,  # Special ID for favorites
+        nom="Favoris"
+    )
+    
+    songs = get_favorites()
+    song_ids = {song.id for song in songs}
+    available_songs = [song for song in get_all_songs_service() if song.id not in song_ids]
+    
+    return render_template(
+        'playlist_detail.html', 
+        playlist=favorites_playlist, 
+        songs=songs,
+        available_songs=available_songs,
+        is_favorites=True
+    )
 
 
 @playlists_bp.route('/create', methods=['POST'])
+@login_required
 def create_playlist():
     """Create an empty playlist; songs can be added from its detail page."""
     name = request.form.get('name', '').strip()
@@ -345,6 +386,7 @@ def create_playlist():
 
 
 @playlists_bp.route('/<int:playlist_id>/add-song', methods=['POST'])
+@login_required
 def add_song_to_playlist(playlist_id):
     """Add one existing library song to a playlist."""
     try:
@@ -357,6 +399,7 @@ def add_song_to_playlist(playlist_id):
 
 
 @playlists_bp.route('/<int:playlist_id>/remove-song/<int:song_id>', methods=['POST'])
+@login_required
 def remove_playlist_song(playlist_id, song_id):
     """Remove a song from a playlist without deleting it from the library."""
     remove_song_from_playlist_service(playlist_id, song_id)
@@ -364,6 +407,7 @@ def remove_playlist_song(playlist_id, song_id):
 
 
 @playlists_bp.route('/<int:playlist_id>')
+@login_required
 def view_playlist(playlist_id):
     """View the songs in a playlist."""
     playlist = get_playlist_by_id(playlist_id)
@@ -380,6 +424,7 @@ def view_playlist(playlist_id):
 
 
 @playlists_bp.route('/<int:playlist_id>/delete', methods=['POST'])
+@login_required
 def delete_playlist_route(playlist_id):
     """Delete a playlist."""
     try:
@@ -392,6 +437,7 @@ def delete_playlist_route(playlist_id):
 
 
 @playlists_bp.route('/<int:playlist_id>/edit', methods=['GET', 'POST'])
+@login_required
 def edit_playlist(playlist_id):
     """Edit a playlist's name."""
     playlist = get_playlist_by_id(playlist_id)

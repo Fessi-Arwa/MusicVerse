@@ -1,0 +1,41 @@
+{
+  "seq": 170,
+  "received_at": "2026-12-03T16:08:40.653226+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "U7CDLfQVW",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "",
+        "# Vérifier les tables",
+        "cursor.execute(\\\"SELECT name FROM sqlite_master WHERE type='table' ORDER BY name\\\")",
+        "tables = [row['name'] for row in cursor.fetchall()]",
+        "print('Tables:', tables)",
+        "",
+        "# Vérifier la structure de songs",
+        "try:",
+        "    cursor.execute(\\\"PRAGMA table_info(songs)\\\")",
+        "    columns = [(row['name'], row['type']) for row in cursor.fetchall()]",
+        "    print('\\\\nSongs columns:')",
+        "    for col in columns:",
+        "        print(f'  {col}')",
+        "except Exception as e:",
+        "    print(f'\\\\nError reading songs: {e}')",
+        "",
+        "conn.close()",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

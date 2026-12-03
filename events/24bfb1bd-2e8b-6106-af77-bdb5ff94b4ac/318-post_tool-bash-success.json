@@ -1,0 +1,76 @@
+{
+  "seq": 318,
+  "received_at": "2026-12-03T21:00:08.125689+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VxElo8Rog",
+    "tool_input": {
+      "command": [
+        "python << 'EOF'",
+        "# Lire le fichier",
+        "with open('C:/Users/MSI/MusicVerse/musicverse/app/routes.py', 'r', encoding='utf-8') as f:",
+        "    lines = f.readlines()",
+        "",
+        "# Corriger les lignes",
+        "new_lines = []",
+        "for i, line in enumerate(lines):",
+        "    # Si la ligne est \"    @login_required\" et que la suivante commence par \"    def\"",
+        "    if line.strip() == '@login_required' and i + 1 < len(lines) and lines[i+1].strip().startswith('def '):",
+        "        # Remplacer les 4 espaces par rien",
+        "        new_lines.append(line.lstrip())",
+        "    else:",
+        "        new_lines.append(line)",
+        "",
+        "# Écrire le fichier corrigé",
+        "with open('C:/Users/MSI/MusicVerse/musicverse/app/routes.py', 'w', encoding='utf-8') as f:",
+        "    f.writelines(new_lines)",
+        "",
+        "print(\"Indentation corrigée\")",
+        "EOF",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "python << 'EOF'",
+        "# Lire le fichier",
+        "with open('C:/Users/MSI/MusicVerse/musicverse/app/routes.py', 'r', encoding='utf-8') as f:",
+        "    lines = f.readlines()",
+        "",
+        "# Corriger les lignes",
+        "new_lines = []",
+        "for i, line in enumerate(lines):",
+        "    # Si la ligne est \"    @login_required\" et que la suivante commence par \"    def\"",
+        "    if line.strip() == '@login_required' and i + 1 < len(lines) and lines[i+1].strip().startswith('def '):",
+        "        # Remplacer les 4 espaces par rien",
+        "        new_lines.append(line.lstrip())",
+        "    else:",
+        "        new_lines.append(line)",
+        "",
+        "# Écrire le fichier corrigé",
+        "with open('C:/Users/MSI/MusicVerse/musicverse/app/routes.py', 'w', encoding='utf-8') as f:",
+        "    f.writelines(new_lines)",
+        "",
+        "print(\"Indentation corrigée\")",
+        "EOF",
+        ""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Indentation corrig�e\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
