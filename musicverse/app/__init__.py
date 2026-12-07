@@ -7,8 +7,8 @@ from flask_login import LoginManager, UserMixin, login_required
 from .routes import library_bp, playlists_bp
 from .routes_auth import auth_bp
 from musicverse.core.database import init_db
-from musicverse.core.services import get_all_songs_service, get_all_playlists_service, get_playlist_songs, get_favorites
-from musicverse.core.repository import get_user_by_id
+from musicverse.core.services import get_all_songs_service
+from musicverse.core.repository import get_all_users, get_user_by_id
 
 
 # Flask-Login User class wrapper
@@ -62,30 +62,34 @@ def create_app():
     @login_required
     def home():
         """Display the MusicVerse dashboard."""
-        songs = get_all_songs_service()
-        playlists = get_all_playlists_service()
+        all_songs = get_all_songs_service()
+        # Select tracks from any admin account; account IDs are database-specific.
+        admin_ids = {user.id for user in get_all_users() if user.is_admin}
+        admin_songs = [song for song in all_songs if song.created_by in admin_ids]
+        admin_songs.sort(key=lambda s: s.id, reverse=True)
+        recent_admin_songs = admin_songs[:10]  # 10 derniers morceaux de l'admin
 
-        playlists_with_data = []
-        for playlist in playlists:
-            playlist_songs = get_playlist_songs(playlist.id)
-            playlists_with_data.append({
-                "id": playlist.id,
-                "nom": playlist.nom,
-                "song_count": len(playlist_songs),
-                "songs": playlist_songs[:4],
-            })
+        # Tous les genres uniques (en minuscule pour éviter les doublons)
+        all_genres = set()
+        for song in all_songs:
+            if song.genre:
+                all_genres.add(song.genre.strip().lower())
+        genres = sorted(list(all_genres))
 
-        recent_songs = songs[:8]
-        featured_song = next((song for song in songs if song.audio_file), None)
+        # Chansons groupées par genre
+        songs_by_genre = {}
+        for genre in genres:
+            genre_songs = [song for song in all_songs if song.genre and song.genre.strip().lower() == genre]
+            genre_songs.sort(key=lambda s: s.id, reverse=True)  # Plus récentes en premier
+            songs_by_genre[genre] = genre_songs
+
         hero_image = Path(__file__).parent / "static" / "images" / "hero-girl-headphones.png"
 
         return render_template(
             "dashboard.html",
-            songs=songs,
-            playlists=playlists_with_data,
-            recent_songs=recent_songs,
-            featured_song=featured_song,
-            favorites=get_favorites(),
+            recent_admin_songs=recent_admin_songs,
+            genres=genres,
+            songs_by_genre=songs_by_genre,
             hero_image_available=hero_image.is_file(),
         )
     

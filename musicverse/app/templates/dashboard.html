@@ -47,77 +47,86 @@
                 <span class="hero-spark hero-spark-two" aria-hidden="true">✧</span>
             </section>
 
-            <section class="dashboard-section scroll-animate-up" aria-labelledby="playlists-heading">
+            {# Derniers morceaux ajoutés par l'administrateur #}
+            {% if recent_admin_songs %}
+            <section class="dashboard-section scroll-animate-up" aria-labelledby="recent-admin-heading">
                 <div class="section-heading-row">
-                    <div><p class="section-overline">FAITES POUR TOI</p><h2 id="playlists-heading">Tes playlists</h2></div>
-                    <a href="{{ url_for('playlists.list_playlists') }}" class="section-link">Voir tout <span aria-hidden="true">→</span></a>
+                    <div><p class="section-overline">NOUVEAUTÉS</p><h2 id="recent-admin-heading">Derniers morceaux ajoutés</h2></div>
                 </div>
-
-                <div class="playlist-poster-grid">
-                    {% for playlist in playlists[:4] %}
-                    {% set first_song_with_cover = playlist.songs | selectattr('cover_file') | first | default(None) %}
-                    <a class="playlist-poster scroll-animate-scale" href="{{ url_for('playlists.view_playlist', playlist_id=playlist.id) }}">
-                        <div class="poster-art poster-art-{{ loop.index }}">
-                            {% if first_song_with_cover %}
-                            <img src="{{ url_for('library.serve_song_cover', song_id=first_song_with_cover.id) }}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
-                            <div class="poster-fallback" hidden><span>♫</span><b>{{ playlist.nom }}</b></div>
-                            {% else %}
-                            <div class="poster-fallback"><span>♫</span><b>{{ playlist.nom }}</b></div>
-                            {% endif %}
-                            <span class="poster-play" aria-hidden="true">▶</span>
+                <div class="horizontal-scroll-container">
+                    <div class="horizontal-scroll-track">
+                        {% for song in recent_admin_songs %}
+                        <div class="song-card scroll-animate-scale">
+                            <div class="song-cover">
+                                {% if song.cover_file %}
+                                <img src="{{ url_for('library.serve_song_cover', song_id=song.id) }}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
+                                {% endif %}
+                                <div class="song-cover-fallback" {% if song.cover_file %}hidden{% endif %}>
+                                    <span aria-hidden="true">♫</span>
+                                </div>
+                                {% if song.audio_file %}
+                                <button type="button" class="song-play-button play-track-button"
+                                    data-song-id="{{ song.id }}"
+                                    data-audio-url="{{ url_for('library.serve_song_audio', song_id=song.id) }}"
+                                    data-cover-url="{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}"
+                                    data-title="{{ song.titre }}" data-artist="{{ song.artiste }}"
+                                    data-album="{{ song.album or '' }}"
+                                    aria-label="Écouter {{ song.titre }}">▶</button>
+                                {% endif %}
+                            </div>
+                            <div class="song-info">
+                                <strong class="song-title">{{ song.titre }}</strong>
+                                <span class="song-artist">{{ song.artiste }}</span>
+                                <span class="song-genre">{{ song.genre or '—' }}</span>
+                            </div>
                         </div>
-                        <div class="poster-caption"><span><strong>{{ playlist.nom }}</strong><small>{{ playlist.song_count }} titres</small></span><span class="poster-arrow" aria-hidden="true">↗</span></div>
-                    </a>
-                    {% endfor %}
-
-                    <a class="create-poster" href="{{ url_for('playlists.list_playlists') }}">
-                        <span class="create-poster-plus" aria-hidden="true">+</span>
-                        <strong>Créer une playlist</strong>
-                        <small>Compose ton prochain mix</small>
-                    </a>
-                </div>
-                {% if not playlists %}
-                <p class="dashboard-hint">Tes playlists apparaîtront ici. Commence par en créer une à partir de la page Playlists.</p>
-                {% endif %}
-            </section>
-
-            <section class="dashboard-widgets" aria-label="Ton espace musical">
-                
-
-                <article class="dashboard-widget listening-widget scroll-animate-up">
-                    <div class="widget-heading"><span class="widget-icon" aria-hidden="true">♫</span><div><p class="section-overline">À ÉCOUTER</p><h2>Reprends le fil</h2></div></div>
-                    {% if featured_song %}
-                    <div class="featured-track">
-                        <div class="featured-track-art">
-                            {% if featured_song.cover_file %}<img src="{{ url_for('library.serve_song_cover', song_id=featured_song.id) }}" alt="" loading="lazy">{% else %}<span aria-hidden="true">♫</span>{% endif %}
-                        </div>
-                        <div class="featured-track-copy"><strong>{{ featured_song.titre }}</strong><span>{{ featured_song.artiste }}</span></div>
-                        <button type="button" class="featured-play play-track-button"
-                            data-song-id="{{ featured_song.id }}"
-                            data-audio-url="{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}"
-                            data-cover-url="{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}"
-                            {% if current_user.is_admin %}data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}"{% endif %}
-                            data-title="{{ featured_song.titre }}" data-artist="{{ featured_song.artiste }}"
-                            data-album="{{ featured_song.album or '' }}"
-                            aria-label="Écouter {{ featured_song.titre }}">▶</button>
+                        {% endfor %}
                     </div>
-                    {% else %}
-                    {% if current_user.is_admin %}
-                    <p class="widget-description">Associe un fichier audio &agrave; un titre pour lancer la lecture depuis MusicVerse.</p>
-                    <a href="{{ url_for('library.library') }}" class="widget-text-link">Ajouter un audio dans la bibliothèque <span aria-hidden="true">↗</span></a>
-                    {% else %}
-                    <p class="widget-description">Aucun titre avec audio n'est disponible pour le moment.</p>
-                    {% endif %}
-                    {% endif %}
-                    <div class="widget-wave" aria-hidden="true">{% for height in [25, 45, 32, 66, 38, 82, 48, 30, 58, 90, 40, 70, 34, 56, 28, 78, 46, 62, 36, 84, 42, 68, 30, 50, 75, 40, 60, 34, 88, 48, 70, 32, 55, 82, 38, 64, 28, 72, 45, 58] %}<i style="--wave-height: {{ height }}%"></i>{% endfor %}</div>
-                </article>
-
-                <article class="dashboard-widget activity-widget scroll-animate-up">
-                    <div class="widget-heading"><span class="widget-icon" aria-hidden="true">&#9673;</span><div><p class="section-overline">TON UNIVERS</p><h2>Ta musique, a toi</h2></div></div>
-                    <div class="activity-total"><strong>{{ songs|length }}</strong><span>morceaux dans ta bibliotheque</span></div>
-                    <p class="most-listened"><strong>{{ favorites|length }}</strong> favori(s) &middot; <strong>{{ playlists|length }}</strong> playlist(s)</p>
-                </article>
+                </div>
             </section>
+            {% endif %}
+
+            {# Rangées par genre #}
+            {% for genre in genres %}
+            {% set genre_songs = songs_by_genre[genre] %}
+            {% if genre_songs %}
+            <section class="dashboard-section scroll-animate-up" aria-labelledby="genre-{{ loop.index }}-heading">
+                <div class="section-heading-row">
+                    <div><p class="section-overline">CATÉGORIES</p><h2 id="genre-{{ loop.index }}-heading">{{ genre|capitalize }}</h2></div>
+                </div>
+                <div class="horizontal-scroll-container">
+                    <div class="horizontal-scroll-track">
+                        {% for song in genre_songs %}
+                        <div class="song-card scroll-animate-scale">
+                            <div class="song-cover">
+                                {% if song.cover_file %}
+                                <img src="{{ url_for('library.serve_song_cover', song_id=song.id) }}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.hidden=false;">
+                                {% endif %}
+                                <div class="song-cover-fallback" {% if song.cover_file %}hidden{% endif %}>
+                                    <span aria-hidden="true">♫</span>
+                                </div>
+                                {% if song.audio_file %}
+                                <button type="button" class="song-play-button play-track-button"
+                                    data-song-id="{{ song.id }}"
+                                    data-audio-url="{{ url_for('library.serve_song_audio', song_id=song.id) }}"
+                                    data-cover-url="{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}"
+                                    data-title="{{ song.titre }}" data-artist="{{ song.artiste }}"
+                                    data-album="{{ song.album or '' }}"
+                                    aria-label="Écouter {{ song.titre }}">▶</button>
+                                {% endif %}
+                            </div>
+                            <div class="song-info">
+                                <strong class="song-title">{{ song.titre }}</strong>
+                                <span class="song-artist">{{ song.artiste }}</span>
+                                <span class="song-genre">{{ song.genre or '—' }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+            {% endfor %}
 
             <p class="dashboard-footer">MusicVerse <span>·</span> ta musique, ton mood.</p>
         </div>

@@ -1,0 +1,32 @@
+{
+  "seq": 101,
+  "received_at": "2026-12-07T09:16:17.433300+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "rHgDQQ27T",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+      "old_string": [
+        "                            <div class=\"song-info\">",
+        "                                <strong class=\"song-title\">{{ song.titre }}</strong>",
+        "                                <span class=\"song-artist\">{{ song.artiste }}</span>",
+        "                                <span class=\"song-genre\">{{ song.album or '—' }}</span>",
+        "                            </div>"
+      ],
+      "new_string": [
+        "                            <div class=\"song-info\">",
+        "                                <strong class=\"song-title\">{{ song.titre }}</strong>",
+        "                                <span class=\"song-artist\">{{ song.artiste }}</span>",
+        "                                <span class=\"song-genre\">{{ song.genre or '—' }}</span>",
+        "                            </div>"
+      ],
+      "replace_all": false
+    }
+  }
+}

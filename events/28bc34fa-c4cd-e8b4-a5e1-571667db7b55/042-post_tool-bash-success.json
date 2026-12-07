@@ -1,0 +1,59 @@
+{
+  "seq": 42,
+  "received_at": "2026-12-07T09:12:19.773800+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BUqHCpa1M",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT id, titre, artiste, album, genre, cover_file, audio_file, created_by FROM songs ORDER BY id DESC')",
+        "rows = cursor.fetchall()",
+        "for i, row in enumerate(rows):",
+        "    print(f'{i+1}. {row}')",
+        "conn.close()",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT id, titre, artiste, album, genre, cover_file, audio_file, created_by FROM songs ORDER BY id DESC')",
+        "rows = cursor.fetchall()",
+        "for i, row in enumerate(rows):",
+        "    print(f'{i+1}. {row}')",
+        "conn.close()",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "1. (132, 'Dance Monkey', 'Tones and I', 'The Kids Are Coming', 'Pop', None, '132.mp3', 1)\r",
+        "2. (131, 'Someone Like You', 'Adele', '21', 'Pop', None, '131.mp3', 1)\r",
+        "3. (130, 'Rolling in the Deep', 'Adele', '21', 'Pop', None, '130.mp3', 1)\r",
+        "4. (129, 'Uptown Funk', 'Mark Ronson ft. Bruno Mars', 'Uptown Special', 'Funk', None, '129.mp3', 1)\r",
+        "5. (127, 'Shape of You', 'Ed Sheeran', '� (Divide)', 'Pop', None, '127.mp3', 1)\r",
+        "6. (126, 'lovely', 'billie eilish', 'the night', 'slow', None, '126.mp3', 1)\r",
+        "7. (125, 'clocks', 'coldolay', 'lovely', 'rock', None, '125.mp3', 1)\r",
+        "8. (124, 'dynamite', 'BTS', 'Permission to dance', 'pop', None, '124.mp3', 1)\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "seq": 96,
+  "received_at": "2026-12-07T09:15:52.568333+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "QmaJiHxO9",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT DISTINCT genre FROM songs WHERE genre IS NOT NULL AND genre != \\\"\\\"')",
+        "rows = cursor.fetchall()",
+        "genres = sorted([row[0].strip().lower() for row in rows if row[0].strip()])",
+        "print('Genres:', genres)",
+        "",
+        "# Vérifions aussi les chansons par admin",
+        "cursor.execute('SELECT id, titre, artiste, album, genre FROM songs WHERE created_by = 1 ORDER BY id DESC')",
+        "songs = cursor.fetchall()",
+        "print('\\nChansons ajoutées par admin (triées par id DESC):')",
+        "for song in songs:",
+        "    print(f'  {song[0]}: {song[1]} - {song[2]} ({song[4]})')",
+        "conn.close()",
+        "\"",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT DISTINCT genre FROM songs WHERE genre IS NOT NULL AND genre != \\\"\\\"')",
+        "rows = cursor.fetchall()",
+        "genres = sorted([row[0].strip().lower() for row in rows if row[0].strip()])",
+        "print('Genres:', genres)",
+        "",
+        "# Vérifions aussi les chansons par admin",
+        "cursor.execute('SELECT id, titre, artiste, album, genre FROM songs WHERE created_by = 1 ORDER BY id DESC')",
+        "songs = cursor.fetchall()",
+        "print('\\nChansons ajoutées par admin (triées par id DESC):')",
+        "for song in songs:",
+        "    print(f'  {song[0]}: {song[1]} - {song[2]} ({song[4]})')",
+        "conn.close()",
+        "\"",
+        ""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Genres: ['funk', 'pop', 'pop', 'rock', 'slow']\r",
+        "\r",
+        "Chansons ajout�es par admin (tri�es par id DESC):\r",
+        "  132: Dance Monkey - Tones and I (Pop)\r",
+        "  131: Someone Like You - Adele (Pop)\r",
+        "  130: Rolling in the Deep - Adele (Pop)\r",
+        "  129: Uptown Funk - Mark Ronson ft. Bruno Mars (Funk)\r",
+        "  127: Shape of You - Ed Sheeran (Pop)\r",
+        "  126: lovely - billie eilish (slow)\r",
+        "  125: clocks - coldolay (rock)\r",
+        "  124: dynamite - BTS (pop)\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

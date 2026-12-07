@@ -1,0 +1,59 @@
+{
+  "seq": 94,
+  "received_at": "2026-12-07T09:15:40.383961+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "JobKTQoQs",
+    "tool_input": {
+      "command": "tail -30 \"C:/Users/MSI/MusicVerse/musicverse/app/static/css/dashboard.css\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -30 \"C:/Users/MSI/MusicVerse/musicverse/app/static/css/dashboard.css\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "    display: grid;\r",
+        "    min-height: 60px;\r",
+        "    padding: 10px 12px;\r",
+        "    gap: 4px;\r",
+        "}\r",
+        "\r",
+        ".song-title {\r",
+        "    overflow: hidden;\r",
+        "    color: #f5edff;\r",
+        "    font-weight: 600;\r",
+        "    font-size: 11px;\r",
+        "    text-overflow: ellipsis;\r",
+        "    white-space: nowrap;\r",
+        "}\r",
+        "\r",
+        ".song-artist {\r",
+        "    overflow: hidden;\r",
+        "    color: #c9b8dc;\r",
+        "    font-size: 10px;\r",
+        "    text-overflow: ellipsis;\r",
+        "    white-space: nowrap;\r",
+        "}\r",
+        "\r",
+        ".song-genre {\r",
+        "    overflow: hidden;\r",
+        "    color: #9e8eac;\r",
+        "    font-size: 9px;\r",
+        "    text-overflow: ellipsis;\r",
+        "    white-space: nowrap;\r",
+        "}\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

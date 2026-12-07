@@ -1,0 +1,49 @@
+{
+  "seq": 38,
+  "received_at": "2026-12-07T09:12:11.322771+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "lLq0Taxzs",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && sqlite3 musicverse.db \"SELECT id, titre, artiste, album, genre, cover_file, audio_file, created_by FROM songs ORDER BY id DESC;\" 2>/dev/null || python3 -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT id, titre, artiste, album, genre, cover_file, audio_file, created_by FROM songs ORDER BY id DESC')",
+        "rows = cursor.fetchall()",
+        "for row in rows:",
+        "    print(row)",
+        "conn.close()",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && sqlite3 musicverse.db \"SELECT id, titre, artiste, album, genre, cover_file, audio_file, created_by FROM songs ORDER BY id DESC;\" 2>/dev/null || python3 -c \"",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT id, titre, artiste, album, genre, cover_file, audio_file, created_by FROM songs ORDER BY id DESC')",
+        "rows = cursor.fetchall()",
+        "for row in rows:",
+        "    print(row)",
+        "conn.close()",
+        "\""
+      ],
+      "returncode": 49,
+      "stderr": "Python est introuvable ; ex�cutez sans arguments � installer � partir du Microsoft Store ou d�sactivez ce raccourci dans Param�tres > Applications > param�tres d",
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

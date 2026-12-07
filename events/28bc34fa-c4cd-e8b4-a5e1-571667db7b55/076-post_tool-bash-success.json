@@ -1,0 +1,49 @@
+{
+  "seq": 76,
+  "received_at": "2026-12-07T09:14:17.711846+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LSsyuK6Q4",
+    "tool_input": {
+      "command": "tail -20 \"C:/Users/MSI/MusicVerse/musicverse/app/static/css/dashboard.css\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "tail -20 \"C:/Users/MSI/MusicVerse/musicverse/app/static/css/dashboard.css\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "    .hero-art { width: 100%; opacity: .76; }\r",
+        "    .hero-character { top: auto; right: -25%; bottom: 0; width: auto; height: 76%; object-position: right bottom; opacity: .75; }\r",
+        "    .hero-art::before { background: linear-gradient(90deg, rgba(25, 11, 41, .8), rgba(25, 11, 41, .48) 55%, rgba(25, 11, 41, .08)), linear-gradient(0deg, rgba(16, 9, 27, .2), transparent 45%); }\r",
+        "    .hero-art-placeholder { top: 25%; }\r",
+        "    .hero-spark-one { top: 10%; right: 28%; }\r",
+        "    .section-heading-row { align-items: center; margin-bottom: 11px; }\r",
+        "    .section-heading-row h2 { font-size: 18px; }\r",
+        "    .playlist-poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }\r",
+        "    .playlist-poster:nth-of-type(4) { display: block; }\r",
+        "    .poster-art { aspect-ratio: 1 / .9; }\r",
+        "    .create-poster { min-height: 120px; }\r",
+        "    .dashboard-widgets { grid-template-columns: 1fr; gap: 11px; }\r",
+        "    .activity-widget { grid-column: auto; }\r",
+        "    .dashboard-widget { min-height: 0; padding: 15px; }\r",
+        "    .widget-wave { max-width: 100%; }\r",
+        "}\r",
+        "\r",
+        "@media (prefers-reduced-motion: reduce) {\r",
+        "    .dashboard-page *, .dashboard-page *::before, .dashboard-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }\r",
+        "}\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

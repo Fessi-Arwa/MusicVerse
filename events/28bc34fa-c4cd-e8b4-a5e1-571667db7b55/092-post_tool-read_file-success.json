@@ -1,0 +1,52 @@
+{
+  "seq": 92,
+  "received_at": "2026-12-07T09:15:35.576822+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "aLTyNfwJr",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+      "offset": 120
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                                <span class=\"song-genre\">{{ song.album or '—' }}</span>",
+        "                            </div>",
+        "                        </div>",
+        "                        {% endfor %}",
+        "                    </div>",
+        "                </div>",
+        "            </section>",
+        "            {% endif %}",
+        "            {% endfor %}",
+        "",
+        "            <p class=\"dashboard-footer\">MusicVerse <span>·</span> ta musique, ton mood.</p>",
+        "        </div>",
+        "    </main>",
+        "",
+        "    {% include \"_audio_dock.html\" %}",
+        "    <script src=\"{{ url_for('library.static', filename='js/player.js') }}\" defer></script>",
+        "    <script src=\"{{ url_for('library.static', filename='js/animations.js') }}\" defer></script>",
+        "    <script src=\"{{ url_for('library.static', filename='js/dashboard.js') }}\" defer></script>",
+        "</body>",
+        "</html>",
+        ""
+      ],
+      "file_size_bytes": 8426,
+      "lines_read": 20,
+      "offset": 120,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\dashboard.html",
+      "returned_bytes": 770,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
