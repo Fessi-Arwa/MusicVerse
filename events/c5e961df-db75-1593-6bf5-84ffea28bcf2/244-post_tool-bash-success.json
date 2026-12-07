@@ -1,0 +1,40 @@
+{
+  "seq": 244,
+  "received_at": "2026-12-06T22:35:43.172089+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ApGrapd3t",
+    "tool_input": {
+      "command": "ls -la \"C:/Users/MSI/MusicVerse/musicverse_audio/\" | grep -E \"\\.mp3$|\\.wav$|\\.ogg$|\\.m4a$|\\.flac$\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la \"C:/Users/MSI/MusicVerse/musicverse_audio/\" | grep -E \"\\.mp3$|\\.wav$|\\.ogg$|\\.m4a$|\\.flac$\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "-rw-r--r-- 1 MSI 197121 13647207 Nov 28 12:40 105.mp3",
+        "-rw-r--r-- 1 MSI 197121  4625040 Nov 29 20:33 106.mp3",
+        "-rw-r--r-- 1 MSI 197121  4829979 Nov 29 20:34 107.mp3",
+        "-rw-r--r-- 1 MSI 197121  4307428 Nov 30 12:42 124.mp3",
+        "-rw-r--r-- 1 MSI 197121  4520574 Nov 29 22:45 125.mp3",
+        "-rw-r--r-- 1 MSI 197121  3749363 Nov 30 12:59 126.mp3",
+        "-rw-r--r-- 1 MSI 197121  4591768 Nov 30 14:46 127.mp3",
+        "-rw-r--r-- 1 MSI 197121  4942280 Nov 30 14:46 129.mp3",
+        "-rw-r--r-- 1 MSI 197121 10283415 Nov 30 14:46 130.mp3",
+        "-rw-r--r-- 1 MSI 197121  5249884 Nov 30 14:47 131.mp3",
+        "-rw-r--r-- 1 MSI 197121  3676367 Nov 30 14:47 132.mp3",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

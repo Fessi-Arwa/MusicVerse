@@ -1,0 +1,43 @@
+{
+  "seq": 90,
+  "received_at": "2026-12-06T17:21:23.323418+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "706L2R05j",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+      "limit": 10,
+      "offset": 88
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                    <div class=\"widget-heading\"><span class=\"widget-icon\" aria-hidden=\"true\">♫</span><div><p class=\"section-overline\">À ÉCOUTER</p><h2>Reprends le fil</h2></div></div>",
+        "                    {% if featured_song %}",
+        "                    <div class=\"featured-track\">",
+        "                        <div class=\"featured-track-art\">",
+        "                            {% if featured_song.cover_file %}<img src=\"{{ url_for('library.serve_song_cover', song_id=featured_song.id) }}\" alt=\"\" loading=\"lazy\">{% else %}<span aria-hidden=\"true\">♫</span>{% endif %}",
+        "                        </div>",
+        "                        <div class=\"featured-track-copy\"><strong>{{ featured_song.titre }}</strong><span>{{ featured_song.artiste }}</span></div>",
+        "                        <button type=\"button\" class=\"featured-play play-track-button\"",
+        "                            data-song-id=\"{{ featured_song.id }}\"",
+        "                            data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}\"",
+        ""
+      ],
+      "file_size_bytes": 8804,
+      "lines_read": 10,
+      "offset": 88,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\dashboard.html",
+      "returned_bytes": 998,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

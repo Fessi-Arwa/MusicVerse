@@ -1,0 +1,29 @@
+{
+  "seq": 53,
+  "received_at": "2026-12-06T17:18:51.559991+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "ZUw0oF68D",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "@library_bp.route('/add_song', methods=['GET', 'POST'])",
+        "@login_required",
+        "def add_song():"
+      ],
+      "new_string": [
+        "@library_bp.route('/add_song', methods=['GET', 'POST'])",
+        "@login_required",
+        "@admin_required",
+        "def add_song():"
+      ],
+      "replace_all": false
+    }
+  }
+}

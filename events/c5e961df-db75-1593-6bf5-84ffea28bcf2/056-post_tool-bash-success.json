@@ -1,0 +1,31 @@
+{
+  "seq": 56,
+  "received_at": "2026-12-06T17:18:55.763882+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "lccVUzfM8",
+    "tool_input": {
+      "command": "grep -n \"def add_song\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"def add_song\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "95:def add_song():",
+        "409:def add_song_to_playlist(playlist_id):",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

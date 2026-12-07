@@ -4,6 +4,7 @@ Provides the Bibliothèque page with song listing, search, and favorite toggling
 Provides the Playlists page with playlist listing, creation, and details.
 """
 import os
+from functools import wraps
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -11,8 +12,9 @@ from flask import (
     Blueprint, abort, flash, jsonify, redirect, render_template, request,
     send_from_directory, url_for,
 )
-from flask_login import login_required
+from flask_login import current_user, login_required
 from ..core.database import REPO_ROOT
+from ..core.models import Playlist
 from ..core.services import (
     attach_song_cover,
     attach_song_audio,
@@ -42,6 +44,17 @@ AUDIO_MIME_TYPES = {
     ".aac": "audio/aac", ".flac": "audio/flac", ".webm": "audio/webm",
 }
 ALLOWED_COVER_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+
+def admin_required(view):
+    """Block catalog-management routes for non-admin accounts."""
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if not current_user.is_authenticated or not getattr(current_user, "is_admin", False):
+            abort(403)
+        return view(*args, **kwargs)
+
+    return wrapped_view
 
 # Create the Bibliothèque blueprint
 library_bp = Blueprint('library', __name__, url_prefix='/library',
@@ -73,6 +86,7 @@ def library_search():
 
 @library_bp.route('/add_song', methods=['GET', 'POST'])
 @login_required
+@admin_required
 def add_song():
     """Create a song from its basic metadata and an optional MP3 file."""
     if request.method != 'POST':
@@ -142,6 +156,7 @@ def add_song():
 
 @library_bp.route('/edit_song/<int:song_id>', methods=['GET', 'POST'])
 @login_required
+@admin_required
 def edit_song(song_id):
     """Edit the title, artist, album, and genre."""
     song = get_song_by_id(song_id)
@@ -179,6 +194,7 @@ def edit_song(song_id):
 
 @library_bp.route('/delete_song/<int:song_id>', methods=['POST'])
 @login_required
+@admin_required
 def delete_song_route(song_id):
     """Delete a song from the library."""
     try:
@@ -222,6 +238,7 @@ def toggle_favorite_route(song_id):
 
 @library_bp.route('/upload-audio/<int:song_id>', methods=['POST'])
 @login_required
+@admin_required
 def upload_song_audio(song_id):
     """Store a user's audio file locally and associate it with a song."""
     song = get_song_by_id(song_id)
@@ -270,6 +287,7 @@ def serve_song_audio(song_id):
 
 @library_bp.route('/upload-cover/<int:song_id>', methods=['POST'])
 @login_required
+@admin_required
 def upload_song_cover(song_id):
     """Store a user's album cover image locally."""
     song = get_song_by_id(song_id)
@@ -350,9 +368,6 @@ def list_playlists():
 @login_required
 def view_favorites_playlist():
     """Display all favorite songs as a virtual playlist."""
-    from .models import Playlist
-    from datetime import datetime
-    
     # Create a virtual playlist object
     favorites_playlist = Playlist(
         id=0,  # Special ID for favorites

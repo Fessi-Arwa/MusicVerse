@@ -1,0 +1,51 @@
+{
+  "seq": 39,
+  "received_at": "2026-12-06T17:18:24.301985+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "BjLCvHuNB",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "ALLOWED_AUDIO_EXTENSIONS = {\".mp3\", \".wav\", \".ogg\", \".oga\", \".opus\", \".m4a\", \".aac\", \".flac\", \".webm\"}\r",
+        "AUDIO_MIME_TYPES = {\r",
+        "    \".mp3\": \"audio/mpeg\", \".wav\": \"audio/wav\", \".ogg\": \"audio/ogg\",\r",
+        "    \".oga\": \"audio/ogg\", \".opus\": \"audio/ogg\", \".m4a\": \"audio/mp4\",\r",
+        "    \".aac\": \"audio/aac\", \".flac\": \"audio/flac\", \".webm\": \"audio/webm\",\r",
+        "}\r",
+        "ALLOWED_COVER_EXTENSIONS = {\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\"}\r",
+        "\r",
+        "# Create the Bibliothèque blueprint"
+      ],
+      "new_string": [
+        "ALLOWED_AUDIO_EXTENSIONS = {\".mp3\", \".wav\", \".ogg\", \".oga\", \".opus\", \".m4a\", \".aac\", \".flac\", \".webm\"}\r",
+        "AUDIO_MIME_TYPES = {\r",
+        "    \".mp3\": \"audio/mpeg\", \".wav\": \"audio/wav\", \".ogg\": \"audio/ogg\",\r",
+        "    \".oga\": \"audio/ogg\", \".opus\": \"audio/ogg\", \".m4a\": \"audio/mp4\",\r",
+        "    \".aac\": \"audio/aac\", \".flac\": \"audio/flac\", \".webm\": \"audio/webm\",\r",
+        "}\r",
+        "ALLOWED_COVER_EXTENSIONS = {\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\"}\r",
+        "\r",
+        "def admin_required(f):\r",
+        "    \"\"\"Decorator to ensure only admin users can access the route.\"\"\"\r",
+        "    @wraps(f)\r",
+        "    def decorated_function(*args, **kwargs):\r",
+        "        if not current_user.is_authenticated:\r",
+        "            abort(403)\r",
+        "        if not getattr(current_user, 'is_admin', False):\r",
+        "            abort(403)\r",
+        "        return f(*args, **kwargs)\r",
+        "    return decorated_function\r",
+        "\r",
+        "# Create the Bibliothèque blueprint"
+      ],
+      "replace_all": false
+    }
+  }
+}

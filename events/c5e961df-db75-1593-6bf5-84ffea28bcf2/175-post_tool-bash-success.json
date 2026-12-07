@@ -1,0 +1,55 @@
+{
+  "seq": 175,
+  "received_at": "2026-12-06T21:30:13.936173+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5u8RyXr9D",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && git status"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && git status",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "On branch main",
+        "Your branch is up to date with 'origin/main'.",
+        "",
+        "Changes not staged for commit:",
+        "  (use \"git add <file>...\" to update what will be committed)",
+        "  (use \"git restore <file>...\" to discard changes in working directory)",
+        "\tmodified:   musicverse/app/routes.py",
+        "\tmodified:   musicverse/app/static/css/animations.css",
+        "\tmodified:   musicverse/app/static/css/auth.css",
+        "\tmodified:   musicverse/app/static/css/dashboard.css",
+        "\tmodified:   musicverse/app/static/css/library.css",
+        "\tmodified:   musicverse/app/static/js/player.js",
+        "\tmodified:   musicverse/app/templates/_audio_dock.html",
+        "\tmodified:   musicverse/app/templates/_song_audio_cell.html",
+        "\tmodified:   musicverse/app/templates/auth/login.html",
+        "\tmodified:   musicverse/app/templates/auth/register.html",
+        "\tmodified:   musicverse/app/templates/dashboard.html",
+        "\tmodified:   musicverse/app/templates/library.html",
+        "\tmodified:   musicverse/app/templates/playlist_detail.html",
+        "\tmodified:   musicverse/app/templates/playlists.html",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tevents/c5e961df-db75-1593-6bf5-84ffea28bcf2/",
+        "",
+        "no changes added to commit (use \"git add\" and/or \"git commit -a\")",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

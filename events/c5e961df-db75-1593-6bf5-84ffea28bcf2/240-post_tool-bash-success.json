@@ -1,0 +1,27 @@
+{
+  "seq": 240,
+  "received_at": "2026-12-06T22:29:19.992871+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "8RyTuD9Vr",
+    "tool_input": {
+      "command": "rm \"C:/Users/MSI/MusicVerse/musicverse/app/static/js/auth.js\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "rm \"C:/Users/MSI/MusicVerse/musicverse/app/static/js/auth.js\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

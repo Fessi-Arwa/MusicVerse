@@ -1,0 +1,54 @@
+{
+  "seq": 30,
+  "received_at": "2026-12-06T17:17:53.755859+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "KYlmv95ol",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/_song_audio_cell.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "<td class=\"audio-cell\">\r",
+        "    {% if song.audio_file %}\r",
+        "    <button type=\"button\" class=\"play-track-button\" data-song-id=\"{{ song.id }}\" data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=song.id) }}\" data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=song.id) if song.cover_file else '' }}\" data-cover-upload-url=\"{{ url_for('library.upload_song_cover', song_id=song.id) }}\" data-title=\"{{ song.titre }}\" data-artist=\"{{ song.artiste }}\" data-album=\"{{ song.album or '' }}\" aria-label=\"Écouter {{ song.titre }} de {{ song.artiste }}\">\r",
+        "        <span aria-hidden=\"true\">▶</span> Écouter\r",
+        "    </button>\r",
+        "    <form class=\"audio-upload-form\" action=\"{{ url_for('library.upload_song_audio', song_id=song.id) }}\" method=\"post\" enctype=\"multipart/form-data\">\r",
+        "        <input type=\"hidden\" name=\"return_to\" value=\"{{ request.full_path if request.query_string else request.path }}\">\r",
+        "        <label class=\"audio-upload-button\" title=\"{{ 'Remplacer le fichier audio' if song.audio_file else 'Associer un fichier audio' }}\">\r",
+        "            <span aria-hidden=\"true\">↻</span>\r",
+        "            <span>Remplacer</span>\r",
+        "            <input class=\"audio-file-input\" type=\"file\" name=\"audio_file\" accept=\".mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.webm,audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/flac,audio/webm\" required>\r",
+        "        </label>\r",
+        "    </form>\r",
+        "    {% else %}\r",
+        "    <form class=\"audio-upload-form\" action=\"{{ url_for('library.upload_song_audio', song_id=song.id) }}\" method=\"post\" enctype=\"multipart/form-data\">\r",
+        "        <input type=\"hidden\" name=\"return_to\" value=\"{{ request.full_path if request.query_string else request.path }}\">\r",
+        "        <label class=\"play-track-button audio-choose-button\" title=\"Choisir le fichier audio de cette chanson\">\r",
+        "            <span aria-hidden=\"true\">▶</span> Choisir l’audio\r",
+        "            <input class=\"audio-file-input\" type=\"file\" name=\"audio_file\" accept=\".mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.webm,audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/flac,audio/webm\" required>\r",
+        "        </label>\r",
+        "    </form>\r",
+        "    {% endif %}\r",
+        "</td>\r",
+        ""
+      ],
+      "file_size_bytes": 2113,
+      "lines_read": 23,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_song_audio_cell.html",
+      "returned_bytes": 2113,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

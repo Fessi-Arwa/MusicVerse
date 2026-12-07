@@ -1,0 +1,42 @@
+{
+  "seq": 78,
+  "received_at": "2026-12-06T17:20:30.835486+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "FSZP5sJsq",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "    return send_from_directory(\r",
+        "        AUDIO_UPLOAD_DIR,\r",
+        "        os.path.basename(song.cover_file),\r",
+        "        mimetype=mime_type,\r",
+        "        conditional=True,\r",
+        "    )"
+      ],
+      "new_string": [
+        "    return send_from_directory(\r",
+        "        UPLOAD_DIR,\r",
+        "        os.path.basename(song.cover_file),\r",
+        "        mimetype=mime_type,\r",
+        "        conditional=True,\r",
+        "    )"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "lines_changed": 6,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

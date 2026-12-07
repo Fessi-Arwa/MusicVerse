@@ -113,15 +113,6 @@
     }
 }
 
-@keyframes rotate-vinyl {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 @keyframes parallax-bg {
     from {
         background-position: 0% 0%;
@@ -140,24 +131,6 @@
     }
 }
 
-@keyframes morph-shape {
-    0%, 100% {
-        border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
-    }
-    50% {
-        border-radius: 60% 40% 70% 30% / 40% 60% 40% 60%;
-    }
-}
-
-@keyframes vinyl-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 /* ============================================
    EFFET PARALLAXE POUR LES SECTIONS HERO
    ============================================ */
@@ -165,21 +138,6 @@
 .hero-panel {
     position: relative;
     overflow: hidden;
-}
-
-.hero-panel::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 0;
-    content: '';
-    background:
-        radial-gradient(ellipse at 10% 20%, rgba(147, 51, 234, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 90% 80%, rgba(232, 121, 249, 0.1) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 70%);
-    pointer-events: none;
 }
 
 .hero-panel .hero-copy,
@@ -245,44 +203,6 @@
     transition: transform 0.3s var(--animation-easing),
                 border-color 0.3s var(--animation-easing),
                 box-shadow 0.3s var(--animation-easing);
-}
-
-.playlist-card::before {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 0;
-    content: '';
-    opacity: 0.3;
-    background: linear-gradient(135deg,
-        rgba(147, 51, 234, 0.2) 0%,
-        rgba(219, 39, 119, 0.15) 50%,
-        rgba(75, 0, 130, 0.2) 100%);
-    filter: blur(40px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.playlist-card:hover::before {
-    opacity: 0.5;
-    transform: scale(1.05);
-}
-
-.playlist-card::after {
-    position: absolute;
-    top: -20%;
-    right: -10%;
-    z-index: 0;
-    width: 120px;
-    height: 120px;
-    content: '';
-    border-radius: 50%;
-    background: linear-gradient(135deg,
-        rgba(232, 121, 249, 0.2),
-        rgba(168, 85, 247, 0.15));
-    opacity: 0.4;
-    filter: blur(20px);
 }
 
 /* Effet de profondeur avec ombre colorée */
@@ -517,98 +437,6 @@
    FORMES ABSTRAITES EN ARRIERE-PLAN
    ============================================ */
 
-.abstract-shape {
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-}
-
-.abstract-shape-1 {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: radial-gradient(circle,
-        rgba(147, 51, 234, 0.15) 0%,
-        transparent 70%);
-    filter: blur(40px);
-    animation: float-subtle 8s ease-in-out infinite alternate;
-}
-
-.abstract-shape-2 {
-    width: 150px;
-    height: 150px;
-    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-    background: linear-gradient(135deg,
-        rgba(219, 39, 119, 0.1) 0%,
-        rgba(168, 85, 247, 0.1) 100%);
-    filter: blur(30px);
-    animation: morph-shape 15s ease-in-out infinite;
-}
-
-.abstract-shape-3 {
-    width: 120px;
-    height: 120px;
-    border-radius: 45% 55% 35% 65% / 40% 60% 40% 60%;
-    background: linear-gradient(45deg,
-        rgba(124, 58, 237, 0.12) 0%,
-        rgba(232, 121, 249, 0.1) 100%);
-    filter: blur(25px);
-    animation: float-subtle 10s ease-in-out infinite alternate;
-}
-
-/* ============================================
-   EFFET VINYLE POUR LES POCHETTES
-   ============================================ */
-
-.vinyl-effect {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: radial-gradient(circle at center,
-        var(--surface-strong) 0%,
-        var(--ink) 100%);
-    overflow: hidden;
-}
-
-.vinyl-effect::before {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 80%;
-    height: 80%;
-    content: '';
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    border: 1px solid rgba(207, 180, 255, 0.1);
-}
-
-.vinyl-effect::after {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 20%;
-    height: 20%;
-    content: '';
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: rgba(207, 180, 255, 0.2);
-    box-shadow: 0 0 20px rgba(207, 180, 255, 0.3);
-}
-
-.vinyl-spinner {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 60%;
-    height: 60%;
-    transform: translate(-50%, -50%);
-    border: 2px solid rgba(207, 180, 255, 0.3);
-    border-top-color: rgba(207, 180, 255, 0.6);
-    border-radius: 50%;
-    animation: vinyl-spin 10s linear infinite;
-}
-
 /* ============================================
    EFFET SHIMMER POUR LES CHARGEMENTS
    ============================================ */
@@ -694,23 +522,6 @@
         rgba(74, 47, 226, 0.3) 100%);
 }
 
-.player-cover-placeholder::before,
-.player-cover-placeholder::after {
-    position: absolute;
-    border: 1px solid rgba(207, 180, 255, 0.2);
-    border-radius: 50%;
-    content: '';
-}
-
-.player-cover-placeholder::before {
-    inset: 10%;
-}
-
-.player-cover-placeholder::after {
-    inset: 25%;
-    border-color: rgba(207, 180, 255, 0.1);
-}
-
 /* ============================================
    EFFET DE SHIMMER POUR LES IMAGES
    ============================================ */
@@ -785,9 +596,6 @@
         min-height: 140px;
     }
 
-    .hero-panel::before {
-        opacity: 0.3;
-    }
 }
 
 @media (max-width: 600px) {
@@ -799,14 +607,6 @@
         min-height: 120px;
     }
 
-    .playlist-card::after {
-        width: 80px;
-        height: 80px;
-    }
-
-    .hero-panel::before {
-        opacity: 0.2;
-    }
 }
 
 /* ============================================

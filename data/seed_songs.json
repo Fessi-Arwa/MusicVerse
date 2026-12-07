@@ -1,0 +1,74 @@
+[
+  {
+    "id": 124,
+    "titre": "dynamite",
+    "artiste": "BTS",
+    "album": "Permission to dance",
+    "genre": "pop",
+    "audio_file": "124.mp3",
+    "cover_file": null
+  },
+  {
+    "id": 125,
+    "titre": "clocks",
+    "artiste": "coldolay",
+    "album": "lovely",
+    "genre": "rock",
+    "audio_file": "125.mp3",
+    "cover_file": null
+  },
+  {
+    "id": 126,
+    "titre": "lovely",
+    "artiste": "billie eilish",
+    "album": "the night",
+    "genre": "slow",
+    "audio_file": "126.mp3",
+    "cover_file": null
+  },
+  {
+    "id": 127,
+    "titre": "Shape of You",
+    "artiste": "Ed Sheeran",
+    "album": "÷ (Divide)",
+    "genre": "Pop",
+    "audio_file": "127.mp3",
+    "cover_file": null
+  },
+  {
+    "id": 129,
+    "titre": "Uptown Funk",
+    "artiste": "Mark Ronson ft. Bruno Mars",
+    "album": "Uptown Special",
+    "genre": "Funk",
+    "audio_file": "129.mp3",
+    "cover_file": null
+  },
+  {
+    "id": 130,
+    "titre": "Rolling in the Deep",
+    "artiste": "Adele",
+    "album": "21",
+    "genre": "Pop",
+    "audio_file": "130.mp3",
+    "cover_file": null
+  },
+  {
+    "id": 131,
+    "titre": "Someone Like You",
+    "artiste": "Adele",
+    "album": "21",
+    "genre": "Pop",
+    "audio_file": "131.mp3",
+    "cover_file": null
+  },
+  {
+    "id": 132,
+    "titre": "Dance Monkey",
+    "artiste": "Tones and I",
+    "album": "The Kids Are Coming",
+    "genre": "Pop",
+    "audio_file": "132.mp3",
+    "cover_file": null
+  }
+]

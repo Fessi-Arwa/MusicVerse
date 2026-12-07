@@ -1,0 +1,41 @@
+{
+  "seq": 14,
+  "received_at": "2026-12-06T17:17:39.104758+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YjzbPTEgq",
+    "tool_input": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse\" -type f -name \"*.py\" | head -50"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse\" -type f -name \"*.py\" | head -50",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+        "C:/Users/MSI/MusicVerse/musicverse/app/routes_auth.py",
+        "C:/Users/MSI/MusicVerse/musicverse/app/__init__.py",
+        "C:/Users/MSI/MusicVerse/musicverse/cli/create_first_admin.py",
+        "C:/Users/MSI/MusicVerse/musicverse/cli/__init__.py",
+        "C:/Users/MSI/MusicVerse/musicverse/cli/__main__.py",
+        "C:/Users/MSI/MusicVerse/musicverse/core/database.py",
+        "C:/Users/MSI/MusicVerse/musicverse/core/models.py",
+        "C:/Users/MSI/MusicVerse/musicverse/core/repository.py",
+        "C:/Users/MSI/MusicVerse/musicverse/core/services.py",
+        "C:/Users/MSI/MusicVerse/musicverse/core/__init__.py",
+        "C:/Users/MSI/MusicVerse/musicverse/__init__.py",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "seq": 228,
+  "received_at": "2026-12-06T22:12:26.939217+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "Jj6I4N3BA",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/data/seed_songs.sql",
+      "content": [
+        "-- Seed data for MusicVerse songs table",
+        "-- These songs reference MP3 files in the musicverse_audio/ directory",
+        "-- Run this after database initialization if the songs table is empty",
+        "",
+        "-- Clear existing songs (optional - uncomment if you want to reset)",
+        "-- DELETE FROM songs;",
+        "",
+        "-- Insert songs with their audio file paths (relative to musicverse_audio/)",
+        "INSERT OR IGNORE INTO songs (id, titre, artiste, album, genre, audio_file, cover_file) VALUES",
+        "  (124, 'dynamite', 'BTS', 'Permission to dance', 'pop', '124.mp3', NULL),",
+        "  (125, 'clocks', 'coldolay', 'lovely', 'rock', '125.mp3', NULL),",
+        "  (126, 'lovely', 'billie eilish', 'the night', 'slow', '126.mp3', NULL),",
+        "  (127, 'Shape of You', 'Ed Sheeran', '÷ (Divide)', 'Pop', '127.mp3', NULL),",
+        "  (129, 'Uptown Funk', 'Mark Ronson ft. Bruno Mars', 'Uptown Special', 'Funk', '129.mp3', NULL),",
+        "  (130, 'Rolling in the Deep', 'Adele', '21', 'Pop', '130.mp3', NULL),",
+        "  (131, 'Someone Like You', 'Adele', '21', 'Pop', '131.mp3', NULL),",
+        "  (132, 'Dance Monkey', 'Tones and I', 'The Kids Are Coming', 'Pop', '132.mp3', NULL);",
+        "",
+        "-- Note: This does NOT create playlists, user favorites, or user accounts",
+        "-- Those must be preserved separately or recreated",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 1184,
+      "file_existed": false,
+      "path": "C:\\Users\\MSI\\MusicVerse\\data\\seed_songs.sql"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

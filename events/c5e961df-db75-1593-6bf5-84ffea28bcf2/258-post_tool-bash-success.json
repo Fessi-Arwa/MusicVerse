@@ -1,0 +1,41 @@
+{
+  "seq": 258,
+  "received_at": "2026-12-06T22:36:47.172786+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "iPQ51pjue",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -m musicverse.cli.seed_catalog 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -m musicverse.cli.seed_catalog 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "============================================================\r",
+        "MusicVerse - Importation du catalogue\r",
+        "============================================================\r",
+        "\r",
+        "Chargement de 8 chansons depuis C:\\Users\\MSI\\MusicVerse\\data\\seed_songs.json\r",
+        "[OK] Tous les fichiers audio sont pr�sents dans C:\\Users\\MSI\\MusicVerse\\musicverse_audio\r",
+        "\r",
+        "[OK] Importation termin�e :\r",
+        "   - 0 chansons ajout�es\r",
+        "   - 8 chansons d�j� pr�sentes (ignor�es)\r",
+        "\r",
+        "[INFO] Le catalogue est d�j� � jour.\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

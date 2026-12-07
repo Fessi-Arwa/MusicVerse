@@ -1,0 +1,42 @@
+{
+  "seq": 108,
+  "received_at": "2026-12-06T17:22:47.916950+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "efPsynFoN",
+    "tool_input": {
+      "command": "grep -n \"UPLOAD_DIR\\|AUDIO_UPLOAD_DIR\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"UPLOAD_DIR\\|AUDIO_UPLOAD_DIR\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "40:AUDIO_UPLOAD_DIR = os.path.join(REPO_ROOT, \"musicverse_audio\")",
+        "42:TEMP_AUDIO_UPLOAD_DIR = os.environ.get(\"MUSICVERSE_TEMP_AUDIO_DIR\", os.path.join(REPO_ROOT, \"musicverse_audio_temp\"))",
+        "45:UPLOAD_DIR = TEMP_AUDIO_UPLOAD_DIR if os.environ.get(\"MUSICVERSE_USE_TEMP_DIR\") else AUDIO_UPLOAD_DIR",
+        "138:            os.makedirs(UPLOAD_DIR, exist_ok=True)",
+        "140:            saved_audio_path = os.path.join(UPLOAD_DIR, audio_filename)",
+        "263:    os.makedirs(UPLOAD_DIR, exist_ok=True)",
+        "265:    target_path = os.path.join(UPLOAD_DIR, audio_filename)",
+        "270:        previous_path = os.path.join(UPLOAD_DIR, os.path.basename(song.audio_file))",
+        "287:        UPLOAD_DIR,",
+        "312:    os.makedirs(UPLOAD_DIR, exist_ok=True)",
+        "314:    uploaded_file.save(os.path.join(UPLOAD_DIR, cover_filename))",
+        "318:        previous_path = os.path.join(UPLOAD_DIR, os.path.basename(song.cover_file))",
+        "336:        UPLOAD_DIR,",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

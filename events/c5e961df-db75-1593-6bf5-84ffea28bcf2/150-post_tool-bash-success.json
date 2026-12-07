@@ -1,0 +1,47 @@
+{
+  "seq": 150,
+  "received_at": "2026-12-06T17:26:19.705955+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4rWKrtUY7",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && git diff musicverse/app/templates/dashboard.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && git diff musicverse/app/templates/dashboard.html",
+      "returncode": 0,
+      "stderr": [
+        "warning: in the working copy of 'musicverse/app/templates/dashboard.html', LF will be replaced by CRLF the next time Git touches it",
+        ""
+      ],
+      "stdout": [
+        "diff --git a/musicverse/app/templates/dashboard.html b/musicverse/app/templates/dashboard.html",
+        "index a9d8112..dc7ee3d 100644",
+        "--- a/musicverse/app/templates/dashboard.html",
+        "+++ b/musicverse/app/templates/dashboard.html",
+        "@@ -104,8 +104,10 @@",
+        "                     </div>",
+        "                     {% else %}",
+        "                     <p class=\"widget-description\">Associe un fichier audio à un titre pour lancer la lecture depuis MusicVerse.</p>",
+        "+                    {% if current_user.is_admin %}",
+        "                     <a href=\"{{ url_for('library.library') }}\" class=\"widget-text-link\">Ajouter un audio dans la bibliothèque <span aria-hidden=\"true\">↗</span></a>",
+        "                     {% endif %}",
+        "+                    {% endif %}",
+        "                     <div class=\"widget-wave\" aria-hidden=\"true\">{% for height in [25, 45, 32, 66, 38, 82, 48, 30, 58, 90, 40, 70, 34, 56, 28, 78, 46, 62, 36, 84, 42, 68, 30, 50, 75, 40, 60, 34, 88, 48, 70, 32, 55, 82, 38, 64, 28, 72, 45, 58] %}<i style=\"--wave-height: {{ height }}%\"></i>{% endfor %}</div>",
+        "                 </article>",
+        " ",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

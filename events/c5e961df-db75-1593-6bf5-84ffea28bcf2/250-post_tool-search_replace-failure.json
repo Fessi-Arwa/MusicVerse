@@ -1,0 +1,35 @@
+{
+  "seq": 250,
+  "received_at": "2026-12-06T22:36:28.665900+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "p5iy6Q1np",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/cli/seed_catalog.py",
+      "old_string": [
+        "    print(\"=\" * 60)",
+        "    print(\"MusicVerse - Importation du catalogue\")",
+        "    print(\"=\" * 60)",
+        "    print()"
+      ],
+      "new_string": [
+        "    print(\"=\" * 60)",
+        "    print(\"MusicVerse - Importation du catalogue\")",
+        "    print(\"=\" * 60)",
+        "    print()"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "block 0: old_str and new_str must differ",
+    "tool_error": "block 0: old_str and new_str must differ",
+    "duration_ms": 0
+  }
+}

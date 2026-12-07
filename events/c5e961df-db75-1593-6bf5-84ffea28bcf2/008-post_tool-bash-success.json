@@ -1,0 +1,38 @@
+{
+  "seq": 8,
+  "received_at": "2026-12-06T17:17:33.688420+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NBMfRJKQF",
+    "tool_input": {
+      "command": "ls \"C:/Users/MSI/MusicVerse\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls \"C:/Users/MSI/MusicVerse\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "AGENTS.md",
+        "README.md",
+        "events",
+        "musicverse",
+        "musicverse.db",
+        "musicverse_audio",
+        "musicverse_test.db",
+        "report.md",
+        "requirements.txt",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

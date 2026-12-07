@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             artist: artist.textContent,
             album: album.textContent,
             coverUrl: cover.hidden ? '' : cover.src,
-            coverUploadUrl: coverForm.action,
+            coverUploadUrl: coverForm ? coverForm.action : '',
         };
         sessionStorage.setItem('musicverse-player-state', JSON.stringify(state));
     };
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
         artist.textContent = state.artist || '';
         album.textContent = state.album || '';
         placeholderAlbum.textContent = state.album || 'Pochette à ajouter';
-        coverForm.action = state.coverUploadUrl || '';
+        if (coverForm) coverForm.action = state.coverUploadUrl || '';
         if (state.coverUrl) {
             cover.src = state.coverUrl;
             cover.hidden = false;
@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
             artist.textContent = button.dataset.artist;
             album.textContent = button.dataset.album || 'Album non renseigné';
             placeholderAlbum.textContent = button.dataset.album || 'Pochette à ajouter';
-            coverForm.action = button.dataset.coverUploadUrl;
+            if (coverForm) coverForm.action = button.dataset.coverUploadUrl || '';
 
             const coverUrl = button.dataset.coverUrl;
             if (coverUrl) {
@@ -227,10 +227,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    coverInput.addEventListener('change', () => {
-        if (coverInput.files.length && coverForm.requestSubmit) coverForm.requestSubmit();
-        else if (coverInput.files.length) coverForm.submit();
-    });
+    if (coverInput && coverForm) {
+        coverInput.addEventListener('change', () => {
+            if (coverInput.files.length && coverForm.requestSubmit) coverForm.requestSubmit();
+            else if (coverInput.files.length) coverForm.submit();
+        });
+    }
 
     restorePlayerState();
 });

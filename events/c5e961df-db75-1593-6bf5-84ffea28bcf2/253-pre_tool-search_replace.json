@@ -1,0 +1,26 @@
+{
+  "seq": 253,
+  "received_at": "2026-12-06T22:36:38.724564+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "rhdfrxzYw",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/cli/seed_catalog.py",
+      "old_string": [
+        "    print(f\"❌ Erreur : Fichier de données introuvable : {SEED_FILE}\")",
+        "        print(\"   Vérifiez que data/seed_songs.json existe.\")"
+      ],
+      "new_string": [
+        "    print(f\"[ERREUR] Fichier de données introuvable : {SEED_FILE}\")",
+        "        print(\"   Vérifiez que data/seed_songs.json existe.\")"
+      ],
+      "replace_all": false
+    }
+  }
+}

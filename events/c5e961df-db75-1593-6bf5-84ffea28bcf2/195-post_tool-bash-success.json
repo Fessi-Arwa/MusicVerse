@@ -1,0 +1,40 @@
+{
+  "seq": 195,
+  "received_at": "2026-12-06T22:07:38.305259+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4fPxCKnAT",
+    "tool_input": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse_audio\" -type f -name \"*.mp3\" -o -name \"*.wav\" -o -name \"*.ogg\" -o -name \"*.m4a\" -o -name \"*.flac\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse_audio\" -type f -name \"*.mp3\" -o -name \"*.wav\" -o -name \"*.ogg\" -o -name \"*.m4a\" -o -name \"*.flac\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "C:/Users/MSI/MusicVerse/musicverse_audio/105.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/106.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/107.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/124.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/125.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/126.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/127.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/129.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/130.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/131.mp3",
+        "C:/Users/MSI/MusicVerse/musicverse_audio/132.mp3",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

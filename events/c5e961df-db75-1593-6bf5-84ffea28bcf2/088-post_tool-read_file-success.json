@@ -1,0 +1,43 @@
+{
+  "seq": 88,
+  "received_at": "2026-12-06T17:21:05.183238+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "OIWOOXKJs",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+      "limit": 10,
+      "offset": 75
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                        <strong>Créer une playlist</strong>",
+        "                        <small>Compose ton prochain mix</small>",
+        "                    </a>",
+        "                </div>",
+        "                {% if not playlists %}",
+        "                <p class=\"dashboard-hint\">Tes playlists apparaîtront ici. Commence par en créer une à partir de la page Playlists.</p>",
+        "                {% endif %}",
+        "            </section>",
+        "",
+        "            <section class=\"dashboard-widgets\" aria-label=\"Ton espace musical\">",
+        ""
+      ],
+      "file_size_bytes": 8804,
+      "lines_read": 10,
+      "offset": 75,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\dashboard.html",
+      "returned_bytes": 482,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

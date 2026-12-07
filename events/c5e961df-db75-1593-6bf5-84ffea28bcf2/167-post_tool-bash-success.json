@@ -1,0 +1,27 @@
+{
+  "seq": 167,
+  "received_at": "2026-12-06T21:29:20.691600+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "pPNyPxnun",
+    "tool_input": {
+      "command": "grep -n \"field-note\\|form-note\" \"C:/Users/MSI/MusicVerse/musicverse/app/static/css/auth.css\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"field-note\\|form-note\" \"C:/Users/MSI/MusicVerse/musicverse/app/static/css/auth.css\"",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

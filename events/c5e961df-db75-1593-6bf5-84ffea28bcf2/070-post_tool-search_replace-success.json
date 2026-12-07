@@ -1,0 +1,38 @@
+{
+  "seq": 70,
+  "received_at": "2026-12-06T17:19:39.155810+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "bd5cxhG1o",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "        if has_audio:\r",
+        "            os.makedirs(AUDIO_UPLOAD_DIR, exist_ok=True)\r",
+        "            audio_filename = f\"{new_song.id}.mp3\"\r",
+        "            saved_audio_path = os.path.join(AUDIO_UPLOAD_DIR, audio_filename)"
+      ],
+      "new_string": [
+        "        if has_audio:\r",
+        "            os.makedirs(UPLOAD_DIR, exist_ok=True)\r",
+        "            audio_filename = f\"{new_song.id}.mp3\"\r",
+        "            saved_audio_path = os.path.join(UPLOAD_DIR, audio_filename)"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

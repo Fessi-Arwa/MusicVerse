@@ -1,0 +1,20 @@
+{
+  "seq": 247,
+  "received_at": "2026-12-06T22:36:23.567372+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "C5pI3dPDY",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/cli/seed_catalog.py",
+      "old_string": "        print(f\"✅ Tous les fichiers audio sont présents dans {AUDIO_DIR}\")",
+      "new_string": "        print(f\"[OK] Tous les fichiers audio sont présents dans {AUDIO_DIR}\")",
+      "replace_all": false
+    }
+  }
+}

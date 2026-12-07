@@ -1,0 +1,32 @@
+{
+  "seq": 81,
+  "received_at": "2026-12-06T17:20:39.048653+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "3qt7RlcFU",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/library.html",
+      "old_string": [
+        "            <div class=\"result-count\">",
+        "                <strong>{{ songs|length }}</strong> titre(s) affiché(s)",
+        "                <a href=\"#add-song-form\" class=\"primary-button add-song-button\" style=\"margin-left: 16px;\" onclick=\"showAddSongForm()\">+ Ajouter</a>",
+        "            </div>"
+      ],
+      "new_string": [
+        "            <div class=\"result-count\">",
+        "                <strong>{{ songs|length }}</strong> titre(s) affiché(s)",
+        "                {% if current_user.is_admin %}",
+        "                <a href=\"#add-song-form\" class=\"primary-button add-song-button\" style=\"margin-left: 16px;\" onclick=\"showAddSongForm()\">+ Ajouter</a>",
+        "                {% endif %}",
+        "            </div>"
+      ],
+      "replace_all": false
+    }
+  }
+}

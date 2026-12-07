@@ -1,0 +1,32 @@
+{
+  "seq": 212,
+  "received_at": "2026-12-06T22:09:16.083272+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eLQn3wPbu",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -c \"import sqlite3; conn = sqlite3.connect('musicverse.db'); cursor = conn.cursor(); cursor.execute('SELECT user_id, song_id FROM user_favorites ORDER BY user_id, song_id'); rows = cursor.fetchall(); [print(row) for row in rows]; conn.close()\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && python -c \"import sqlite3; conn = sqlite3.connect('musicverse.db'); cursor = conn.cursor(); cursor.execute('SELECT user_id, song_id FROM user_favorites ORDER BY user_id, song_id'); rows = cursor.fetchall(); [print(row) for row in rows]; conn.close()\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "(1, 124)\r",
+        "(1, 125)\r",
+        "(1, 126)\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

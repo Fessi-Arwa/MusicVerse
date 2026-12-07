@@ -1,0 +1,49 @@
+{
+  "seq": 162,
+  "received_at": "2026-12-06T21:28:56.767394+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "f6k6dHXRF",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Examiner AGENTS.md, routes_auth.py, template register.html et CSS",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Améliorer template register.html avec style auth.css",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Vérifier le responsive design",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "4",
+          "content": "Vérifier les messages d'erreur et le lien vers login",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "5",
+          "content": "Tester l'implémentation",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

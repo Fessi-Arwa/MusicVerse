@@ -1,0 +1,40 @@
+{
+  "seq": 83,
+  "received_at": "2026-12-06T17:20:49.935838+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "NFQRMQobn",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/library.html",
+      "old_string": [
+        "                            <td class=\"actions-cell\">",
+        "                                <button type=\"button\" class=\"action-button edit-button\" data-song-id=\"{{ song.id }}\" data-title=\"{{ song.titre }}\" data-artist=\"{{ song.artiste }}\" data-album=\"{{ song.album or '' }}\" data-genre=\"{{ song.genre or '' }}\" onclick=\"showEditSongForm({{ song.id }})\" title=\"Modifier\">",
+        "                                    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11 18H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm4.24-4.93a1 1 0 0 0-1.41 0L12 8.59 8.27 4.86a1 1 0 0 0-1.41 1.41L10.59 10 7.12 13.47a1 1 0 0 0 1.41 1.41L12 11.41l3.47 3.47a1 1 0 0 0 1.41-1.41L13.41 10l3.47-3.47a1 1 0 0 0 0-1.41z\"/></svg>",
+        "                                </button>",
+        "                                <button type=\"button\" class=\"action-button delete-button\" data-song-id=\"{{ song.id }}\" onclick=\"confirmDeleteSong({{ song.id }}, '{{ song.titre }}')\" title=\"Supprimer\">",
+        "                                    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\"/></svg>",
+        "                                </button>",
+        "                            </td>"
+      ],
+      "new_string": [
+        "                            <td class=\"actions-cell\">",
+        "                                {% if current_user.is_admin %}",
+        "                                <button type=\"button\" class=\"action-button edit-button\" data-song-id=\"{{ song.id }}\" data-title=\"{{ song.titre }}\" data-artist=\"{{ song.artiste }}\" data-album=\"{{ song.album or '' }}\" data-genre=\"{{ song.genre or '' }}\" onclick=\"showEditSongForm({{ song.id }})\" title=\"Modifier\">",
+        "                                    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11 18H5v-2h6v2zm0-4H5v-2h6v2zm0-4H5V6h6v2zm4.24-4.93a1 1 0 0 0-1.41 0L12 8.59 8.27 4.86a1 1 0 0 0-1.41 1.41L10.59 10 7.12 13.47a1 1 0 0 0 1.41 1.41L12 11.41l3.47 3.47a1 1 0 0 0 1.41-1.41L13.41 10l3.47-3.47a1 1 0 0 0 0-1.41z\"/></svg>",
+        "                                </button>",
+        "                                <button type=\"button\" class=\"action-button delete-button\" data-song-id=\"{{ song.id }}\" onclick=\"confirmDeleteSong({{ song.id }}, '{{ song.titre }}')\" title=\"Supprimer\">",
+        "                                    <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z\"/></svg>",
+        "                                </button>",
+        "                                {% endif %}",
+        "                            </td>"
+      ],
+      "replace_all": false
+    }
+  }
+}

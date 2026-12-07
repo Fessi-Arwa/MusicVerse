@@ -1,0 +1,39 @@
+{
+  "seq": 16,
+  "received_at": "2026-12-06T17:17:42.318799+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "i6fyJidLY",
+    "tool_input": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse\" -type f -name \"*.html\" -o -name \"*.jsx\" -o -name \"*.tsx\" | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse\" -type f -name \"*.html\" -o -name \"*.jsx\" -o -name \"*.tsx\" | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/auth/login.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/auth/register.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/library.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/playlists.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/playlist_detail.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/_audio_dock.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/_mobile_page_header.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/_sidebar.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/_song_audio_cell.html",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

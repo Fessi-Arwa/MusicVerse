@@ -28,7 +28,6 @@
 
         <div class="dashboard-content">
             <section class="dashboard-hero scroll-animate-down">
-                <div class="hero-glow" aria-hidden="true"></div>
                 <div class="hero-copy">
                     <p class="hero-greeting">Bonjour <span aria-hidden="true">✦</span></p>
                     <h1>Quelle ambiance<br>aujourd’hui&nbsp;?</h1>
@@ -40,7 +39,7 @@
                     <img class="hero-character" src="{{ url_for('library.static', filename='images/hero-girl-headphones.png') }}" alt="">
                     {% else %}
                     <div class="hero-art-placeholder">
-                        <span class="hero-vinyl"></span><span class="hero-note note-one">♫</span><span class="hero-note note-two">♪</span>
+                        <span class="hero-note note-one">♫</span><span class="hero-note note-two">♪</span>
                     </div>
                     {% endif %}
                 </div>
@@ -97,14 +96,18 @@
                             data-song-id="{{ featured_song.id }}"
                             data-audio-url="{{ url_for('library.serve_song_audio', song_id=featured_song.id) }}"
                             data-cover-url="{{ url_for('library.serve_song_cover', song_id=featured_song.id) if featured_song.cover_file else '' }}"
-                            data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}"
+                            {% if current_user.is_admin %}data-cover-upload-url="{{ url_for('library.upload_song_cover', song_id=featured_song.id) }}"{% endif %}
                             data-title="{{ featured_song.titre }}" data-artist="{{ featured_song.artiste }}"
                             data-album="{{ featured_song.album or '' }}"
                             aria-label="Écouter {{ featured_song.titre }}">▶</button>
                     </div>
                     {% else %}
-                    <p class="widget-description">Associe un fichier audio à un titre pour lancer la lecture depuis MusicVerse.</p>
+                    {% if current_user.is_admin %}
+                    <p class="widget-description">Associe un fichier audio &agrave; un titre pour lancer la lecture depuis MusicVerse.</p>
                     <a href="{{ url_for('library.library') }}" class="widget-text-link">Ajouter un audio dans la bibliothèque <span aria-hidden="true">↗</span></a>
+                    {% else %}
+                    <p class="widget-description">Aucun titre avec audio n'est disponible pour le moment.</p>
+                    {% endif %}
                     {% endif %}
                     <div class="widget-wave" aria-hidden="true">{% for height in [25, 45, 32, 66, 38, 82, 48, 30, 58, 90, 40, 70, 34, 56, 28, 78, 46, 62, 36, 84, 42, 68, 30, 50, 75, 40, 60, 34, 88, 48, 70, 32, 55, 82, 38, 64, 28, 72, 45, 58] %}<i style="--wave-height: {{ height }}%"></i>{% endfor %}</div>
                 </article>

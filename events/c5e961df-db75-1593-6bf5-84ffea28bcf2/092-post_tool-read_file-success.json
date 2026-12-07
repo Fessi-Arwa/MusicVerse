@@ -1,0 +1,43 @@
+{
+  "seq": 92,
+  "received_at": "2026-12-06T17:21:48.909192+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "zgKOI3g3s",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+      "limit": 10,
+      "offset": 100
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "                            data-title=\"{{ featured_song.titre }}\" data-artist=\"{{ featured_song.artiste }}\"",
+        "                            data-album=\"{{ featured_song.album or '' }}\"",
+        "                            aria-label=\"Écouter {{ featured_song.titre }}\">▶</button>",
+        "                    </div>",
+        "                    {% else %}",
+        "                    <p class=\"widget-description\">Associe un fichier audio à un titre pour lancer la lecture depuis MusicVerse.</p>",
+        "                    <a href=\"{{ url_for('library.library') }}\" class=\"widget-text-link\">Ajouter un audio dans la bibliothèque <span aria-hidden=\"true\">↗</span></a>",
+        "                    {% endif %}",
+        "                    <div class=\"widget-wave\" aria-hidden=\"true\">{% for height in [25, 45, 32, 66, 38, 82, 48, 30, 58, 90, 40, 70, 34, 56, 28, 78, 46, 62, 36, 84, 42, 68, 30, 50, 75, 40, 60, 34, 88, 48, 70, 32, 55, 82, 38, 64, 28, 72, 45, 58] %}<i style=\"--wave-height: {{ height }}%\"></i>{% endfor %}</div>",
+        "                </article>",
+        ""
+      ],
+      "file_size_bytes": 8804,
+      "lines_read": 10,
+      "offset": 100,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\dashboard.html",
+      "returned_bytes": 995,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

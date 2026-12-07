@@ -1,0 +1,61 @@
+{
+  "seq": 35,
+  "received_at": "2026-12-06T17:18:12.874767+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "mcd7cY0KG",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Créer décorateur admin_required dans routes.py",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Appliquer admin_required sur routes de gestion du catalogue",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Configurer AUDIO_UPLOAD_DIR temporaire pour tests",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Mettre à jour library.html pour masquer éléments admin",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Mettre à jour _song_audio_cell.html pour masquer uploads admin",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Vérifier que current_user est disponible dans les templates",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "7",
+          "content": "Tester l'implémentation",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

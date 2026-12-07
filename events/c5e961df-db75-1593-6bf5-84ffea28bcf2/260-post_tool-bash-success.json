@@ -1,0 +1,44 @@
+{
+  "seq": 260,
+  "received_at": "2026-12-06T22:36:59.880881+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vce2ensId",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && git diff .gitignore"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && git diff .gitignore",
+      "returncode": 0,
+      "stderr": [
+        "warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it",
+        ""
+      ],
+      "stdout": [
+        "diff --git a/.gitignore b/.gitignore",
+        "index 29c6fe0..9683c95 100644",
+        "--- a/.gitignore",
+        "+++ b/.gitignore",
+        "@@ -1,6 +1,6 @@",
+        " .DS_Store",
+        " musicverse.db",
+        "-/musicverse_audio/",
+        "+musicverse_test.db",
+        " ",
+        " # Python",
+        " __pycache__/",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

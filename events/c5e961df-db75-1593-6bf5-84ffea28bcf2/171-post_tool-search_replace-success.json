@@ -1,0 +1,50 @@
+{
+  "seq": 171,
+  "received_at": "2026-12-06T21:29:53.363899+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "mOGMEeWsw",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/auth/register.html",
+      "old_string": [
+        "                <div class=\"auth-field\">",
+        "                    <label for=\"confirm_password\">Confirmer le mot de passe *</label>",
+        "                    <div class=\"auth-input-wrap\">",
+        "                        <span aria-hidden=\"true\">⌑</span>",
+        "                        <input type=\"password\" id=\"confirm_password\" name=\"confirm_password\" required ",
+        "                               autocomplete=\"new-password\" placeholder=\"Confirme ton mot de passe\">",
+        "                    </div>",
+        "                </div>",
+        "",
+        "                <p class=\"auth-field-note\">* Champs obligatoires</p>"
+      ],
+      "new_string": [
+        "                <div class=\"auth-field\">",
+        "                    <label for=\"confirm_password\">Confirmer le mot de passe *</label>",
+        "                    <div class=\"auth-input-wrap\">",
+        "                        <span aria-hidden=\"true\">⌑</span>",
+        "                        <input type=\"password\" id=\"confirm_password\" name=\"confirm_password\" required ",
+        "                               autocomplete=\"new-password\" placeholder=\"Confirme ton mot de passe\">",
+        "                    </div>",
+        "                </div>",
+        "",
+        "                <p class=\"auth-note\" style=\"margin: 8px 0 12px; color: #a99bb8; font-size: 11px;\">* Champs obligatoires</p>"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\auth\\register.html",
+      "lines_changed": 10,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

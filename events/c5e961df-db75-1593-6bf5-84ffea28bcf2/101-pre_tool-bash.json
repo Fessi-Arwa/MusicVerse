@@ -1,0 +1,17 @@
+{
+  "seq": 101,
+  "received_at": "2026-12-06T17:22:34.951291+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "woKzK4Z1C",
+    "tool_input": {
+      "command": "grep -n \"@admin_required\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\""
+    }
+  }
+}

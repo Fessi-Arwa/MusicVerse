@@ -1,0 +1,32 @@
+{
+  "seq": 93,
+  "received_at": "2026-12-06T17:22:01.064557+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "CN4l2iudn",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+      "old_string": [
+        "                    {% else %}",
+        "                    <p class=\"widget-description\">Associe un fichier audio à un titre pour lancer la lecture depuis MusicVerse.</p>",
+        "                    <a href=\"{{ url_for('library.library') }}\" class=\"widget-text-link\">Ajouter un audio dans la bibliothèque <span aria-hidden=\"true\">↗</span></a>",
+        "                    {% endif %}"
+      ],
+      "new_string": [
+        "                    {% else %}",
+        "                    <p class=\"widget-description\">Associe un fichier audio à un titre pour lancer la lecture depuis MusicVerse.</p>",
+        "                    {% if current_user.is_admin %}",
+        "                    <a href=\"{{ url_for('library.library') }}\" class=\"widget-text-link\">Ajouter un audio dans la bibliothèque <span aria-hidden=\"true\">↗</span></a>",
+        "                    {% endif %}",
+        "                    {% endif %}"
+      ],
+      "replace_all": false
+    }
+  }
+}

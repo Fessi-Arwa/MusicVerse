@@ -1,0 +1,67 @@
+{
+  "seq": 99,
+  "received_at": "2026-12-06T17:22:30.513104+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "e72qYVFrn",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Créer décorateur admin_required dans routes.py",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Appliquer admin_required sur routes de gestion du catalogue",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Configurer AUDIO_UPLOAD_DIR temporaire pour tests",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Mettre à jour library.html pour masquer éléments admin",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Mettre à jour _song_audio_cell.html pour masquer uploads admin",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Mettre à jour dashboard.html pour masquer liens admin",
+          "status": "completed",
+          "priority": "medium"
+        },
+        {
+          "id": "7",
+          "content": "Créer configuration pour test avec dossier temporaire",
+          "status": "in_progress",
+          "priority": "medium"
+        },
+        {
+          "id": "8",
+          "content": "Vérifier et tester l'implémentation",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

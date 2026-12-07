@@ -25,6 +25,7 @@
                 <p id="player-artist"></p>
                 <span id="player-album"></span>
             </div>
+            {% if current_user.is_admin %}
             <form class="cover-upload-form" id="cover-upload-form" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="return_to" value="{{ request.full_path if request.query_string else request.path }}">
                 <label class="cover-upload-button" title="Ajouter ou remplacer la pochette">
@@ -32,6 +33,7 @@
                     <input id="cover-file-input" type="file" name="cover_file" accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" required>
                 </label>
             </form>
+            {% endif %}
         </div>
 
         <audio id="music-player" controls preload="none">

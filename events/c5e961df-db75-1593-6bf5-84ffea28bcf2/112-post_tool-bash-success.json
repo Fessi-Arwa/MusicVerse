@@ -1,0 +1,32 @@
+{
+  "seq": 112,
+  "received_at": "2026-12-06T17:23:03.158184+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XbhHasV5z",
+    "tool_input": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse/app/templates\" -name \"*.html\" -exec grep -l \"current_user.is_admin\" {} \\;"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find \"C:/Users/MSI/MusicVerse/musicverse/app/templates\" -name \"*.html\" -exec grep -l \"current_user.is_admin\" {} \\;",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/library.html",
+        "C:/Users/MSI/MusicVerse/musicverse/app/templates/_song_audio_cell.html",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

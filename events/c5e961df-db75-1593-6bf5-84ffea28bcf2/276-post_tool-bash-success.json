@@ -1,0 +1,39 @@
+{
+  "seq": 276,
+  "received_at": "2026-12-06T22:57:40.270630+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "U0h1T6PMI",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && for file in musicverse_audio/*.mp3; do echo \"$(basename \"$file\"): $(head -c 4 \"$file\" | xxd -p | head -c 8)\"; done 2>&1 | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && for file in musicverse_audio/*.mp3; do echo \"$(basename \"$file\"): $(head -c 4 \"$file\" | xxd -p | head -c 8)\"; done 2>&1 | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "105.mp3: 49443303",
+        "106.mp3: 49443303",
+        "107.mp3: 49443303",
+        "124.mp3: 49443303",
+        "125.mp3: 49443303",
+        "126.mp3: 49443303",
+        "127.mp3: 49443303",
+        "129.mp3: 49443303",
+        "130.mp3: 49443303",
+        "131.mp3: 49443303",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

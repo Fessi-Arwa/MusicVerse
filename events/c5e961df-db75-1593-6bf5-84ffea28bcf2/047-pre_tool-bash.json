@@ -1,0 +1,17 @@
+{
+  "seq": 47,
+  "received_at": "2026-12-06T17:18:39.540690+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "z6e9t6pPo",
+    "tool_input": {
+      "command": "grep -n \"AUDIO_UPLOAD_DIR\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\""
+    }
+  }
+}

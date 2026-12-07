@@ -1,0 +1,43 @@
+{
+  "seq": 104,
+  "received_at": "2026-12-06T17:22:37.994615+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CYeL2jwzA",
+    "tool_input": {
+      "command": "grep -B1 \"@admin_required\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -B1 \"@admin_required\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@login_required",
+        "@admin_required",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

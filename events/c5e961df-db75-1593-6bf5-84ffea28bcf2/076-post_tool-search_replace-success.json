@@ -1,0 +1,44 @@
+{
+  "seq": 76,
+  "received_at": "2026-12-06T17:20:25.539022+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\c5e961df-db75-1593-6bf5-84ffea28bcf2",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "0kvXJQr0X",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "    os.makedirs(AUDIO_UPLOAD_DIR, exist_ok=True)\r",
+        "    cover_filename = f\"cover-{song_id}{extension}\"\r",
+        "    uploaded_file.save(os.path.join(AUDIO_UPLOAD_DIR, cover_filename))\r",
+        "    attach_song_cover(song_id, cover_filename)\r",
+        "\r",
+        "    if song.cover_file and song.cover_file != cover_filename:\r",
+        "        previous_path = os.path.join(AUDIO_UPLOAD_DIR, os.path.basename(song.cover_file))"
+      ],
+      "new_string": [
+        "    os.makedirs(UPLOAD_DIR, exist_ok=True)\r",
+        "    cover_filename = f\"cover-{song_id}{extension}\"\r",
+        "    uploaded_file.save(os.path.join(UPLOAD_DIR, cover_filename))\r",
+        "    attach_song_cover(song_id, cover_filename)\r",
+        "\r",
+        "    if song.cover_file and song.cover_file != cover_filename:\r",
+        "        previous_path = os.path.join(UPLOAD_DIR, os.path.basename(song.cover_file))"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "lines_changed": 7,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
