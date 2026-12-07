@@ -1,0 +1,63 @@
+{
+  "seq": 141,
+  "received_at": "2026-12-07T09:31:18.088329+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "kZ0aJez8R",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/dashboard.html",
+      "limit": 30,
+      "offset": 85
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "            </section>\r",
+        "            {% endif %}\r",
+        "\r",
+        "            {# Découverte des artistes #}\r",
+        "            {% if artists %}\r",
+        "            <section class=\"dashboard-section scroll-animate-up\" aria-labelledby=\"artists-heading\">\r",
+        "                <div class=\"section-heading-row\">\r",
+        "                    <div><p class=\"section-overline\">ARTISTES</p><h2 id=\"artists-heading\">Découverte des artistes</h2></div>\r",
+        "                </div>\r",
+        "                <div class=\"horizontal-scroll-container\">\r",
+        "                    <div class=\"horizontal-scroll-track\">\r",
+        "                        {% for artist in artists %}\r",
+        "                        <div class=\"artist-card scroll-animate-scale\">\r",
+        "                            <div class=\"artist-cover\">\r",
+        "                                {% if artist.first_song_with_cover %}\r",
+        "                                <img src=\"{{ url_for('library.serve_song_cover', song_id=artist.first_song_with_cover.id) }}\" alt=\"\" loading=\"lazy\" onerror=\"this.style.display='none'; this.nextElementSibling.hidden=false;\">\r",
+        "                                {% endif %}\r",
+        "                                <div class=\"artist-cover-fallback\" {% if artist.first_song_with_cover %}hidden{% endif %}>\r",
+        "                                    <span aria-hidden=\"true\">♫</span>\r",
+        "                                </div>\r",
+        "                                {% if artist.first_song_with_audio %}\r",
+        "                                <button type=\"button\" class=\"artist-play-button play-track-button\"\r",
+        "                                    data-song-id=\"{{ artist.first_song_with_audio.id }}\"\r",
+        "                                    data-audio-url=\"{{ url_for('library.serve_song_audio', song_id=artist.first_song_with_audio.id) }}\"\r",
+        "                                    data-cover-url=\"{{ url_for('library.serve_song_cover', song_id=artist.first_song_with_audio.id) if artist.first_song_with_audio.cover_file else '' }}\"\r",
+        "                                    data-title=\"{{ artist.first_song_with_audio.titre }}\" data-artist=\"{{ artist.name }}\"\r",
+        "                                    data-album=\"{{ artist.first_song_with_audio.album or '' }}\"\r",
+        "                                    aria-label=\"Écouter {{ artist.first_song_with_audio.titre }} par {{ artist.name }}\">▶</button>\r",
+        "                                {% endif %}\r",
+        "                            </div>\r",
+        ""
+      ],
+      "file_size_bytes": 11301,
+      "lines_read": 30,
+      "offset": 85,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\dashboard.html",
+      "returned_bytes": 2327,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

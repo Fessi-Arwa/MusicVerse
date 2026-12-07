@@ -1,0 +1,19 @@
+{
+  "seq": 167,
+  "received_at": "2026-12-07T09:34:17.313857+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "2VoBCen9o",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/artist_detail.html",
+      "offset": 0,
+      "limit": 50
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "seq": 201,
+  "received_at": "2026-12-07T10:23:26.030368+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Iy8I3ePVj",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse/musicverse/app/templates\" && \"C:/Users/MSI/MusicVerse/.venv/Scripts/python\" << 'ENDOFPYTHON'",
+        "# Lire le fichier",
+        "with open('dashboard.html', 'r', encoding='utf-8') as f:",
+        "    content = f.read()",
+        "",
+        "# Corriger artist.songs|length en artist.song_count",
+        "content = content.replace(",
+        "    '<span class=\"artist-song-count\">{{ artist.songs|length }} morceau(x)</span>',",
+        "    '<span class=\"artist-song-count\">{{ artist.song_count }} morceau(x)</span>'",
+        ")",
+        "",
+        "# Écrire",
+        "with open('dashboard.html', 'w', encoding='utf-8') as f:",
+        "    f.write(content)",
+        "",
+        "print('Correction appliquée avec succès')",
+        "ENDOFPYTHON",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse/musicverse/app/templates\" && \"C:/Users/MSI/MusicVerse/.venv/Scripts/python\" << 'ENDOFPYTHON'",
+        "# Lire le fichier",
+        "with open('dashboard.html', 'r', encoding='utf-8') as f:",
+        "    content = f.read()",
+        "",
+        "# Corriger artist.songs|length en artist.song_count",
+        "content = content.replace(",
+        "    '<span class=\"artist-song-count\">{{ artist.songs|length }} morceau(x)</span>',",
+        "    '<span class=\"artist-song-count\">{{ artist.song_count }} morceau(x)</span>'",
+        ")",
+        "",
+        "# Écrire",
+        "with open('dashboard.html', 'w', encoding='utf-8') as f:",
+        "    f.write(content)",
+        "",
+        "print('Correction appliquée avec succès')",
+        "ENDOFPYTHON",
+        ""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Correction appliqu�e avec succ�s\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

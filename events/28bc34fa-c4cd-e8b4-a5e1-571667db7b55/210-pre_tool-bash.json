@@ -1,0 +1,17 @@
+{
+  "seq": 210,
+  "received_at": "2026-12-07T10:23:53.650804+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0aUKmAcfn",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse/musicverse/app/static/css\" && grep -A 5 \"simple-fallback\" dashboard.css"
+    }
+  }
+}

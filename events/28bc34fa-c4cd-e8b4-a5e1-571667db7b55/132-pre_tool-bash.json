@@ -1,0 +1,42 @@
+{
+  "seq": 132,
+  "received_at": "2026-12-07T09:30:42.879678+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LSle21c8n",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse\" && .venv/Scripts/python << 'EOF'",
+        "import sqlite3",
+        "conn = sqlite3.connect('musicverse.db')",
+        "cursor = conn.cursor()",
+        "cursor.execute('SELECT id, titre, artiste, album, genre, cover_file, audio_file, created_by FROM songs ORDER BY id DESC')",
+        "rows = cursor.fetchall()",
+        "",
+        "# Compter les artistes",
+        "artists = {}",
+        "for row in rows:",
+        "    artist = row[2].strip()",
+        "    if artist not in artists:",
+        "        artists[artist] = []",
+        "    artists[artist].append(row)",
+        "",
+        "print(\"Artistes et leurs chansons:\")",
+        "for artist, songs in artists.items():",
+        "    print(f\"\\n{artist}: {len(songs)} morceau(x)\")",
+        "    for song in songs:",
+        "        print(f\"  - {song[1]} (ID: {song[0]}, Genre: {song[4]}, Audio: {song[6] is not None})\")",
+        "",
+        "conn.close()",
+        "EOF",
+        ""
+      ]
+    }
+  }
+}

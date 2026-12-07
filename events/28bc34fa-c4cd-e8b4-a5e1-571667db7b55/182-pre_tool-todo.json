@@ -1,0 +1,61 @@
+{
+  "seq": 182,
+  "received_at": "2026-12-07T10:21:23.476828+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "2ayKrCabS",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Examiner code existant - COMPLETÉ",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Créer template admin_catalog.html",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Créer template _sidebar_admin.html",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Ajouter route /admin/catalog dans __init__.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Modifier login pour rediriger admins vers /admin/catalog",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Sécuriser routes avec @admin_required",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "7",
+          "content": "Tester parcours admin et utilisateur",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

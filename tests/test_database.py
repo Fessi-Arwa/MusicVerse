@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from musicverse.core.database import init_db, get_db_connection, DB_PATH
+from tests.db_utils import bind_database, restore_database
 
 
 class TestDatabaseSchema(unittest.TestCase):
@@ -19,23 +20,12 @@ class TestDatabaseSchema(unittest.TestCase):
         # Create a temporary file for the database
         self.temp_db = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
         self.temp_db.close()
-        
-        # Override DB_PATH for this test
-        self.original_db_path = os.environ.get("MUSICVERSE_DB_PATH")
-        os.environ["MUSICVERSE_DB_PATH"] = self.temp_db.name
-        
-        # Re-initialize the database
+        self.original_db_path = bind_database(self.temp_db.name)
         init_db()
     
     def tearDown(self):
         """Clean up the temporary database."""
-        # Restore original DB_PATH
-        if self.original_db_path:
-            os.environ["MUSICVERSE_DB_PATH"] = self.original_db_path
-        else:
-            os.environ.pop("MUSICVERSE_DB_PATH", None)
-        
-        # Close and remove the temp database
+        restore_database(self.original_db_path)
         try:
             os.unlink(self.temp_db.name)
         except OSError:
@@ -135,19 +125,12 @@ class TestDatabaseConnection(unittest.TestCase):
         """Set up a temporary database for each test."""
         self.temp_db = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
         self.temp_db.close()
-        
-        self.original_db_path = os.environ.get("MUSICVERSE_DB_PATH")
-        os.environ["MUSICVERSE_DB_PATH"] = self.temp_db.name
-        
+        self.original_db_path = bind_database(self.temp_db.name)
         init_db()
     
     def tearDown(self):
         """Clean up the temporary database."""
-        if self.original_db_path:
-            os.environ["MUSICVERSE_DB_PATH"] = self.original_db_path
-        else:
-            os.environ.pop("MUSICVERSE_DB_PATH", None)
-        
+        restore_database(self.original_db_path)
         try:
             os.unlink(self.temp_db.name)
         except OSError:

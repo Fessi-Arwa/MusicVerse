@@ -1,0 +1,89 @@
+{
+  "seq": 113,
+  "received_at": "2026-12-07T09:26:30.025115+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "l4Hz3nbWf",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Analyser la structure existante",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter la récupération des artistes dans __init__.py",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Ajouter la section Découverte des artistes dans dashboard.html",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Ajouter CSS pour les cartes d'artistes si nécessaire",
+          "id": "4",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Tester et vérifier",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Analyser la structure existante",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Ajouter la récupération des artistes dans __init__.py",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Ajouter la section Découverte des artistes dans dashboard.html",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Ajouter CSS pour les cartes d'artistes si nécessaire",
+          "id": "4",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Tester et vérifier",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

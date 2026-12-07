@@ -1,0 +1,30 @@
+{
+  "seq": 209,
+  "received_at": "2026-12-07T10:23:47.229668+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "bOZ8X6wnN",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && \"C:/Users/MSI/MusicVerse/.venv/Scripts/python\" -m py_compile musicverse/app/routes_auth.py && echo \"routes_auth.py Syntax OK\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && \"C:/Users/MSI/MusicVerse/.venv/Scripts/python\" -m py_compile musicverse/app/routes_auth.py && echo \"routes_auth.py Syntax OK\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "routes_auth.py Syntax OK",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

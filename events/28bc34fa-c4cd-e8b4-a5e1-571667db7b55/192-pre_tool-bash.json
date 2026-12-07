@@ -1,0 +1,49 @@
+{
+  "seq": 192,
+  "received_at": "2026-12-07T10:22:44.813676+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "rKlTRnOaF",
+    "tool_input": {
+      "command": [
+        "cd \"C:/Users/MSI/MusicVerse/musicverse/app\" && \"C:/Users/MSI/MusicVerse/.venv/Scripts/python\" << 'ENDOFPYTHON'",
+        "# Lire le fichier",
+        "with open('routes_auth.py', 'r', encoding='utf-8') as f:",
+        "    content = f.read()",
+        "",
+        "# Modifier la redirection après login pour les admins",
+        "old_redirect = '''            next_page = _safe_next_url(",
+        "                request.form.get('next') or request.args.get('next')",
+        "            ) or url_for('home')",
+        "            return redirect(next_page)'''",
+        "",
+        "new_redirect = '''            # Redirect admins to catalog management, regular users to home",
+        "            if user.is_admin:",
+        "                next_page = _safe_next_url(",
+        "                    request.form.get('next') or request.args.get('next')",
+        "                ) or url_for('admin_catalog')",
+        "            else:",
+        "                next_page = _safe_next_url(",
+        "                    request.form.get('next') or request.args.get('next')",
+        "                ) or url_for('home')",
+        "            return redirect(next_page)'''",
+        "",
+        "content = content.replace(old_redirect, new_redirect)",
+        "",
+        "# Écrire",
+        "with open('routes_auth.py', 'w', encoding='utf-8') as f:",
+        "    f.write(content)",
+        "",
+        "print('Redirection admin après login modifiée avec succès')",
+        "ENDOFPYTHON",
+        ""
+      ]
+    }
+  }
+}

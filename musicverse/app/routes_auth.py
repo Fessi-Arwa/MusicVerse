@@ -41,7 +41,8 @@ def _safe_next_url(target):
 def login():
     """Login page. POST attempts to authenticate the user."""
     if current_user.is_authenticated:
-        return redirect(url_for('home'))
+        destination = 'admin_catalog' if current_user.is_admin else 'home'
+        return redirect(url_for(destination))
 
     if request.method == 'POST':
         username = request.form.get('username', '').strip()
@@ -67,9 +68,22 @@ def login():
             })
             login_user(flask_user, remember=remember)
             
-            next_page = _safe_next_url(
+            requested_next = _safe_next_url(
                 request.form.get('next') or request.args.get('next')
-            ) or url_for('home')
+            )
+            requested_path = urlsplit(requested_next).path if requested_next else ''
+            if user.is_admin:
+                next_page = (
+                    requested_next
+                    if requested_path.startswith('/admin/')
+                    else url_for('admin_catalog')
+                )
+            else:
+                next_page = (
+                    requested_next
+                    if requested_next and not requested_path.startswith('/admin/')
+                    else url_for('home')
+                )
             return redirect(next_page)
         
         flash('Identifiants incorrects. Veuillez réessayer.', 'error')

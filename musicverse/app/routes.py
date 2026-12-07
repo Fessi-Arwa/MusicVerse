@@ -90,7 +90,7 @@ def library_search():
 def add_song():
     """Create a song from its basic metadata and an optional MP3 file."""
     if request.method != 'POST':
-        return redirect(url_for('library.library'))
+        return redirect(url_for('admin_catalog'))
 
     titre = request.form.get('titre', '').strip()
     artiste = request.form.get('artiste', '').strip()
@@ -109,25 +109,15 @@ def add_song():
     if has_audio and Path(uploaded_file.filename).suffix.lower() != '.mp3':
         errors.append("Le fichier audio doit être au format MP3.")
 
-    add_song_form = {
-        'titre': titre,
-        'artiste': artiste,
-        'album': album or '',
-        'genre': genre,
-    }
     if errors:
-        return render_template(
-            'library.html',
-            songs=get_all_songs_service(),
-            query='',
-            add_song_errors=errors,
-            add_song_form=add_song_form,
-        ), 400
+        for error in errors:
+            flash(error, 'error')
+        return redirect(url_for('admin_catalog', show_add=1))
 
     new_song = None
     saved_audio_path = None
     try:
-        new_song = create_song(titre, artiste, album, genre)
+        new_song = create_song(titre, artiste, album, genre, created_by=current_user.id)
         if has_audio:
             os.makedirs(AUDIO_UPLOAD_DIR, exist_ok=True)
             audio_filename = f"{new_song.id}.mp3"
@@ -136,7 +126,7 @@ def add_song():
             attach_song_audio(new_song.id, audio_filename)
 
         flash(f"Chanson « {new_song.titre} » ajoutée avec succès !", "success")
-        return redirect(url_for('library.library'))
+        return redirect(url_for('admin_catalog'))
     except Exception as error:
         if saved_audio_path and os.path.isfile(saved_audio_path):
             os.remove(saved_audio_path)
@@ -145,13 +135,8 @@ def add_song():
                 delete_song(new_song.id)
             except Exception:
                 pass
-        return render_template(
-            'library.html',
-            songs=get_all_songs_service(),
-            query='',
-            add_song_errors=[f"Erreur lors de l'ajout : {error}"],
-            add_song_form=add_song_form,
-        ), 400
+        flash(f"Erreur lors de l'ajout : {error}", 'error')
+        return redirect(url_for('admin_catalog', show_add=1))
 
 
 @library_bp.route('/edit_song/<int:song_id>', methods=['GET', 'POST'])
@@ -162,7 +147,7 @@ def edit_song(song_id):
     song = get_song_by_id(song_id)
     if song is None:
         flash(f"La chanson avec l'ID {song_id} n'existe pas", "error")
-        return redirect(url_for('library.library'))
+        return redirect(url_for('admin_catalog'))
 
     if request.method == 'POST':
         titre = request.form.get('titre', '').strip()
@@ -174,22 +159,13 @@ def edit_song(song_id):
             flash(f"Chanson {updated_song.titre} modifiee avec succes !", "success")
         except ValueError as error:
             flash(str(error), "error")
+            return redirect(url_for('admin_catalog', edit_song_id=song_id))
         except Exception as error:
             flash(f"Erreur lors de la modification : {error}", "error")
-        return redirect(url_for('library.library'))
+            return redirect(url_for('admin_catalog', edit_song_id=song_id))
+        return redirect(url_for('admin_catalog'))
 
-    return render_template(
-        'library.html',
-        songs=get_all_songs_service(),
-        query='',
-        edit_song_id=song_id,
-        edit_song_form={
-            'titre': song.titre,
-            'artiste': song.artiste,
-            'album': song.album or '',
-            'genre': song.genre,
-        },
-    )
+    return redirect(url_for('admin_catalog', edit_song_id=song_id))
 
 
 @library_bp.route('/delete_song/<int:song_id>', methods=['POST'])

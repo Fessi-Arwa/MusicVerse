@@ -8,6 +8,7 @@ import sys
 import json
 import uuid
 from werkzeug.security import generate_password_hash
+from tests.db_utils import bind_database, restore_database
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -21,10 +22,9 @@ class TestLibraryRoutes(unittest.TestCase):
         cls.temp_db = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
         cls.temp_db.close()
         cls.temp_db_name = cls.temp_db.name
-        
-        # Set environment variable BEFORE importing anything
-        os.environ['MUSICVERSE_DB_PATH'] = cls.temp_db_name
+        cls.original_db_path = bind_database(cls.temp_db_name)
         # Set a fixed secret key for testing
+        cls.original_secret_key = os.environ.get('MUSICVERSE_SECRET_KEY')
         os.environ['MUSICVERSE_SECRET_KEY'] = 'test_secret_key_12345'
         
         # Now import after setting environment
@@ -47,11 +47,11 @@ class TestLibraryRoutes(unittest.TestCase):
             os.unlink(cls.temp_db_name)
         except OSError:
             pass
-        # Clean environment
-        if 'MUSICVERSE_DB_PATH' in os.environ:
-            del os.environ['MUSICVERSE_DB_PATH']
-        if 'MUSICVERSE_SECRET_KEY' in os.environ:
+        restore_database(cls.original_db_path)
+        if cls.original_secret_key is None:
             del os.environ['MUSICVERSE_SECRET_KEY']
+        else:
+            os.environ['MUSICVERSE_SECRET_KEY'] = cls.original_secret_key
     
     def _clean_db(self):
         """Clean all data from the test database."""
@@ -145,10 +145,56 @@ class TestLibraryRoutes(unittest.TestCase):
         response = self.client.get('/library/add_song', follow_redirects=False)
         # Non-admin users get 403 Forbidden
         self.assertEqual(response.status_code, 403)
+
+    def test_admin_catalog_requires_admin(self):
+        """Only admins can open the catalog management interface."""
+        response = self.client.get('/admin/catalog', follow_redirects=False)
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/auth/login', response.location)
+
+        _, username = self._create_user()
+        self._login_user(username)
+        response = self.client.get('/admin/catalog', follow_redirects=False)
+        self.assertEqual(response.status_code, 403)
+
+    def test_admin_catalog_shows_catalogue_and_filters(self):
+        """The admin catalog displays existing tracks and their filter values."""
+        _, username = self._create_admin()
+        self._login_user(username, "admin123")
+
+        from musicverse.core.services import create_song
+        create_song("Admin Catalog Track", "Catalog Artist", "Catalog Album", "Funk")
+
+        response = self.client.get('/admin/catalog')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Gestion du catalogue', response.data)
+        self.assertIn(b'Admin Catalog Track', response.data)
+        self.assertIn(b'Catalog Artist', response.data)
+        self.assertIn(b'Funk', response.data)
+
+    def test_regular_user_cannot_mutate_catalog(self):
+        """All catalog mutation endpoints reject an authenticated non-admin."""
+        _, username = self._create_user()
+        self._login_user(username)
+
+        protected_requests = [
+            ('POST', '/library/add_song'),
+            ('POST', '/library/edit_song/1'),
+            ('POST', '/library/delete_song/1'),
+            ('POST', '/library/upload-audio/1'),
+            ('POST', '/library/upload-cover/1'),
+        ]
+        for method, path in protected_requests:
+            with self.subTest(path=path):
+                response = self.client.open(path, method=method)
+                self.assertEqual(response.status_code, 403)
+
+        from musicverse.core.services import get_all_songs_service
+        self.assertEqual(get_all_songs_service(), [])
     
     def test_add_song_post_success(self):
         """Test POST request to add a song."""
-        _, username = self._create_admin()
+        admin, username = self._create_admin()
         self._login_user(username, "admin123")
         
         response = self.client.post('/library/add_song', data={
@@ -160,6 +206,10 @@ class TestLibraryRoutes(unittest.TestCase):
         
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Test Song', response.data)
+
+        from musicverse.core.services import search_songs
+        created_song = next(song for song in search_songs('Test Song') if song.titre == 'Test Song')
+        self.assertEqual(created_song.created_by, admin.id)
     
     def test_add_song_post_empty(self):
         """Test POST request to add a song with empty data."""
@@ -171,9 +221,16 @@ class TestLibraryRoutes(unittest.TestCase):
             'artiste': '',
             'album': '',
             'genre': ''
-        }, follow_redirects=True)
-        
-        self.assertEqual(response.status_code, 400)
+        }, follow_redirects=False)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('show_add=1', response.location)
+        validation_response = self.client.get(response.location)
+        self.assertEqual(validation_response.status_code, 200)
+        self.assertIn(b'Le titre est obligatoire', validation_response.data)
+
+        from musicverse.core.services import get_all_songs_service
+        self.assertEqual(get_all_songs_service(), [])
     
     def test_edit_song_get(self):
         """Test GET request to edit song page."""
@@ -183,9 +240,13 @@ class TestLibraryRoutes(unittest.TestCase):
         from musicverse.core.services import create_song
         song = create_song("Test Song", "Test Artist", None, "Rock")
         
-        response = self.client.get(f'/library/edit_song/{song.id}', follow_redirects=True)
-        self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Modifier la chanson', response.data)
+        response = self.client.get(f'/library/edit_song/{song.id}', follow_redirects=False)
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(f'/admin/catalog?edit_song_id={song.id}', response.location)
+
+        catalog_response = self.client.get(response.location)
+        self.assertEqual(catalog_response.status_code, 200)
+        self.assertIn(b'Modifier le morceau', catalog_response.data)
     
     def test_edit_song_get_not_found(self):
         """Test GET request to edit non-existent song - should redirect."""

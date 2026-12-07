@@ -7,6 +7,7 @@ import unittest
 import sys
 import uuid
 from werkzeug.security import generate_password_hash
+from tests.db_utils import bind_database, restore_database
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -20,10 +21,9 @@ class TestHomeRoutes(unittest.TestCase):
         cls.temp_db = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
         cls.temp_db.close()
         cls.temp_db_name = cls.temp_db.name
-        
-        # Set environment variable BEFORE importing anything
-        os.environ['MUSICVERSE_DB_PATH'] = cls.temp_db_name
+        cls.original_db_path = bind_database(cls.temp_db_name)
         # Set a fixed secret key for testing
+        cls.original_secret_key = os.environ.get('MUSICVERSE_SECRET_KEY')
         os.environ['MUSICVERSE_SECRET_KEY'] = 'test_secret_key_12345'
         
         # Now import after setting environment
@@ -46,11 +46,11 @@ class TestHomeRoutes(unittest.TestCase):
             os.unlink(cls.temp_db_name)
         except OSError:
             pass
-        # Clean environment
-        if 'MUSICVERSE_DB_PATH' in os.environ:
-            del os.environ['MUSICVERSE_DB_PATH']
-        if 'MUSICVERSE_SECRET_KEY' in os.environ:
+        restore_database(cls.original_db_path)
+        if cls.original_secret_key is None:
             del os.environ['MUSICVERSE_SECRET_KEY']
+        else:
+            os.environ['MUSICVERSE_SECRET_KEY'] = cls.original_secret_key
     
     def _clean_db(self):
         """Clean all data from the test database."""
@@ -114,6 +114,44 @@ class TestHomeRoutes(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         # Home page should show dashboard content
         self.assertIn(b'MusicVerse', response.data)
+
+    def test_home_shows_admin_catalog_additions_to_regular_users(self):
+        """Regular users see admin releases in the latest-release section."""
+        from musicverse.core.repository import create_user
+        from musicverse.core.services import create_song
+
+        admin = create_user(
+            'catalog_admin', 'catalog_admin@example.com',
+            generate_password_hash('password123'), is_admin=True,
+        )
+        user = create_user(
+            'catalog_listener', 'catalog_listener@example.com',
+            generate_password_hash('password123'),
+        )
+        create_song('Admin Release Visible', 'Admin Artist', None, 'Pop', created_by=admin.id)
+        create_song('Listener Private Entry', 'Listener Artist', None, 'Rock', created_by=user.id)
+        self.client.post('/auth/login', data={
+            'username': 'catalog_listener', 'password': 'password123',
+        })
+
+        response = self.client.get('/')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b'Admin Release Visible', response.data)
+        latest_section = response.data.split(b'id="artists-heading"', 1)[0]
+        self.assertNotIn(b'Listener Private Entry', latest_section)
+
+    def test_admin_home_redirects_to_catalog_management(self):
+        """Admins are sent directly to the catalog management interface."""
+        from musicverse.core.repository import create_user
+        admin = create_user(
+            'home_admin', 'home_admin@example.com',
+            generate_password_hash('password123'), is_admin=True,
+        )
+        response = self.client.post('/auth/login', data={
+            'username': admin.username, 'password': 'password123',
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/admin/catalog', response.location)
     
     def test_favorites_page_get_authenticated(self):
         """Test GET request to favorites page (via playlists blueprint)."""

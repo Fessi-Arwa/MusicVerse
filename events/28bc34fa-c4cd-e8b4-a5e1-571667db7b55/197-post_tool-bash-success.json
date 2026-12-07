@@ -1,0 +1,48 @@
+{
+  "seq": 197,
+  "received_at": "2026-12-07T10:23:01.450877+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Oj796VdEI",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse/musicverse/app\" && grep -B 2 \"@admin_required\" routes.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse/musicverse/app\" && grep -B 2 \"@admin_required\" routes.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "@library_bp.route('/add_song', methods=['GET', 'POST'])",
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@library_bp.route('/edit_song/<int:song_id>', methods=['GET', 'POST'])",
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@library_bp.route('/delete_song/<int:song_id>', methods=['POST'])",
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@library_bp.route('/upload-audio/<int:song_id>', methods=['POST'])",
+        "@login_required",
+        "@admin_required",
+        "--",
+        "@library_bp.route('/upload-cover/<int:song_id>', methods=['POST'])",
+        "@login_required",
+        "@admin_required",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

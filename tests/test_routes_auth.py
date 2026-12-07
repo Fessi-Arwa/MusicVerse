@@ -7,6 +7,7 @@ import unittest
 import sys
 import uuid
 from werkzeug.security import generate_password_hash
+from tests.db_utils import bind_database, restore_database
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -20,10 +21,9 @@ class TestAuthRoutes(unittest.TestCase):
         cls.temp_db = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
         cls.temp_db.close()
         cls.temp_db_name = cls.temp_db.name
-        
-        # Set environment variable BEFORE importing anything
-        os.environ['MUSICVERSE_DB_PATH'] = cls.temp_db_name
+        cls.original_db_path = bind_database(cls.temp_db_name)
         # Set a fixed secret key for testing
+        cls.original_secret_key = os.environ.get('MUSICVERSE_SECRET_KEY')
         os.environ['MUSICVERSE_SECRET_KEY'] = 'test_secret_key_12345'
         
         # Now import after setting environment
@@ -46,11 +46,11 @@ class TestAuthRoutes(unittest.TestCase):
             os.unlink(cls.temp_db_name)
         except OSError:
             pass
-        # Clean environment
-        if 'MUSICVERSE_DB_PATH' in os.environ:
-            del os.environ['MUSICVERSE_DB_PATH']
-        if 'MUSICVERSE_SECRET_KEY' in os.environ:
+        restore_database(cls.original_db_path)
+        if cls.original_secret_key is None:
             del os.environ['MUSICVERSE_SECRET_KEY']
+        else:
+            os.environ['MUSICVERSE_SECRET_KEY'] = cls.original_secret_key
     
     def _clean_db(self):
         """Clean all data from the test database."""

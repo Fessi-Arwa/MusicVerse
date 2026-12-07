@@ -1,0 +1,17 @@
+{
+  "seq": 214,
+  "received_at": "2026-12-07T10:24:12.244067+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "iIgUkMYxp",
+    "tool_input": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && git diff --stat"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 138,
+  "received_at": "2026-12-07T09:31:13.440783+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "dqKb6T34j",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Analyser la structure existante",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Ajouter la récupération des artistes dans __init__.py",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Ajouter la section Découverte des artistes dans dashboard.html",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Ajouter CSS pour les cartes d'artistes",
+          "status": "completed",
+          "priority": "medium"
+        },
+        {
+          "id": "5",
+          "content": "Tester et vérifier",
+          "status": "completed",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

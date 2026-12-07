@@ -122,6 +122,7 @@ def create_song(
     artiste: str,
     album: Optional[str] = None,
     genre: str = "",
+    created_by: Optional[int] = None,
 ) -> Song:
     """Create a song with title, artist, optional album, and genre."""
     if not titre or not titre.strip():
@@ -131,7 +132,8 @@ def create_song(
     if not genre or not genre.strip():
         raise ValueError("Le genre musical est obligatoire")
     return repo_create_song(
-        titre.strip(), artiste.strip(), album.strip() if album else None, genre.strip()
+        titre.strip(), artiste.strip(), album.strip() if album else None,
+        genre.strip(), created_by=created_by,
     )
 
 
