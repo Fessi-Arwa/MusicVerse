@@ -1,0 +1,36 @@
+{
+  "seq": 268,
+  "received_at": "2026-12-07T10:04:46.342936+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "uXSh5DH2F",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && pip install Flask-Login 2>&1 | tail -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && pip install Flask-Login 2>&1 | tail -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Requirement already satisfied: colorama in c:\\users\\msi\\appdata\\local\\programs\\python\\python310\\lib\\site-packages (from click>=8.1.3->Flask>=1.0.4->Flask-Login) (0.4.6)\r",
+        "Installing collected packages: Flask-Login\r",
+        "Successfully installed Flask-Login-0.6.3\r",
+        "WARNING: You are using pip version 22.0.4; however, version 26.3 is available.\r",
+        "You should consider upgrading via the 'C:\\Users\\MSI\\AppData\\Local\\Programs\\Python\\Python310\\python.exe -m pip install --upgrade pip' command.\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

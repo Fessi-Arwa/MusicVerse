@@ -1,0 +1,47 @@
+{
+  "seq": 150,
+  "received_at": "2026-12-07T09:28:32.153399+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "JmDOqO6UE",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_repository.TestSongRepository.test_get_all_songs_empty -v 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_repository.TestSongRepository.test_get_all_songs_empty -v 2>&1",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": [
+        "test_get_all_songs_empty (tests.test_repository.TestSongRepository)\r",
+        "Test getting all songs from empty database. ... FAIL\r",
+        "\r",
+        "======================================================================\r",
+        "FAIL: test_get_all_songs_empty (tests.test_repository.TestSongRepository)\r",
+        "Test getting all songs from empty database.\r",
+        "----------------------------------------------------------------------\r",
+        "Traceback (most recent call last):\r",
+        "  File \"C:\\Users\\MSI\\MusicVerse\\tests\\test_repository.py\", line 111, in test_get_all_songs_empty\r",
+        "    self.assertEqual(len(songs), 0)\r",
+        "AssertionError: 56 != 0\r",
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 1 test in 0.029s\r",
+        "\r",
+        "FAILED (failures=1)\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

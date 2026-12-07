@@ -1,0 +1,46 @@
+{
+  "seq": 518,
+  "received_at": "2026-12-07T10:30:56.829489+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Thpk52nTG",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"Test Playlist\\|Original Playlist\\|Updated Playlist\\|Test Song\" tests/test_routes_playlists.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"Test Playlist\\|Original Playlist\\|Updated Playlist\\|Test Song\" tests/test_routes_playlists.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "125:            'name': 'Test Playlist'",
+        "129:        self.assertIn(b'Test Playlist', response.data)",
+        "149:        playlist = create_playlist_service(\"Test Playlist\")",
+        "170:        playlist = create_playlist_service(\"Original Playlist\")",
+        "173:            'name': 'Updated Playlist'",
+        "177:        self.assertIn(b'Updated Playlist', response.data)",
+        "209:        playlist = create_playlist_service(\"Test Playlist\")",
+        "210:        song = create_song(\"Test Song\", \"Test Artist\", None, \"Rock\")",
+        "216:        self.assertIn(b'Test Playlist', response.data)",
+        "217:        self.assertIn(b'Test Song', response.data)",
+        "233:        song = create_song(\"Test Song\", \"Test Artist\", None, \"Rock\")",
+        "234:        playlist = create_playlist_service(\"Test Playlist\")",
+        "241:        self.assertIn(b'Test Song', response.data)",
+        "249:        song = create_song(\"Test Song\", \"Test Artist\", None, \"Rock\")",
+        "250:        playlist = create_playlist_service(\"Test Playlist\")",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

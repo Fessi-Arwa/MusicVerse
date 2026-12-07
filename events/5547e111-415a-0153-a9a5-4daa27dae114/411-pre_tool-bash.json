@@ -1,0 +1,49 @@
+{
+  "seq": 411,
+  "received_at": "2026-12-07T10:22:51.322498+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "SuQvGXapW",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import os, sys, tempfile, uuid",
+        "os.environ['MUSICVERSE_DB_PATH'] = tempfile.mktemp(suffix='.db')",
+        "",
+        "from musicverse.core.database import init_db",
+        "from musicverse.app import create_app",
+        "from musicverse.core.repository import create_user",
+        "",
+        "init_db()",
+        "app = create_app()",
+        "app.config['TESTING'] = True",
+        "app.config['WTF_CSRF_ENABLED'] = False",
+        "",
+        "client = app.test_client()",
+        "",
+        "# Test session persistence",
+        "print('Test 1: Create and login user')",
+        "username = f'testuser_{uuid.uuid4().hex[:8]}'",
+        "create_user(username, f'{username}@example.com', 'password123')",
+        "response1 = client.post('/auth/login', data={'username': username, 'password': 'password123'}, follow_redirects=True)",
+        "print('Login status:', response1.status_code)",
+        "print('Login has session cookie:', 'Set-Cookie' in response1.headers or 'set-cookie' in response1.headers)",
+        "",
+        "print('\\\\nTest 2: Access library')",
+        "response2 = client.get('/library/', follow_redirects=True)",
+        "print('Library status:', response2.status_code)",
+        "print('Has login form:', b'connecter' in response2.data.lower())",
+        "print('Has library:', b'Biblioth' in response2.data)",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

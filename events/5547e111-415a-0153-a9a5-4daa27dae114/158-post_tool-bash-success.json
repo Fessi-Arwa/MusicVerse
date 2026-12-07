@@ -1,0 +1,52 @@
+{
+  "seq": 158,
+  "received_at": "2026-12-07T09:30:16.392975+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "V0jMtYd1V",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_repository.TestSongRepository -v 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_repository.TestSongRepository -v 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "test_create_song (tests.test_repository.TestSongRepository)\r",
+        "Test creating a new song. ... ok\r",
+        "test_create_song_without_creator (tests.test_repository.TestSongRepository)\r",
+        "Test creating a song without a creator. ... ok\r",
+        "test_delete_song (tests.test_repository.TestSongRepository)\r",
+        "Test deleting a song. ... ok\r",
+        "test_get_all_songs (tests.test_repository.TestSongRepository)\r",
+        "Test getting all songs. ... ok\r",
+        "test_get_all_songs_empty (tests.test_repository.TestSongRepository)\r",
+        "Test getting all songs from empty database. ... ok\r",
+        "test_get_song_by_id (tests.test_repository.TestSongRepository)\r",
+        "Test getting a song by ID. ... ok\r",
+        "test_get_song_by_id_not_found (tests.test_repository.TestSongRepository)\r",
+        "Test getting a non-existent song. ... ok\r",
+        "test_update_song (tests.test_repository.TestSongRepository)\r",
+        "Test updating a song. ... ok\r",
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 8 tests in 0.132s\r",
+        "\r",
+        "OK\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

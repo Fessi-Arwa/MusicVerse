@@ -1,0 +1,50 @@
+{
+  "seq": 369,
+  "received_at": "2026-12-07T10:17:45.795385+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XDswNZ1Lw",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "import os, sys, tempfile",
+        "sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))",
+        "",
+        "# Create temp db",
+        "os.environ['MUSICVERSE_DB_PATH'] = tempfile.mktemp(suffix='.db')",
+        "",
+        "from musicverse.core.database import init_db",
+        "from musicverse.app import create_app",
+        "from musicverse.core.repository import create_user",
+        "",
+        "init_db()",
+        "app = create_app()",
+        "app.config['TESTING'] = True",
+        "app.config['WTF_CSRF_ENABLED'] = False",
+        "",
+        "client = app.test_client()",
+        "",
+        "# Create and login user",
+        "create_user('testuser', 'test@example.com', 'password123')",
+        "response = client.post('/auth/login', data={'username': 'testuser', 'password': 'password123'}, follow_redirects=True)",
+        "print('Login status:', response.status_code)",
+        "print('Login data length:', len(response.data))",
+        "",
+        "# Now try home",
+        "response = client.get('/', follow_redirects=True)",
+        "print('Home status:', response.status_code)",
+        "print('Home data length:', len(response.data))",
+        "print('Has dashboard:', b'MusicVerse' in response.data or b'dashboard' in response.data.lower())",
+        "\"",
+        ""
+      ]
+    }
+  }
+}

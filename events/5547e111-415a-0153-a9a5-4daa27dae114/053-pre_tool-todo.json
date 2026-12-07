@@ -1,0 +1,97 @@
+{
+  "seq": 53,
+  "received_at": "2026-12-07T09:14:37.054266+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "vwq8lNs3I",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Créer la structure du dossier tests/",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Créer tests/__init__.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Créer run_tests.py (point d'entrée)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Créer tests/test_database.py (base de données et migrations)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Créer tests/test_models.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Créer tests/test_repository.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "7",
+          "content": "Créer tests/test_services.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "8",
+          "content": "Créer tests/test_routes_auth.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "9",
+          "content": "Créer tests/test_routes_library.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "10",
+          "content": "Créer tests/test_routes_playlists.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "11",
+          "content": "Créer tests/test_cli.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "12",
+          "content": "Vérifier git status",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "13",
+          "content": "Exécuter les tests et rapporter les résultats",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seq": 39,
+  "received_at": "2026-12-07T09:14:17.280376+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "JqFRYRoPp",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la data/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la data/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 16",
+        "drwxr-xr-x 1 MSI 197609    0 Dec  7 10:08 .",
+        "drwxr-xr-x 1 MSI 197609    0 Dec  7 10:08 ..",
+        "-rw-r--r-- 1 MSI 197609 1749 Dec  7 10:08 README.md",
+        "-rw-r--r-- 1 MSI 197609 1525 Dec  7 10:08 seed_songs.json",
+        "-rw-r--r-- 1 MSI 197609 1119 Dec  7 10:08 seed_songs.sql",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

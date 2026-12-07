@@ -1,0 +1,45 @@
+{
+  "seq": 184,
+  "received_at": "2026-12-07T09:32:28.000367+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "as1gertJb",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la tests/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la tests/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 93",
+        "drwxr-xr-x 1 MSI 197609     0 Dec  7 10:32 .",
+        "drwxr-xr-x 1 MSI 197609     0 Dec  7 10:31 ..",
+        "-rw-r--r-- 1 MSI 197609    33 Dec  7 10:15 __init__.py",
+        "drwxr-xr-x 1 MSI 197609     0 Dec  7 10:30 __pycache__",
+        "-rw-r--r-- 1 MSI 197609  6622 Dec  7 10:32 test_cli.py",
+        "-rw-r--r-- 1 MSI 197609  7095 Dec  7 10:15 test_database.py",
+        "-rw-r--r-- 1 MSI 197609  6064 Dec  7 10:15 test_models.py",
+        "-rw-r--r-- 1 MSI 197609 13054 Dec  7 10:28 test_repository.py",
+        "-rw-r--r-- 1 MSI 197609  6896 Dec  7 10:31 test_routes_auth.py",
+        "-rw-r--r-- 1 MSI 197609  5855 Dec  7 10:32 test_routes_home.py",
+        "-rw-r--r-- 1 MSI 197609  7021 Dec  7 10:31 test_routes_library.py",
+        "-rw-r--r-- 1 MSI 197609  7800 Dec  7 10:32 test_routes_playlists.py",
+        "-rw-r--r-- 1 MSI 197609  6825 Dec  7 10:31 test_services.py",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

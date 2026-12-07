@@ -1,0 +1,50 @@
+{
+  "seq": 548,
+  "received_at": "2026-12-07T10:31:53.610187+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "tvGBWZ8kc",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "limit": 15,
+      "offset": 185
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    def test_delete_playlist(self):",
+        "        \"\"\"Test deleting a playlist.\"\"\"",
+        "        _, username = self._create_user()",
+        "        self._login_user(username)",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service",
+        "        playlist = create_playlist_service(\"Delete Me\")",
+        "        ",
+        "        response = self.client.post(f'/playlists/{playlist.id}/delete')",
+        "        ",
+        "        self.assertEqual(response.status_code, 200)",
+        "        # Check that the playlist was deleted",
+        "        data = json.loads(response.data)",
+        "        self.assertTrue(data['success'])",
+        "    ",
+        ""
+      ],
+      "file_size_bytes": 10825,
+      "lines_read": 15,
+      "next_offset": 200,
+      "offset": 185,
+      "path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "returned_bytes": 562,
+      "total_lines": 272,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

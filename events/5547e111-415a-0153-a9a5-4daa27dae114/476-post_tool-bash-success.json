@@ -1,0 +1,37 @@
+{
+  "seq": 476,
+  "received_at": "2026-12-07T10:29:29.825394+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "KEBHSRPBX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && find . -name \"*.py\" -path \"*/routes/*\" -o -name \"*.py\" | grep -E \"route|library\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && find . -name \"*.py\" -path \"*/routes/*\" -o -name \"*.py\" | grep -E \"route|library\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "./musicverse/app/routes.py",
+        "./musicverse/app/routes_auth.py",
+        "./tests/test_routes_auth.py",
+        "./tests/test_routes_home.py",
+        "./tests/test_routes_library.py",
+        "./tests/test_routes_playlists.py",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

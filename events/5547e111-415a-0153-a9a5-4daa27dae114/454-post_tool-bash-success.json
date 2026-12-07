@@ -1,0 +1,46 @@
+{
+  "seq": 454,
+  "received_at": "2026-12-07T10:28:09.987748+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YeQElOR9B",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest tests.test_routes_auth tests.test_routes_home tests.test_routes_library tests.test_routes_playlists -v 2>&1 | grep -E \"^FAIL|^ERROR\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest tests.test_routes_auth tests.test_routes_home tests.test_routes_library tests.test_routes_playlists -v 2>&1 | grep -E \"^FAIL|^ERROR\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "ERROR: test_add_song_post_empty (tests.test_routes_library.TestLibraryRoutes)",
+        "ERROR: test_add_song_post_success (tests.test_routes_library.TestLibraryRoutes)",
+        "ERROR: test_delete_song (tests.test_routes_library.TestLibraryRoutes)",
+        "ERROR: test_delete_song_not_found (tests.test_routes_library.TestLibraryRoutes)",
+        "ERROR: test_edit_song_get (tests.test_routes_library.TestLibraryRoutes)",
+        "ERROR: test_edit_song_get_not_found (tests.test_routes_library.TestLibraryRoutes)",
+        "ERROR: test_edit_song_post_success (tests.test_routes_library.TestLibraryRoutes)",
+        "ERROR: test_add_song_to_playlist (tests.test_routes_playlists.TestPlaylistRoutes)",
+        "ERROR: test_edit_playlist_get (tests.test_routes_playlists.TestPlaylistRoutes)",
+        "ERROR: test_remove_song_from_playlist (tests.test_routes_playlists.TestPlaylistRoutes)",
+        "ERROR: test_view_playlist (tests.test_routes_playlists.TestPlaylistRoutes)",
+        "FAIL: test_add_song_get_authenticated_non_admin (tests.test_routes_library.TestLibraryRoutes)",
+        "FAIL: test_delete_playlist_not_found (tests.test_routes_playlists.TestPlaylistRoutes)",
+        "FAIL: test_edit_playlist_get_not_found (tests.test_routes_playlists.TestPlaylistRoutes)",
+        "FAILED (failures=3, errors=11)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

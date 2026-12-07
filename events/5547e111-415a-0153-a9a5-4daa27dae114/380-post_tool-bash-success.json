@@ -1,0 +1,51 @@
+{
+  "seq": 380,
+  "received_at": "2026-12-07T10:18:28.651218+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "lzxbkO5Gv",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && grep -A2 \"@playlists_bp.route\" musicverse/app/routes.py | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -A2 \"@playlists_bp.route\" musicverse/app/routes.py | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "@playlists_bp.route('/')",
+        "@login_required",
+        "def list_playlists():",
+        "--",
+        "@playlists_bp.route('/favorites')",
+        "@login_required",
+        "def view_favorites_playlist():",
+        "--",
+        "@playlists_bp.route('/create', methods=['POST'])",
+        "@login_required",
+        "def create_playlist():",
+        "--",
+        "@playlists_bp.route('/<int:playlist_id>/add-song', methods=['POST'])",
+        "@login_required",
+        "def add_song_to_playlist(playlist_id):",
+        "--",
+        "@playlists_bp.route('/<int:playlist_id>/remove-song/<int:song_id>', methods=['POST'])",
+        "@login_required",
+        "def remove_playlist_song(playlist_id, song_id):",
+        "--",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "seq": 136,
+  "received_at": "2026-12-07T09:27:26.796882+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "iRnBUO7Nc",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_database -v 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_database -v 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "test_row_factory (tests.test_database.TestDatabaseConnection)\r",
+        "Test that row factory returns dict-like objects. ... ok\r",
+        "test_foreign_keys_enabled (tests.test_database.TestDatabaseSchema)\r",
+        "Test that foreign keys are enabled on connections. ... ok\r",
+        "test_migrations_table_schema (tests.test_database.TestDatabaseSchema)\r",
+        "Test that the app_migrations table has all required columns. ... ok\r",
+        "test_playlist_songs_table_schema (tests.test_database.TestDatabaseSchema)\r",
+        "Test that the playlist_songs table has all required columns. ... ok\r",
+        "test_playlists_table_schema (tests.test_database.TestDatabaseSchema)\r",
+        "Test that the playlists table has all required columns. ... ok\r",
+        "test_songs_table_schema (tests.test_database.TestDatabaseSchema)\r",
+        "Test that the songs table has all required columns. ... ok\r",
+        "test_tables_exist (tests.test_database.TestDatabaseSchema)\r",
+        "Test that all required tables are created. ... ok\r",
+        "test_user_favorites_table_schema (tests.test_database.TestDatabaseSchema)\r",
+        "Test that the user_favorites table has all required columns. ... ok\r",
+        "test_users_table_schema (tests.test_database.TestDatabaseSchema)\r",
+        "Test that the users table has all required columns. ... ok\r",
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 9 tests in 0.037s\r",
+        "\r",
+        "OK\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

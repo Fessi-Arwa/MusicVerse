@@ -1,0 +1,51 @@
+{
+  "seq": 164,
+  "received_at": "2026-12-07T09:30:58.209455+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "M6M83f2B4",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python run_tests.py 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python run_tests.py 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "    self.admin = create_user(\r",
+        "  File \"C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\repository.py\", line 385, in create_user\r",
+        "    cursor.execute(\r",
+        "sqlite3.IntegrityError: UNIQUE constraint failed: users.email\r",
+        "\r",
+        "======================================================================\r",
+        "ERROR: test_view_playlist_requires_login (test_routes_playlists.TestViewPlaylistRoute)\r",
+        "Test that view playlist requires login.\r",
+        "----------------------------------------------------------------------\r",
+        "Traceback (most recent call last):\r",
+        "  File \"C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py\", line 38, in setUp\r",
+        "    self.admin = create_user(\r",
+        "  File \"C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\repository.py\", line 385, in create_user\r",
+        "    cursor.execute(\r",
+        "sqlite3.IntegrityError: UNIQUE constraint failed: users.email\r",
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 92 tests in 5.740s\r",
+        "\r",
+        "FAILED (errors=48)\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

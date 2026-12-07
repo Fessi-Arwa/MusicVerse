@@ -1,0 +1,51 @@
+{
+  "seq": 200,
+  "received_at": "2026-12-07T09:33:36.429177+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VQ1AqhiZv",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"def \" musicverse/core/repository.py | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"def \" musicverse/core/repository.py | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "11:def get_all_songs() -> List[Song]:",
+        "33:def get_song_by_id(song_id: int) -> Optional[Song]:",
+        "54:def search_songs(query: str, limit: Optional[int] = None) -> List[Song]:",
+        "83:def get_favorite_songs() -> List[Song]:",
+        "105:def toggle_favorite(song_id: int) -> bool:",
+        "123:def create_playlist(name: str) -> Playlist:",
+        "133:def get_all_playlists() -> List[Playlist]:",
+        "145:def get_playlist_by_id(playlist_id: int) -> Optional[Playlist]:",
+        "156:def get_playlist_songs(playlist_id: int) -> List[Song]:",
+        "183:def add_song_to_playlist(playlist_id: int, song_id: int, position: int = 0) -> None:",
+        "207:def remove_song_from_playlist(playlist_id: int, song_id: int) -> None:",
+        "218:def delete_playlist(playlist_id: int) -> None:",
+        "226:def update_playlist(playlist_id: int, new_name: str) -> Optional[Playlist]:",
+        "243:def set_song_audio_file(song_id: int, audio_file: str) -> None:",
+        "253:def set_song_cover_file(song_id: int, cover_file: str) -> None:",
+        "263:def create_song(",
+        "314:def update_song(song_id: int, titre: str, artiste: str, album: Optional[str], genre: str) -> Optional[Song]:",
+        "346:def delete_song(song_id: int) -> bool:",
+        "366:def create_user(",
+        "405:def get_user_by_id(user_id: int) -> Optional[User]:",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "seq": 571,
+  "received_at": "2026-12-07T10:33:12.899358+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "7FSYI7In3",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Créer une suite complète de tests automatisés pour MusicVerse",
+          "status": "completed",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

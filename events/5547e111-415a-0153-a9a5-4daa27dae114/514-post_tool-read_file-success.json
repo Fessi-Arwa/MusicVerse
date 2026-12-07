@@ -1,0 +1,60 @@
+{
+  "seq": 514,
+  "received_at": "2026-12-07T10:30:51.605697+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "ZW3918GFh",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "limit": 25,
+      "offset": 145
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "        self._login_user(username)",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service",
+        "        playlist = create_playlist_service(\"Test Playlist\")",
+        "        ",
+        "        response = self.client.get(f'/playlists/{playlist.id}/edit', follow_redirects=True)",
+        "        self.assertEqual(response.status_code, 200)",
+        "        self.assertIn(b'Modifier la playlist', response.data)",
+        "    ",
+        "    def test_edit_playlist_get_not_found(self):",
+        "        \"\"\"Test GET request to edit non-existent playlist - should redirect.\"\"\"",
+        "        _, username = self._create_user()",
+        "        self._login_user(username)",
+        "        ",
+        "        response = self.client.get('/playlists/999/edit', follow_redirects=False)",
+        "        # Should redirect to playlists list with flash message",
+        "        self.assertEqual(response.status_code, 302)",
+        "    ",
+        "    def test_edit_playlist_post_success(self):",
+        "        \"\"\"Test POST request to edit a playlist.\"\"\"",
+        "        _, username = self._create_user()",
+        "        self._login_user(username)",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service",
+        "        playlist = create_playlist_service(\"Original Playlist\")",
+        ""
+      ],
+      "file_size_bytes": 10216,
+      "lines_read": 25,
+      "next_offset": 170,
+      "offset": 145,
+      "path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "returned_bytes": 1127,
+      "total_lines": 259,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

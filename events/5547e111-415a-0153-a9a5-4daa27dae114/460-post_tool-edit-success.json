@@ -1,0 +1,59 @@
+{
+  "seq": 460,
+  "received_at": "2026-12-07T10:28:31.150288+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "thS3RKj2i",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_library.py",
+      "new_string": [
+        "    def _create_admin(self, username=None, password=\"admin123\"):",
+        "        \"\"\"Helper to create a test admin user with unique username.\"\"\"",
+        "        if username is None:",
+        "            username = f\"adminuser_{uuid.uuid4().hex[:8]}\"",
+        "        else:",
+        "            username = f\"{username}_{uuid.uuid4().hex[:8]}\"",
+        "        from musicverse.core.repository import create_user",
+        "        from musicverse.core.database import get_db_connection",
+        "        password_hash = generate_password_hash(password)",
+        "        user = create_user(username, f\"{username}@example.com\", password_hash)",
+        "        # Update user to be admin",
+        "        conn = get_db_connection()",
+        "        conn.execute(\"UPDATE users SET is_admin = 1 WHERE username = ?\", (username,))",
+        "        conn.commit()",
+        "        return user, username"
+      ],
+      "old_string": [
+        "    def _create_admin(self, username=None, password=\"admin123\"):",
+        "        \"\"\"Helper to create a test admin user with unique username.\"\"\"",
+        "        if username is None:",
+        "            username = f\"adminuser_{uuid.uuid4().hex[:8]}\"",
+        "        else:",
+        "            username = f\"{username}_{uuid.uuid4().hex[:8]}\"",
+        "        from musicverse.core.repository import create_user",
+        "        from musicverse.core.database import get_db",
+        "        password_hash = generate_password_hash(password)",
+        "        user = create_user(username, f\"{username}@example.com\", password_hash)",
+        "        # Update user to be admin",
+        "        db = get_db()",
+        "        db.execute(\"UPDATE users SET is_admin = 1 WHERE username = ?\", (username,))",
+        "        db.commit()",
+        "        return user, username"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_library.py",
+      "lines_changed": 15,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

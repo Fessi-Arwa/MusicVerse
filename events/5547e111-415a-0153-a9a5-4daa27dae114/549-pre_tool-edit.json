@@ -1,0 +1,45 @@
+{
+  "seq": 549,
+  "received_at": "2026-12-07T10:31:56.305256+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "dAZrp2sVf",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_home.py",
+      "old_string": [
+        "    def test_playlist_detail_authenticated(self):",
+        "        \"\"\"Test viewing playlist details.\"\"\"",
+        "        self._create_and_login_user()",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service",
+        "        playlist = create_playlist_service(\"Test Playlist\")",
+        "        ",
+        "        response = self.client.get(f'/playlists/{playlist.id}', follow_redirects=True)",
+        "        ",
+        "        self.assertEqual(response.status_code, 200)",
+        "        self.assertIn(b'Test Playlist', response.data)"
+      ],
+      "new_string": [
+        "    def test_playlist_detail_authenticated(self):",
+        "        \"\"\"Test viewing playlist details.\"\"\"",
+        "        self._create_and_login_user()",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service",
+        "        import uuid",
+        "        playlist_name = f\"playlist_{uuid.uuid4().hex[:8]}\"",
+        "        playlist = create_playlist_service(playlist_name)",
+        "        ",
+        "        response = self.client.get(f'/playlists/{playlist.id}', follow_redirects=True)",
+        "        ",
+        "        self.assertEqual(response.status_code, 200)",
+        "        self.assertIn(playlist_name.encode(), response.data)"
+      ]
+    }
+  }
+}

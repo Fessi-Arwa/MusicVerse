@@ -1,0 +1,36 @@
+{
+  "seq": 452,
+  "received_at": "2026-12-07T10:27:56.754107+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "oV6CDCKyF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest tests.test_routes_auth tests.test_routes_home tests.test_routes_library tests.test_routes_playlists -v 2>&1 | tail -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest tests.test_routes_auth tests.test_routes_home tests.test_routes_library tests.test_routes_playlists -v 2>&1 | tail -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 42 tests in 7.657s\r",
+        "\r",
+        "FAILED (failures=3, errors=11)\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

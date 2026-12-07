@@ -1,0 +1,51 @@
+{
+  "seq": 428,
+  "received_at": "2026-12-07T10:24:48.943056+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eOMG7yRsk",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from werkzeug.security import generate_password_hash, check_password_hash",
+        "password = 'password123'",
+        "hash = generate_password_hash(password)",
+        "print('Hash:', hash)",
+        "print('Check:', check_password_hash(hash, password))",
+        "\"",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from werkzeug.security import generate_password_hash, check_password_hash",
+        "password = 'password123'",
+        "hash = generate_password_hash(password)",
+        "print('Hash:', hash)",
+        "print('Check:', check_password_hash(hash, password))",
+        "\"",
+        ""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Hash: scrypt:32768:8:1$Fwd0jRXnvNsRGiTG$c551373d3af802955abbd5fd50c22e3bf1d188402bc7c8b2a85ca3e11777ed4a3e34d775f741c5165e0444be6daf75a95b50b2c0a038a617c3b51280d01552f5\r",
+        "Check: True\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

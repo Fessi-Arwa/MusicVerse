@@ -1,0 +1,41 @@
+{
+  "seq": 570,
+  "received_at": "2026-12-07T10:32:39.569989+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "B2yqJl7MC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la events/ 2>&1 | head -10"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la events/ 2>&1 | head -10",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 1820",
+        "drwxr-xr-x 1 MSI 197609 0 Dec  7 10:27 .",
+        "drwxr-xr-x 1 MSI 197609 0 Dec  7 11:32 ..",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 20:03 0dc4a1de-1bf8-cfd7-72ce-8b6d0239c53d",
+        "drwxr-xr-x 1 MSI 197609 0 Dec  7 10:06 24bfb1bd-2e8b-6106-af77-bdb5ff94b4ac",
+        "drwxr-xr-x 1 MSI 197609 0 Dec  7 10:27 28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:29 51626f30-6cdd-70e5-dbdf-e09b4047f7d9",
+        "drwxr-xr-x 1 MSI 197609 0 Dec  7 11:32 5547e111-415a-0153-a9a5-4daa27dae114",
+        "drwxr-xr-x 1 MSI 197609 0 Dec  7 10:06 5aef2725-9e33-a0d1-ef08-3115a5cff9b8",
+        "drwxr-xr-x 1 MSI 197609 0 Nov 29 19:29 91298c70-6e1e-70f3-610d-2bdfe058af0e",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

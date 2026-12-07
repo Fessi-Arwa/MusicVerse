@@ -1,0 +1,33 @@
+{
+  "seq": 558,
+  "received_at": "2026-12-07T10:32:18.242209+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Nzu29aLNr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la musicverse*.db 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la musicverse*.db 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "-rw-r--r-- 1 MSI 197609 81920 Dec  7 11:32 musicverse.db",
+        "-rw-r--r-- 1 MSI 197609 57344 Dec  7 10:06 musicverse_test.db",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

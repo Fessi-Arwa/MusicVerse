@@ -93,11 +93,23 @@ Ces étapes permettent de vérifier le fonctionnement depuis l’interface et la
 6. Lancer les commandes de recherche, de création de playlist et de suggestions ; vérifier que la sortie est un JSON valide.
 7. Vérifier que le hook enregistre les événements dans `events/` et que le dossier reste suivi par Git.
 
-## 8. Limites et améliorations possibles
+## 8. Tests automatisés
+
+Le projet dispose d’une suite de 88 tests automatisés couvrant la base de données, les modèles, le repository, les services, l’authentification, les routes principales, la bibliothèque et les playlists. Les tests sont situés dans le dossier `tests/` et peuvent être exécutés via le script `run_tests.py`.
+
+Pour les lancer :
+```bash
+python run_tests.py
+python -m unittest discover tests -v
+```
+
+Les tests utilisent une base SQLite temporaire et isolée pour chaque classe, garantissant que la base de données réelle, les fichiers audio (`musicverse_audio/`) et le dossier `events/` ne sont pas modifiés. Parmi les comportements validés : l’accès refusé aux non-administrateurs pour les actions réservées, la redirection vers la bibliothèque si un morceau à modifier n’existe pas, et le retour d’une erreur si une playlist à supprimer n’existe pas.
+
+## 9. Limites et améliorations possibles
 
 MusicVerse lit les fichiers audio présents sur l’ordinateur de l’utilisateur. L’application ne se connecte pas à Spotify, Deezer ni à un autre service de streaming. Les suggestions reposent sur l’artiste, l’album et le genre. Il n’y a pas de statistiques d’écoute ni de recommandations par humeur.
 
-Parmi les améliorations possibles : ajouter des tests automatisés, importer les métadonnées depuis les fichiers audio, faciliter les sauvegardes des MP3, exporter les playlists et améliorer la gestion des erreurs et des fichiers manquants.
+Parmi les améliorations possibles : importer les métadonnées depuis les fichiers audio, faciliter les sauvegardes des MP3, exporter les playlists et améliorer la gestion des erreurs et des fichiers manquants.
 
 ## 9. Retour d’expérience sur Mistral Vibe
 

@@ -1,0 +1,40 @@
+{
+  "seq": 342,
+  "received_at": "2026-12-07T10:14:02.024834+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "chkNiPzsj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && grep -r \"about\\|help\\|favorites.*route\\|play.*route\\|playlist.*route\" musicverse/app/ --include=\"*.py\" | grep -i \"route\\|def \" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -r \"about\\|help\\|favorites.*route\\|play.*route\\|playlist.*route\" musicverse/app/ --include=\"*.py\" | grep -i \"route\\|def \" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "musicverse/app/routes.py:@playlists_bp.route('/')",
+        "musicverse/app/routes.py:@playlists_bp.route('/favorites')",
+        "musicverse/app/routes.py:@playlists_bp.route('/create', methods=['POST'])",
+        "musicverse/app/routes.py:@playlists_bp.route('/<int:playlist_id>/add-song', methods=['POST'])",
+        "musicverse/app/routes.py:@playlists_bp.route('/<int:playlist_id>/remove-song/<int:song_id>', methods=['POST'])",
+        "musicverse/app/routes.py:@playlists_bp.route('/<int:playlist_id>')",
+        "musicverse/app/routes.py:@playlists_bp.route('/<int:playlist_id>/delete', methods=['POST'])",
+        "musicverse/app/routes.py:def delete_playlist_route(playlist_id):",
+        "musicverse/app/routes.py:@playlists_bp.route('/<int:playlist_id>/edit', methods=['GET', 'POST'])",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

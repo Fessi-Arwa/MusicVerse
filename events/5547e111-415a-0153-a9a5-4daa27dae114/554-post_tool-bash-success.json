@@ -1,0 +1,51 @@
+{
+  "seq": 554,
+  "received_at": "2026-12-07T10:32:07.688007+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "TEah0usD3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest discover tests -v 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest discover tests -v 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Test creating a song through service layer. ... ok\r",
+        "test_create_song_validation (test_services.TestServices)\r",
+        "Test song creation validation. ... ok\r",
+        "test_delete_song (test_services.TestServices)\r",
+        "Test deleting a song through service layer. ... ok\r",
+        "test_delete_song_not_found (test_services.TestServices)\r",
+        "Test deleting a non-existent song. ... ok\r",
+        "test_get_all_songs_service (test_services.TestServices)\r",
+        "Test getting all songs through service layer. ... ok\r",
+        "test_get_favorites (test_services.TestServices)\r",
+        "Test getting favorite songs through service layer. ... ok\r",
+        "test_search_songs (test_services.TestServices)\r",
+        "Test searching songs through service layer. ... ok\r",
+        "test_update_song (test_services.TestServices)\r",
+        "Test updating a song through service layer. ... ok\r",
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 88 tests in 6.047s\r",
+        "\r",
+        "OK\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

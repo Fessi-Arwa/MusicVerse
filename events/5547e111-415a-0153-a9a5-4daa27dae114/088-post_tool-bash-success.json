@@ -1,0 +1,58 @@
+{
+  "seq": 88,
+  "received_at": "2026-12-07T09:18:29.727760+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BuER9ubv2",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_models -v 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_models -v 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "test_playlist_creation (tests.test_models.TestPlaylistModel)\r",
+        "Test creating a Playlist. ... ok\r",
+        "test_playlist_equality (tests.test_models.TestPlaylistModel)\r",
+        "Test Playlist equality comparison. ... ok\r",
+        "test_playlist_song_creation (tests.test_models.TestPlaylistSongModel)\r",
+        "Test creating a PlaylistSong. ... ok\r",
+        "test_playlist_song_creation_default_position (tests.test_models.TestPlaylistSongModel)\r",
+        "Test creating a PlaylistSong with default position. ... ok\r",
+        "test_song_creation (tests.test_models.TestSongModel)\r",
+        "Test creating a Song with all fields. ... ok\r",
+        "test_song_creation_minimal (tests.test_models.TestSongModel)\r",
+        "Test creating a Song with minimal fields (defaults). ... ok\r",
+        "test_song_equality (tests.test_models.TestSongModel)\r",
+        "Test Song equality comparison. ... ok\r",
+        "test_user_favorite_creation (tests.test_models.TestUserFavoriteModel)\r",
+        "Test creating a UserFavorite. ... ok\r",
+        "test_user_favorite_creation_default (tests.test_models.TestUserFavoriteModel)\r",
+        "Test creating a UserFavorite with default created_at. ... ok\r",
+        "test_user_creation (tests.test_models.TestUserModel)\r",
+        "Test creating a User with all fields. ... ok\r",
+        "test_user_creation_minimal (tests.test_models.TestUserModel)\r",
+        "Test creating a User with minimal fields (defaults). ... ok\r",
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 11 tests in 0.000s\r",
+        "\r",
+        "OK\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seq": 483,
+  "received_at": "2026-12-07T10:29:43.851019+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Nk9wAY4dd",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_library.py",
+      "old_string": [
+        "    def test_edit_song_get_not_found(self):",
+        "        \"\"\"Test GET request to edit non-existent song - should redirect.\"\"\"",
+        "        _, username = self._create_user(is_admin=True)",
+        "        self._login_user(username)",
+        "        ",
+        "        response = self.client.get('/library/edit_song/999', follow_redirects=True)",
+        "        # Should redirect to library with flash message",
+        "        self.assertEqual(response.status_code, 302)"
+      ],
+      "new_string": [
+        "    def test_edit_song_get_not_found(self):",
+        "        \"\"\"Test GET request to edit non-existent song - should redirect.\"\"\"",
+        "        _, username = self._create_user(is_admin=True)",
+        "        self._login_user(username)",
+        "        ",
+        "        response = self.client.get('/library/edit_song/999', follow_redirects=False)",
+        "        # Should redirect to library with flash message",
+        "        self.assertEqual(response.status_code, 302)"
+      ]
+    }
+  }
+}

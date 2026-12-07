@@ -1,0 +1,41 @@
+{
+  "seq": 572,
+  "received_at": "2026-12-07T10:33:13.165674+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "7FSYI7In3",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Créer une suite complète de tests automatisés pour MusicVerse",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 1 todos",
+      "todos": [
+        {
+          "content": "Créer une suite complète de tests automatisés pour MusicVerse",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        }
+      ],
+      "total_count": 1,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

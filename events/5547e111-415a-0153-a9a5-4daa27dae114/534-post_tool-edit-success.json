@@ -1,0 +1,61 @@
+{
+  "seq": 534,
+  "received_at": "2026-12-07T10:31:16.168790+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "g7LqVLgHD",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "new_string": [
+        "    def test_view_playlist(self):",
+        "        \"\"\"Test viewing a playlist.\"\"\"",
+        "        _, username = self._create_user()",
+        "        self._login_user(username)",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service, create_song, add_song_to_playlist_service",
+        "        playlist_name = self._unique_name('playlist')",
+        "        song_title = self._unique_name('song')",
+        "        playlist = create_playlist_service(playlist_name)",
+        "        song = create_song(song_title, \"Test Artist\", None, \"Rock\")",
+        "        add_song_to_playlist_service(playlist.id, song.id)",
+        "        ",
+        "        response = self.client.get(f'/playlists/{playlist.id}', follow_redirects=True)",
+        "        ",
+        "        self.assertEqual(response.status_code, 200)",
+        "        self.assertIn(playlist_name.encode(), response.data)",
+        "        self.assertIn(song_title.encode(), response.data)"
+      ],
+      "old_string": [
+        "    def test_view_playlist(self):",
+        "        \"\"\"Test viewing a playlist.\"\"\"",
+        "        _, username = self._create_user()",
+        "        self._login_user(username)",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service, create_song, add_song_to_playlist_service",
+        "        playlist = create_playlist_service(\"Test Playlist\")",
+        "        song = create_song(\"Test Song\", \"Test Artist\", None, \"Rock\")",
+        "        add_song_to_playlist_service(playlist.id, song.id)",
+        "        ",
+        "        response = self.client.get(f'/playlists/{playlist.id}', follow_redirects=True)",
+        "        ",
+        "        self.assertEqual(response.status_code, 200)",
+        "        self.assertIn(b'Test Playlist', response.data)",
+        "        self.assertIn(b'Test Song', response.data)"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

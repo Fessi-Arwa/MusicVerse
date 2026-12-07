@@ -1,0 +1,18 @@
+{
+  "seq": 149,
+  "received_at": "2026-12-07T09:28:29.392117+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "JmDOqO6UE",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd /c/Users/MSI/MusicVerse && .venv/Scripts/python -m unittest tests.test_repository.TestSongRepository.test_get_all_songs_empty -v 2>&1"
+    }
+  }
+}

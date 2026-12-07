@@ -1,0 +1,50 @@
+{
+  "seq": 506,
+  "received_at": "2026-12-07T10:30:32.778782+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "yGv4al7Ga",
+    "tool_input": {
+      "file_path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "limit": 15,
+      "offset": 193
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "        \"\"\"Test deleting a non-existent playlist.\"\"\"",
+        "        _, username = self._create_user()",
+        "        self._login_user(username)",
+        "        ",
+        "        response = self.client.post('/playlists/999/delete', follow_redirects=True)",
+        "        self.assertEqual(response.status_code, 404)",
+        "    ",
+        "    def test_view_playlist(self):",
+        "        \"\"\"Test viewing a playlist.\"\"\"",
+        "        _, username = self._create_user()",
+        "        self._login_user(username)",
+        "        ",
+        "        from musicverse.core.services import create_playlist_service, create_song, add_song_to_playlist_service",
+        "        playlist = create_playlist_service(\"Test Playlist\")",
+        "        song = create_song(\"Test Song\", \"Test Artist\", None, \"Rock\")",
+        ""
+      ],
+      "file_size_bytes": 10035,
+      "lines_read": 15,
+      "next_offset": 208,
+      "offset": 193,
+      "path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_routes_playlists.py",
+      "returned_bytes": 680,
+      "total_lines": 257,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

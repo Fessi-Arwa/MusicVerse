@@ -1,0 +1,56 @@
+{
+  "seq": 366,
+  "received_at": "2026-12-07T10:17:35.143323+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "5547e111-415a-0153-a9a5-4daa27dae114",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\5547e111-415a-0153-a9a5-4daa27dae114",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LjbOUFXCs",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest tests.test_routes_auth -v 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && python -m unittest tests.test_routes_auth -v 2>&1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "test_login_page_get (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test GET request to login page. ... ok\r",
+        "test_login_page_post_empty (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test POST request to login with empty credentials. ... ok\r",
+        "test_login_page_post_invalid (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test POST request to login with invalid credentials. ... ok\r",
+        "test_login_page_post_success (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test POST request to login with valid credentials. ... ok\r",
+        "test_logout_route (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test logout route. ... ok\r",
+        "test_register_page_get (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test GET request to register page. ... ok\r",
+        "test_register_page_post_empty (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test POST request to register with empty data. ... ok\r",
+        "test_register_page_post_existing_username (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test POST request to register with existing username. ... ok\r",
+        "test_register_page_post_password_mismatch (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test POST request to register with mismatched passwords. ... ok\r",
+        "test_register_page_post_success (tests.test_routes_auth.TestAuthRoutes)\r",
+        "Test POST request to register with valid data. ... ok\r",
+        "\r",
+        "----------------------------------------------------------------------\r",
+        "Ran 10 tests in 0.767s\r",
+        "\r",
+        "OK\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
