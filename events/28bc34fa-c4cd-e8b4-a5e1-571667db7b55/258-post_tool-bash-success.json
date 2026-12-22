@@ -1,0 +1,50 @@
+{
+  "seq": 258,
+  "received_at": "2026-12-07T13:08:32.923855+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9neUjOMdI",
+    "tool_input": {
+      "command": "pwd && ls -la"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "pwd && ls -la",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/c/Users/MSI/MusicVerse",
+        "total 486",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:43 .",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  6 17:06 ..",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 30 09:48 .dist",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:59 .git",
+        "-rw-r--r-- 1 MSI 197121    77 Dec  6 23:11 .gitignore",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 29 20:57 .venv",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 21 20:28 .vibe",
+        "-rw-r--r-- 1 MSI 197121  1177 Nov 21 20:28 AGENTS.md",
+        "-rw-r--r-- 1 MSI 197121  2329 Nov 30 12:58 README.md",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 00:11 data",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:43 events",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 22 22:34 musicverse",
+        "-rw-r--r-- 1 MSI 197121 57344 Dec  3 22:04 musicverse.db",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:39 musicverse_audio",
+        "-rw-r--r-- 1 MSI 197121 57344 Dec  3 22:18 musicverse_test.db",
+        "-rw-r--r-- 1 MSI 197121  8313 Dec  7 11:43 report.md",
+        "-rw-r--r-- 1 MSI 197121    41 Dec  3 21:46 requirements.txt",
+        "-rwxr-xr-x 1 MSI 197121  1803 Dec  7 11:52 run_tests.py",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:52 tests",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

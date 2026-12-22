@@ -1,0 +1,39 @@
+{
+  "seq": 193,
+  "received_at": "2026-12-22T09:49:40.126438+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "OWloMfRTN",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "    # Must start with an allowed prefix\r",
+        "    path = parsed.path\r",
+        "    if not any(path == prefix or path.startswith(prefix + '/') for prefix in ALLOWED_REDIRECT_PREFIXES):\r",
+        "        return redirect(url_for('library.library'))\r",
+        "    \r",
+        "    # Ensure path doesn't start with suspicious characters like /@ or /?\r",
+        "    if len(path) > 1 and path[1] in ('@', '?', '#'):\r",
+        "        return redirect(url_for('library.library'))"
+      ],
+      "new_string": [
+        "    # Must start with an allowed prefix\r",
+        "    path = parsed.path\r",
+        "    if not any(path == prefix or path.startswith(prefix + '/') for prefix in ALLOWED_REDIRECT_PREFIXES):\r",
+        "        return redirect(url_for('library.library'))\r",
+        "    \r",
+        "    # Check for @, ?, # at position 1 in the full destination (catches /@evil, /?mal, /#evil)\r",
+        "    # This is necessary because urlsplit separates fragments, but we want to block /#evil\r",
+        "    if len(destination) > 1 and destination[1] in ('@', '?', '#'):\r",
+        "        return redirect(url_for('library.library'))"
+      ],
+      "replace_all": false
+    }
+  }
+}

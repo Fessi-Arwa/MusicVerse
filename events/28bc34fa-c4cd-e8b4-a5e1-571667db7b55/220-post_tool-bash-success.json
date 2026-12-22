@@ -1,0 +1,49 @@
+{
+  "seq": 220,
+  "received_at": "2026-12-07T13:05:31.009951+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jEJcl9iBN",
+    "tool_input": {
+      "command": "find \"C:/Users/MSI/MusicVerse\" -type f -name \"*test*\" -o -name \"test_*\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find \"C:/Users/MSI/MusicVerse\" -type f -name \"*test*\" -o -name \"test_*\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/click/testing.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/click/__pycache__/testing.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/flask/testing.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/flask/__pycache__/testing.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/flask_login/test_client.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/flask_login/__pycache__/test_client.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/jinja2/tests.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/jinja2/__pycache__/tests.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/pip/_vendor/pyparsing/testing.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/pip/_vendor/pyparsing/__pycache__/testing.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/pip/_vendor/webencodings/tests.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/pip/_vendor/webencodings/__pycache__/tests.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/setuptools/command/test.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/setuptools/command/__pycache__/test.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/werkzeug/test.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/werkzeug/testapp.py",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/werkzeug/__pycache__/test.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/.venv/Lib/site-packages/werkzeug/__pycache__/testapp.cpython-310.pyc",
+        "C:/Users/MSI/MusicVerse/musicverse_test.db",
+        "C:/Users/MSI/MusicVerse/run_tests.py",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

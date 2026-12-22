@@ -6,7 +6,7 @@ Provides the Playlists page with playlist listing, creation, and details.
 import os
 from functools import wraps
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from flask import (
     Blueprint, abort, flash, jsonify, redirect, render_template, request,
@@ -44,6 +44,9 @@ AUDIO_MIME_TYPES = {
     ".aac": "audio/aac", ".flac": "audio/flac", ".webm": "audio/webm",
 }
 ALLOWED_COVER_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+# Allowed redirect prefixes for security
+ALLOWED_REDIRECT_PREFIXES = ('/', '/library', '/playlists', '/auth', '/admin')
 
 
 def admin_required(view):
@@ -313,9 +316,31 @@ def serve_song_cover(song_id):
 def _safe_audio_return():
     """Redirect to an internal library or playlist page after an upload."""
     destination = request.form.get('return_to', '')
-    parsed = urlsplit(destination)
-    if parsed.scheme or parsed.netloc or not parsed.path.startswith(('/library/', '/playlists/')):
-        destination = url_for('library.library')
+    if not destination:
+        return redirect(url_for('library.library'))
+
+    fallback = url_for('library.library')
+    # Validate both the supplied and repeatedly decoded forms to prevent encoded
+    # separators, backslashes, controls, or protocol-relative URLs bypassing checks.
+    decoded = destination
+    while True:
+        if any(ord(char) < 32 or ord(char) == 127 or char in '\\"<>' for char in decoded):
+            return redirect(fallback)
+        try:
+            parsed = urlsplit(decoded)
+        except ValueError:
+            return redirect(fallback)
+        if parsed.scheme or parsed.netloc or not parsed.path.startswith('/') or parsed.path.startswith('//'):
+            return redirect(fallback)
+        if '//' in parsed.path or (len(decoded) > 1 and decoded[1] in ('@', '#')):
+            return redirect(fallback)
+        if not any(parsed.path == prefix or parsed.path.startswith(prefix + '/') for prefix in ALLOWED_REDIRECT_PREFIXES):
+            return redirect(fallback)
+        next_decoded = unquote(decoded)
+        if next_decoded == decoded:
+            break
+        decoded = next_decoded
+
     return redirect(destination)
 
 

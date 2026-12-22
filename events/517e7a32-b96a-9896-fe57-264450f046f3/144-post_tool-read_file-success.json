@@ -1,0 +1,51 @@
+{
+  "seq": 144,
+  "received_at": "2026-12-22T09:00:05.551177+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "bVlpEtKfN",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes_auth.py",
+      "limit": 18,
+      "offset": 22
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    \"\"\"Accept only a local absolute path as a post-login destination.\"\"\"\r",
+        "    if not target or \"\\\\\" in target or any(ord(char) < 32 for char in target):\r",
+        "        return None\r",
+        "\r",
+        "    parsed = urlsplit(target)\r",
+        "    decoded_path = unquote(parsed.path)\r",
+        "    if (\r",
+        "        parsed.scheme\r",
+        "        or parsed.netloc\r",
+        "        or not parsed.path.startswith(\"/\")\r",
+        "        or parsed.path.startswith(\"//\")\r",
+        "        or decoded_path.startswith(\"//\")\r",
+        "        or \"\\\\\" in decoded_path\r",
+        "    ):\r",
+        "        return None\r",
+        "    return target\r",
+        "\r",
+        "\r",
+        ""
+      ],
+      "file_size_bytes": 5959,
+      "lines_read": 18,
+      "offset": 22,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes_auth.py",
+      "returned_bytes": 520,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "seq": 203,
+  "received_at": "2026-12-22T09:50:38.917338+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "swei5tiM2",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/tests/test_security_redirects.py",
+      "old_string": [
+        "    def test_safe_next_url_blocks_hash_in_path(self):",
+        "        \"\"\"Test that paths starting with /# are blocked.\"\"\"",
+        "        from musicverse.app.routes_auth import _safe_next_url",
+        "        malicious_paths = [",
+        "            '/#malicious',",
+        "            '/#/evil',",
+        "        ]",
+        "        for path in malicious_paths:",
+        "            with self.subTest(path=path):",
+        "                result = _safe_next_url(path)",
+        "                self.assertIsNone(result, f\"Failed to block: {path}\")"
+      ],
+      "new_string": [
+        "    def test_safe_next_url_blocks_hash_in_path(self):",
+        "        \"\"\"Test that paths starting with /# are blocked.\"\"\"",
+        "        from musicverse.app.routes_auth import _safe_next_url",
+        "        malicious_paths = [",
+        "            '/#malicious',",
+        "            '/#/evil',",
+        "        ]",
+        "        for path in malicious_paths:",
+        "            with self.subTest(path=path):",
+        "                result = _safe_next_url(path)",
+        "                self.assertIsNone(result, f\"Failed to block: {path}\")"
+      ],
+      "replace_all": false
+    }
+  }
+}

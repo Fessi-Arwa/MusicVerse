@@ -1,0 +1,50 @@
+{
+  "seq": 49,
+  "received_at": "2026-12-22T08:26:22.473852+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "Q2YTNuFiN",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/static/js/auth.js"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "document.addEventListener('DOMContentLoaded', () => {",
+        "    document.querySelectorAll('[data-toggle-password]').forEach((button) => {",
+        "        button.addEventListener('click', () => {",
+        "            const input = document.getElementById(button.dataset.togglePassword);",
+        "            if (!input) return;",
+        "",
+        "            const showPassword = input.type === 'password';",
+        "            input.type = showPassword ? 'text' : 'password';",
+        "            button.setAttribute('aria-pressed', String(showPassword));",
+        "",
+        "            const isConfirmation = input.id === 'confirm_password';",
+        "            const action = showPassword ? 'Masquer' : 'Afficher';",
+        "            button.setAttribute(",
+        "                'aria-label',",
+        "                `${action} le mot de passe${isConfirmation ? ' de confirmation' : ''}`",
+        "            );",
+        "        });",
+        "    });",
+        "});",
+        ""
+      ],
+      "file_size_bytes": 812,
+      "lines_read": 19,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\static\\js\\auth.js",
+      "returned_bytes": 812,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

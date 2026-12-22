@@ -1,0 +1,113 @@
+{
+  "seq": 12,
+  "received_at": "2026-12-22T08:25:15.619695+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "RiJ78tDb6",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Analyser la structure globale du projet et l'architecture",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Examiner le backend (Flask) - routes, modèles, repository, services",
+          "id": "2",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Examiner le frontend - templates, CSS, JavaScript",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Vérifier la cohérence entre frontend et backend (routes, appels API)",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Analyser les tests et leur couverture",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Identifier les problèmes de sécurité et bonnes pratiques",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Compiler le rapport final avec tous les problèmes identifiés",
+          "id": "7",
+          "priority": "high",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 7 todos",
+      "todos": [
+        {
+          "content": "Analyser la structure globale du projet et l'architecture",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Examiner le backend (Flask) - routes, modèles, repository, services",
+          "id": "2",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Examiner le frontend - templates, CSS, JavaScript",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Vérifier la cohérence entre frontend et backend (routes, appels API)",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Analyser les tests et leur couverture",
+          "id": "5",
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "content": "Identifier les problèmes de sécurité et bonnes pratiques",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Compiler le rapport final avec tous les problèmes identifiés",
+          "id": "7",
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "total_count": 7,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

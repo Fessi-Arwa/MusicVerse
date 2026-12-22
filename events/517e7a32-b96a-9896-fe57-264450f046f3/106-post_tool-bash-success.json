@@ -1,0 +1,37 @@
+{
+  "seq": 106,
+  "received_at": "2026-12-22T08:57:46.627918+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "U96zSL4Oc",
+    "tool_input": {
+      "timeout": 5,
+      "command": "grep -n \"_safe_audio_return\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"_safe_audio_return\" \"C:/Users/MSI/MusicVerse/musicverse/app/routes.py\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "228:        return _safe_audio_return()",
+        "231:        return _safe_audio_return()",
+        "245:    return _safe_audio_return()",
+        "277:        return _safe_audio_return()",
+        "280:        return _safe_audio_return()",
+        "293:    return _safe_audio_return()",
+        "313:def _safe_audio_return():",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

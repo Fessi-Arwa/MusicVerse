@@ -1,0 +1,36 @@
+{
+  "seq": 210,
+  "received_at": "2026-12-22T09:51:19.314084+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "GbXmRvFX1",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes_auth.py",
+      "old_string": [
+        "    # Check for @, ?, # at position 1 in the full target (catches /@evil, /?mal, /#evil)",
+        "    # This is necessary because urlsplit separates fragments, but we want to block /#evil",
+        "    if len(target) > 1 and target[1] in ('@', '?', '#'):",
+        "        return None"
+      ],
+      "new_string": [
+        "    # Check for @, # at position 1 in the full target (catches /@evil, /#evil)",
+        "    # Note: ? is allowed as it's a valid query string separator",
+        "    # This is necessary because urlsplit separates fragments, but we want to block /#evil",
+        "    if len(target) > 1 and target[1] in ('@', '#'):",
+        "        return None"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "block 0: old_str not found in C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes_auth.py",
+    "tool_error": "block 0: old_str not found in C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes_auth.py",
+    "duration_ms": 0
+  }
+}

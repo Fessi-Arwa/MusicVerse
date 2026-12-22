@@ -1,0 +1,61 @@
+{
+  "seq": 303,
+  "received_at": "2026-12-07T14:03:41.247499+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "qJKptnpKL",
+    "tool_input": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.app import create_app",
+        "from flask_login import FlaskLoginClient",
+        "",
+        "app = create_app()",
+        "app.test_client_class = FlaskLoginClient",
+        "",
+        "# Test sans authentification",
+        "with app.test_client() as client:",
+        "    # Tester la page d'accueil (devrait rediriger vers login)",
+        "    response = client.get('/', follow_redirects=True)",
+        "    print(f'Home page status: {response.status_code}')",
+        "    print(f'Home page redirects to login: {\\\"login\\\" in response.request.path}')",
+        "\" 2>&1"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /c/Users/MSI/MusicVerse && python -c \"",
+        "from musicverse.app import create_app",
+        "from flask_login import FlaskLoginClient",
+        "",
+        "app = create_app()",
+        "app.test_client_class = FlaskLoginClient",
+        "",
+        "# Test sans authentification",
+        "with app.test_client() as client:",
+        "    # Tester la page d'accueil (devrait rediriger vers login)",
+        "    response = client.get('/', follow_redirects=True)",
+        "    print(f'Home page status: {response.status_code}')",
+        "    print(f'Home page redirects to login: {\\\"login\\\" in response.request.path}')",
+        "\" 2>&1"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "Home page status: 200\r",
+        "Home page redirects to login: True\r",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seq": 89,
+  "received_at": "2026-12-22T08:57:03.354025+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "hF6n6zcfp",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/__init__.py",
+      "old_string": [
+        "from flask import Flask, render_template, url_for, redirect, request, abort, flash",
+        "from flask_login import LoginManager, UserMixin, current_user, login_required",
+        "from .routes import library_bp, playlists_bp, admin_required",
+        "from .routes_auth import auth_bp",
+        "from musicverse.core.database import init_db",
+        "from musicverse.core.services import get_all_songs_service",
+        "from musicverse.core.repository import get_all_users, get_user_by_id"
+      ],
+      "new_string": [
+        "from flask import Flask, render_template, url_for, redirect, request, abort, flash",
+        "from flask_login import LoginManager, UserMixin, current_user, login_required",
+        "from .routes import library_bp, playlists_bp, admin_required",
+        "from .routes_auth import auth_bp",
+        "from musicverse.core.database import init_db",
+        "from musicverse.core.services import get_all_songs_service",
+        "from musicverse.core.repository import get_all_users, get_user_by_id",
+        "",
+        "# Allowed redirect prefixes for security",
+        "ALLOWED_REDIRECT_PREFIXES = ('/', '/library', '/playlists', '/auth', '/admin')"
+      ],
+      "replace_all": false
+    }
+  }
+}

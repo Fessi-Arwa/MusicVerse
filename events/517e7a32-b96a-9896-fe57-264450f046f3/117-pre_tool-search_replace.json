@@ -1,0 +1,33 @@
+{
+  "seq": 117,
+  "received_at": "2026-12-22T08:58:17.316476+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "Gf2h0n6tE",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "ALLOWED_COVER_EXTENSIONS = {\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\"}\r",
+        "\r",
+        "\r",
+        "def admin_required(view):"
+      ],
+      "new_string": [
+        "ALLOWED_COVER_EXTENSIONS = {\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\"}\r",
+        "\r",
+        "# Import allowed redirect prefixes from __init__.py\r",
+        "from musicverse.app import ALLOWED_REDIRECT_PREFIXES\r",
+        "\r",
+        "\r",
+        "def admin_required(view):"
+      ],
+      "replace_all": false
+    }
+  }
+}

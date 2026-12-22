@@ -1,0 +1,43 @@
+{
+  "seq": 435,
+  "received_at": "2026-12-07T15:25:16.095555+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "lzfsnzzL4",
+    "tool_input": {
+      "file_path": "musicverse/core/repository.py",
+      "limit": 10,
+      "offset": 205
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "",
+        "def remove_song_from_playlist(playlist_id: int, song_id: int) -> None:",
+        "    \"\"\"Remove a song from a playlist.\"\"\"",
+        "    with get_db_connection() as conn:",
+        "        cursor = conn.cursor()",
+        "        cursor.execute(",
+        "            \"DELETE FROM playlist_songs WHERE playlist_id = ? AND song_id = ?\",",
+        "            (playlist_id, song_id)",
+        "        )",
+        "        conn.commit()",
+        ""
+      ],
+      "file_size_bytes": 20277,
+      "lines_read": 10,
+      "offset": 205,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\repository.py",
+      "returned_bytes": 353,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

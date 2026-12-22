@@ -1,0 +1,46 @@
+{
+  "seq": 246,
+  "received_at": "2026-12-07T13:08:20.944265+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "rNQJtn3vv",
+    "tool_input": {
+      "command": "ls -la C:\\Users\\MSI\\MusicVerse\\tests\\ 2>/dev/null || ls -la \"/c/Users/MSI/MusicVerse/tests/\" 2>/dev/null || ls -la MusicVerse/tests/ 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la C:\\Users\\MSI\\MusicVerse\\tests\\ 2>/dev/null || ls -la \"/c/Users/MSI/MusicVerse/tests/\" 2>/dev/null || ls -la MusicVerse/tests/ 2>/dev/null",
+      "returncode": 0,
+      "stderr": [
+        "ls: cannot access 'C:UsersMSIMusicVersetests 2': No such file or directory",
+        ""
+      ],
+      "stdout": [
+        "total 105",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:52 .",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:43 ..",
+        "-rw-r--r-- 1 MSI 197121    34 Dec  7 11:43 __init__.py",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:54 __pycache__",
+        "-rw-r--r-- 1 MSI 197121   859 Dec  7 11:53 db_utils.py",
+        "-rw-r--r-- 1 MSI 197121  6719 Dec  7 11:52 test_database.py",
+        "-rw-r--r-- 1 MSI 197121  6239 Dec  7 11:43 test_models.py",
+        "-rw-r--r-- 1 MSI 197121 13403 Dec  7 11:43 test_repository.py",
+        "-rw-r--r-- 1 MSI 197121  8599 Dec  7 11:53 test_routes_auth.py",
+        "-rw-r--r-- 1 MSI 197121  7773 Dec  7 11:54 test_routes_home.py",
+        "-rw-r--r-- 1 MSI 197121 14173 Dec  7 11:54 test_routes_library.py",
+        "-rw-r--r-- 1 MSI 197121 11223 Dec  7 11:53 test_routes_playlists.py",
+        "-rw-r--r-- 1 MSI 197121  7077 Dec  7 11:43 test_services.py",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

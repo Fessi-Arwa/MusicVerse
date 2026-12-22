@@ -1,0 +1,55 @@
+{
+  "seq": 359,
+  "received_at": "2026-12-07T14:13:33.534143+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "48PJTh4o6",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Corriger BUG #1 : Ajouter song_count dans artists_data (app/__init__.py)",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Corriger BUG #3 : Déplacer l'import redirect en haut du fichier",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Corriger BUG #5 : Ajouter message flash pour artiste non trouvé",
+          "status": "in_progress",
+          "priority": "medium"
+        },
+        {
+          "id": "4",
+          "content": "Corriger BUG #6 : Supprimer fichier routes.py.backup",
+          "status": "pending",
+          "priority": "low"
+        },
+        {
+          "id": "5",
+          "content": "Corriger BUG #4 : Changer active_page dans artist_detail.html",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "6",
+          "content": "Exécuter tous les tests pour vérifier les corrections",
+          "status": "pending",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seq": 415,
+  "received_at": "2026-12-07T14:56:16.131237+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "c7682egPe",
+    "tool_input": {
+      "file_path": "musicverse/core/services.py",
+      "limit": 10,
+      "offset": 70
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "",
+        "",
+        "def remove_song_from_playlist_service(playlist_id: int, song_id: int) -> None:",
+        "    remove_song_from_playlist(playlist_id, song_id)",
+        "",
+        "",
+        "def delete_playlist_service(playlist_id: int) -> None:",
+        "    if get_playlist_by_id(playlist_id) is None:",
+        "        raise ValueError(f\"La playlist avec l'ID {playlist_id} n'existe pas\")",
+        "    delete_playlist(playlist_id)",
+        ""
+      ],
+      "file_size_bytes": 5602,
+      "lines_read": 10,
+      "offset": 70,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\services.py",
+      "returned_bytes": 349,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

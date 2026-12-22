@@ -1,0 +1,32 @@
+{
+  "seq": 189,
+  "received_at": "2026-12-22T09:49:18.247830+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "Lp4jaqzPB",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes_auth.py",
+      "old_string": [
+        "    # Check for @, ?, # at position 1 (after /)\r",
+        "    path = parsed.path\r",
+        "    if len(path) > 1 and path[1] in ('@', '?', '#'):\r",
+        "        return None"
+      ],
+      "new_string": [
+        "    # Check for @, ?, # at position 1 in the full target (catches /@evil, /?mal, /#evil)\r",
+        "    # This is necessary because urlsplit separates fragments, but we want to block /#evil\r",
+        "    if len(target) > 1 and target[1] in ('@', '?', '#'):\r",
+        "        return None\r",
+        "    \r",
+        "    path = parsed.path"
+      ],
+      "replace_all": false
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "seq": 78,
+  "received_at": "2026-12-22T08:27:54.477152+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "3aRi7Kik8",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/templates/_sidebar_admin.html"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "<div class=\"sidebar-scrim\" id=\"sidebar-scrim\" hidden></div>",
+        "<aside class=\"sidebar\" id=\"dashboard-sidebar\" aria-label=\"Navigation principale\">",
+        "    <a href=\"{{ url_for('admin_catalog') }}\" class=\"dashboard-brand\" aria-label=\"MusicVerse, gestion du catalogue\">",
+        "        <span class=\"brand-mark\" aria-hidden=\"true\">♫</span>",
+        "        <span>Music<span class=\"brand-accent\">Verse</span></span>",
+        "    </a>",
+        "",
+        "    <nav class=\"sidebar-nav\">",
+        "        <a href=\"{{ url_for('admin_catalog') }}\" class=\"sidebar-link {% if active_page == 'admin' %}active{% endif %}\" {% if active_page == 'admin' %}aria-current=\"page\"{% endif %}><span aria-hidden=\"true\">⚙</span>Gestion du catalogue</a>",
+        "    </nav>",
+        "    {% if current_user.is_authenticated %}",
+        "    <form method=\"post\" action=\"{{ url_for('auth.logout') }}\" class=\"sidebar-logout-form\">",
+        "        <button type=\"submit\" class=\"sidebar-link sidebar-logout\"><span aria-hidden=\"true\">↪</span>Déconnexion</button>",
+        "    </form>",
+        "    {% endif %}",
+        "</aside>",
+        ""
+      ],
+      "file_size_bytes": 973,
+      "lines_read": 16,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\templates\\_sidebar_admin.html",
+      "returned_bytes": 973,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

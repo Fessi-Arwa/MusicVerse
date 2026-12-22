@@ -1,0 +1,61 @@
+{
+  "seq": 233,
+  "received_at": "2026-12-22T09:54:01.903982+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "UOJITme8Y",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Phase 1 : Corrections de sécurité (SEC-001, SEC-002, SEC-003)",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "SEC-001 : Configurer SESSION_COOKIE_SECURE",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "SEC-002 : Corriger _safe_audio_return()",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "SEC-003 : Corriger _safe_next_url()",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Lancer les tests existants",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Ajouter tests spécifiques pour les redirections",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "7",
+          "content": "Fournir compte rendu détaillé",
+          "status": "in_progress",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

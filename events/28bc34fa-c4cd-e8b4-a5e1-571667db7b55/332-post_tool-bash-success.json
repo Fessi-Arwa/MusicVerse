@@ -1,0 +1,30 @@
+{
+  "seq": 332,
+  "received_at": "2026-12-07T14:07:00.451074+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XuEiqdGel",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && file musicverse/app/__init__.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && file musicverse/app/__init__.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "musicverse/app/__init__.py: Python script, Unicode text, UTF-8 text executable, with CRLF line terminators",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

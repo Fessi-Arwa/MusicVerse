@@ -1,0 +1,61 @@
+{
+  "seq": 11,
+  "received_at": "2026-12-22T08:25:15.205338+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "RiJ78tDb6",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Analyser la structure globale du projet et l'architecture",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Examiner le backend (Flask) - routes, modèles, repository, services",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Examiner le frontend - templates, CSS, JavaScript",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Vérifier la cohérence entre frontend et backend (routes, appels API)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Analyser les tests et leur couverture",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "6",
+          "content": "Identifier les problèmes de sécurité et bonnes pratiques",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "7",
+          "content": "Compiler le rapport final avec tous les problèmes identifiés",
+          "status": "pending",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

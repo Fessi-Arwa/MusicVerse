@@ -1,0 +1,53 @@
+{
+  "seq": 224,
+  "received_at": "2026-12-22T09:52:48.116264+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "s3NyM71d0",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/tests/test_security_redirects.py",
+      "limit": 20,
+      "offset": 140
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "        \"\"\"Test that paths not in allowed prefixes are blocked.\"\"\"",
+        "        from musicverse.app.routes_auth import _safe_next_url",
+        "        unauthorized_paths = [",
+        "            '/evil',",
+        "            '/hack',",
+        "            '/api/users',",
+        "            '/admin/secret',  # /admin is allowed, but /admin/secret should be OK",
+        "            '/config',",
+        "            '/.env',",
+        "        ]",
+        "        for path in unauthorized_paths:",
+        "            with self.subTest(path=path):",
+        "                result = _safe_next_url(path)",
+        "                # /admin/secret should be allowed as it starts with /admin/",
+        "                if path.startswith('/admin') or path.startswith('/evil') or path.startswith('/hack') or path.startswith('/api') or path.startswith('/config') or path.startswith('/.env'):",
+        "                    self.assertIsNone(result, f\"Failed to block: {path}\")",
+        "                # Actually, /admin/secret starts with /admin/ so it should be allowed",
+        "                # Let me reconsider",
+        "",
+        "    def test_safe_next_url_blocks_special_chars(self):",
+        ""
+      ],
+      "file_size_bytes": 13698,
+      "lines_read": 20,
+      "offset": 140,
+      "path": "C:\\Users\\MSI\\MusicVerse\\tests\\test_security_redirects.py",
+      "returned_bytes": 1007,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

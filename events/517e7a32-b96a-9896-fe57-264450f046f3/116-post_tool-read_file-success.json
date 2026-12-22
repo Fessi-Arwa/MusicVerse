@@ -1,0 +1,48 @@
+{
+  "seq": 116,
+  "received_at": "2026-12-22T08:58:12.405224+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "igWVKzaAx",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "limit": 15,
+      "offset": 40
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "AUDIO_MIME_TYPES = {\r",
+        "    \".mp3\": \"audio/mpeg\", \".wav\": \"audio/wav\", \".ogg\": \"audio/ogg\",\r",
+        "    \".oga\": \"audio/ogg\", \".opus\": \"audio/ogg\", \".m4a\": \"audio/mp4\",\r",
+        "    \".aac\": \"audio/aac\", \".flac\": \"audio/flac\", \".webm\": \"audio/webm\",\r",
+        "}\r",
+        "ALLOWED_COVER_EXTENSIONS = {\".jpg\", \".jpeg\", \".png\", \".webp\", \".gif\"}\r",
+        "\r",
+        "\r",
+        "def admin_required(view):\r",
+        "    \"\"\"Block catalog-management routes for non-admin accounts.\"\"\"\r",
+        "    @wraps(view)\r",
+        "    def wrapped_view(*args, **kwargs):\r",
+        "        if not current_user.is_authenticated or not getattr(current_user, \"is_admin\", False):\r",
+        "            abort(403)\r",
+        "        return view(*args, **kwargs)\r",
+        ""
+      ],
+      "file_size_bytes": 16829,
+      "lines_read": 15,
+      "offset": 40,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "returned_bytes": 619,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

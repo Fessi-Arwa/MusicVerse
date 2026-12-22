@@ -1,0 +1,50 @@
+{
+  "seq": 6,
+  "received_at": "2026-12-22T08:25:03.605087+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XLMp8jBAy",
+    "tool_input": {
+      "timeout": 10,
+      "command": "ls -la \"C:/Users/MSI/MusicVerse\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la \"C:/Users/MSI/MusicVerse\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 486",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:43 .",
+        "drwxr-xr-x 1 MSI 197121     0 Dec 18 09:32 ..",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 30 09:48 .dist",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 15:52 .git",
+        "-rw-r--r-- 1 MSI 197121    77 Dec  6 23:11 .gitignore",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 29 20:57 .venv",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 21 20:28 .vibe",
+        "-rw-r--r-- 1 MSI 197121  1177 Nov 21 20:28 AGENTS.md",
+        "-rw-r--r-- 1 MSI 197121  2317 Dec  7 14:22 README.md",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 00:11 data",
+        "drwxr-xr-x 1 MSI 197121     0 Dec 22 09:24 events",
+        "drwxr-xr-x 1 MSI 197121     0 Nov 22 22:34 musicverse",
+        "-rw-r--r-- 1 MSI 197121 57344 Dec  3 22:04 musicverse.db",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 14:46 musicverse_audio",
+        "-rw-r--r-- 1 MSI 197121 57344 Dec  3 22:18 musicverse_test.db",
+        "-rw-r--r-- 1 MSI 197121  8313 Dec  7 11:43 report.md",
+        "-rw-r--r-- 1 MSI 197121    41 Dec  3 21:46 requirements.txt",
+        "-rwxr-xr-x 1 MSI 197121  1803 Dec  7 11:52 run_tests.py",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:52 tests",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

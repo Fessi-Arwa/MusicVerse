@@ -1,0 +1,31 @@
+{
+  "seq": 152,
+  "received_at": "2026-12-22T09:40:57.281784+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "QFGaMdiCL",
+    "tool_input": {
+      "timeout": 60,
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && .\\.venv\\Scripts\\python.exe -m pytest tests/ -v 2>&1 | head -100"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd \"C:/Users/MSI/MusicVerse\" && .\\.venv\\Scripts\\python.exe -m pytest tests/ -v 2>&1 | head -100",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/usr/bin/bash: line 1: ..venvScriptspython.exe: command not found",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

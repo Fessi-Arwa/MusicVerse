@@ -1,0 +1,30 @@
+{
+  "seq": 366,
+  "received_at": "2026-12-07T14:13:50.167544+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WnzoPZBTr",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"from flask import\" musicverse/app/__init__.py | head -1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"from flask import\" musicverse/app/__init__.py | head -1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "5:from flask import Flask, render_template, url_for, redirect, request, abort, flash",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -4,7 +4,7 @@ MusicVerse est une application locale pour organiser une bibliotheque musicale, 
 
 ## Fonctionnalites
 
-- Bibliotheque personnelle avec titre, artiste, album et genre musical ; elle ne se remplit qu'avec les morceaux ajoutes par l'utilisateur.
+- Bibliotheque avec titre, artiste, album et genre musical ; elle ne se remplit qu'avec les morceaux ajoutes par l'utilisateur.
 - Ajout, modification, recherche et suppression de morceaux.
 - Association facultative d'un fichier MP3 depuis le formulaire d'ajout.
 - Stockage local des fichiers audio et pochettes dans `musicverse_audio/` ; SQLite garde uniquement leur nom.

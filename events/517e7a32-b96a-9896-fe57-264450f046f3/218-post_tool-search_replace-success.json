@@ -1,0 +1,39 @@
+{
+  "seq": 218,
+  "received_at": "2026-12-22T09:52:10.191256+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "Sr3hYjCpF",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "old_string": [
+        "    # Check for @, ?, # at position 1 in the full destination (catches /@evil, /?mal, /#evil)\r",
+        "    # This is necessary because urlsplit separates fragments, but we want to block /#evil\r",
+        "    if len(destination) > 1 and destination[1] in ('@', '?', '#'):\r",
+        "        return redirect(url_for('library.library'))"
+      ],
+      "new_string": [
+        "    # Check for @, # at position 1 in the full destination (catches /@evil, /#evil)\r",
+        "    # Note: ? is allowed as it's a valid query string separator",
+        "    # This is necessary because urlsplit separates fragments, but we want to block /#evil\r",
+        "    if len(destination) > 1 and destination[1] in ('@', '#'):\r",
+        "        return redirect(url_for('library.library'))"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

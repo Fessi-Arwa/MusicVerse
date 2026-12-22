@@ -1,0 +1,44 @@
+{
+  "seq": 273,
+  "received_at": "2026-12-07T14:02:09.608862+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "5kCkBY9U8",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la musicverse/app/templates/"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && ls -la musicverse/app/templates/",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 109",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 11:22 .",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 10:12 ..",
+        "-rw-r--r-- 1 MSI 197121  3083 Dec  7 09:39 _audio_dock.html",
+        "-rw-r--r-- 1 MSI 197121   359 Nov 28 12:03 _mobile_page_header.html",
+        "-rw-r--r-- 1 MSI 197121  1437 Dec  3 22:11 _sidebar.html",
+        "-rw-r--r-- 1 MSI 197121   973 Dec  7 11:21 _sidebar_admin.html",
+        "-rw-r--r-- 1 MSI 197121  2240 Dec  7 09:39 _song_audio_cell.html",
+        "-rw-r--r-- 1 MSI 197121 19295 Dec  7 11:34 admin_catalog.html",
+        "-rw-r--r-- 1 MSI 197121  6704 Dec  7 10:32 artist_detail.html",
+        "drwxr-xr-x 1 MSI 197121     0 Dec  7 09:52 auth",
+        "-rw-r--r-- 1 MSI 197121 10433 Dec  7 11:23 dashboard.html",
+        "-rw-r--r-- 1 MSI 197121 19069 Dec  7 09:44 library.html",
+        "-rw-r--r-- 1 MSI 197121 11420 Dec  7 10:03 playlist_detail.html",
+        "-rw-r--r-- 1 MSI 197121 11276 Dec  7 09:58 playlists.html",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "seq": 314,
+  "received_at": "2026-12-07T14:05:56.873269+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "Jj5SoRGo7",
+    "tool_input": {
+      "file_path": "musicverse/app/__init__.py",
+      "limit": 30,
+      "offset": 55
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    # Register blueprints\r",
+        "    app.register_blueprint(library_bp)\r",
+        "    app.register_blueprint(playlists_bp)\r",
+        "    app.register_blueprint(auth_bp)\r",
+        "\r",
+        "    @app.route(\"/\")\r",
+        "    @login_required\r",
+        "    def home():\r",
+        "        \"\"\"Display the MusicVerse dashboard.\"\"\"\r",
+        "        if current_user.is_admin:\r",
+        "            return redirect(url_for(\"admin_catalog\"))\r",
+        "\r",
+        "        all_songs = get_all_songs_service()\r",
+        "        # Select tracks from any admin account; account IDs are database-specific.\r",
+        "        admin_ids = {user.id for user in get_all_users() if user.is_admin}\r",
+        "        admin_songs = [song for song in all_songs if song.created_by in admin_ids]\r",
+        "        admin_songs.sort(key=lambda s: s.id, reverse=True)\r",
+        "        recent_admin_songs = admin_songs[:10]\r",
+        "\r",
+        "        # Découverte des artistes - tous les artistes uniques avec leurs infos\r",
+        "        artists_data = {}\r",
+        "        for song in sorted(all_songs, key=lambda item: item.id, reverse=True):\r",
+        "            artist_name = song.artiste.strip()\r",
+        "            if not artist_name:\r",
+        "                continue\r",
+        "            artist_key = artist_name.casefold()\r",
+        "            if artist_key not in artists_data:\r",
+        "                artists_data[artist_key] = {\r",
+        "                    'name': artist_name,\r",
+        "                    'songs': [],\r",
+        ""
+      ],
+      "file_size_bytes": 7559,
+      "lines_read": 30,
+      "offset": 55,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\__init__.py",
+      "returned_bytes": 1260,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

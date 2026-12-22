@@ -1,0 +1,58 @@
+{
+  "seq": 192,
+  "received_at": "2026-12-22T09:49:31.309431+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "2wm03SFZr",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "limit": 25,
+      "offset": 327
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    # Must start with /\r",
+        "    if not parsed.path.startswith('/'):\r",
+        "        return redirect(url_for('library.library'))\r",
+        "    \r",
+        "    # Must start with an allowed prefix\r",
+        "    path = parsed.path\r",
+        "    if not any(path == prefix or path.startswith(prefix + '/') for prefix in ALLOWED_REDIRECT_PREFIXES):\r",
+        "        return redirect(url_for('library.library'))\r",
+        "    \r",
+        "    # Ensure path doesn't start with suspicious characters like /@ or /?\r",
+        "    if len(path) > 1 and path[1] in ('@', '?', '#'):\r",
+        "        return redirect(url_for('library.library'))\r",
+        "    \r",
+        "    return redirect(destination)\r",
+        "\r",
+        "\r",
+        "# Create the Playlists blueprint\r",
+        "playlists_bp = Blueprint('playlists', __name__, url_prefix='/playlists',\r",
+        "                         template_folder='templates',\r",
+        "                         static_folder='static')\r",
+        "\r",
+        "@playlists_bp.route('/')\r",
+        "@login_required\r",
+        "def list_playlists():\r",
+        "    \"\"\"Display all playlists and their song counts.\"\"\"\r",
+        ""
+      ],
+      "file_size_bytes": 17588,
+      "lines_read": 25,
+      "offset": 327,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "returned_bytes": 917,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

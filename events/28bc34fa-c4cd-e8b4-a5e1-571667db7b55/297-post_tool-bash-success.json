@@ -1,0 +1,38 @@
+{
+  "seq": 297,
+  "received_at": "2026-12-07T14:03:25.585528+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "qwLscOLrD",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && find musicverse/app/static -type f -name \"*.js\" -o -name \"*.css\" | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && find musicverse/app/static -type f -name \"*.js\" -o -name \"*.css\" | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "musicverse/app/static/css/animations.css",
+        "musicverse/app/static/css/auth.css",
+        "musicverse/app/static/css/dashboard.css",
+        "musicverse/app/static/css/library.css",
+        "musicverse/app/static/css/navigation.css",
+        "musicverse/app/static/js/animations.js",
+        "musicverse/app/static/js/auth.js",
+        "musicverse/app/static/js/dashboard.js",
+        "musicverse/app/static/js/player.js",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

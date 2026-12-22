@@ -12,6 +12,8 @@ from musicverse.core.repository import (
     get_user_by_username,
     get_user_by_email,
 )
+# Allowed redirect prefixes for security
+ALLOWED_REDIRECT_PREFIXES = ('/', '/library', '/playlists', '/auth', '/admin')
 
 auth_bp = Blueprint('auth', __name__, url_prefix='/auth',
                      template_folder='templates',
@@ -20,20 +22,28 @@ auth_bp = Blueprint('auth', __name__, url_prefix='/auth',
 
 def _safe_next_url(target):
     """Accept only a local absolute path as a post-login destination."""
-    if not target or "\\" in target or any(ord(char) < 32 for char in target):
+    if not target:
         return None
 
-    parsed = urlsplit(target)
-    decoded_path = unquote(parsed.path)
-    if (
-        parsed.scheme
-        or parsed.netloc
-        or not parsed.path.startswith("/")
-        or parsed.path.startswith("//")
-        or decoded_path.startswith("//")
-        or "\\" in decoded_path
-    ):
-        return None
+    decoded = target
+    while True:
+        if any(ord(char) < 32 or ord(char) == 127 or char in '\\"<>' for char in decoded):
+            return None
+        try:
+            parsed = urlsplit(decoded)
+        except ValueError:
+            return None
+        if parsed.scheme or parsed.netloc or not parsed.path.startswith('/') or parsed.path.startswith('//'):
+            return None
+        if '//' in parsed.path or (len(decoded) > 1 and decoded[1] in ('@', '#')):
+            return None
+        if not any(parsed.path == prefix or parsed.path.startswith(prefix + '/') for prefix in ALLOWED_REDIRECT_PREFIXES):
+            return None
+        next_decoded = unquote(decoded)
+        if next_decoded == decoded:
+            break
+        decoded = next_decoded
+
     return target
 
 

@@ -1,0 +1,53 @@
+{
+  "seq": 433,
+  "received_at": "2026-12-07T15:25:11.974009+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "smJK8VxcG",
+    "tool_input": {
+      "file_path": "musicverse/core/repository.py",
+      "limit": 20,
+      "offset": 154
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "",
+        "def get_playlist_songs(playlist_id: int) -> List[Song]:",
+        "    \"\"\"Get all songs in a playlist, ordered by position.\"\"\"",
+        "    with get_db_connection() as conn:",
+        "        cursor = conn.cursor()",
+        "        cursor.execute(\"\"\"",
+        "            SELECT s.* FROM songs s",
+        "            JOIN playlist_songs ps ON s.id = ps.song_id",
+        "            WHERE ps.playlist_id = ?",
+        "            ORDER BY ps.position",
+        "        \"\"\", (playlist_id,))",
+        "        rows = cursor.fetchall()",
+        "        return [",
+        "            Song(",
+        "                id=row[\"id\"],",
+        "                titre=row[\"titre\"],",
+        "                artiste=row[\"artiste\"],",
+        "                album=row[\"album\"],",
+        "                genre=row[\"genre\"] or \"\",",
+        "                is_favorite=bool(row[\"is_favorite\"]),",
+        ""
+      ],
+      "file_size_bytes": 20277,
+      "lines_read": 20,
+      "offset": 154,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\repository.py",
+      "returned_bytes": 710,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "seq": 441,
+  "received_at": "2026-12-07T15:33:13.356451+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "wf2YVE9N2",
+    "tool_input": {
+      "file_path": "musicverse/core/database.py",
+      "limit": 30,
+      "offset": 0
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "\"\"\"SQLite database management for MusicVerse.",
+        "",
+        "Handles database connections, schema initialization, and migrations.",
+        "\"\"\"",
+        "import os",
+        "import sqlite3",
+        "",
+        "from .models import Song, Playlist, PlaylistSong, User, UserFavorite",
+        "",
+        "",
+        "# Database path: MusicVerse/musicverse.db (at repository root)",
+        "REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))",
+        "DEFAULT_DB_PATH = os.path.join(REPO_ROOT, \"musicverse.db\")",
+        "DB_PATH = os.path.abspath(os.environ.get(\"MUSICVERSE_DB_PATH\") or DEFAULT_DB_PATH)",
+        "",
+        "def get_db_connection():",
+        "    \"\"\"Get a database connection with foreign keys enabled.",
+        "    ",
+        "    Foreign keys are activated for each connection to ensure",
+        "    referential integrity (e.g., CASCADE deletes).",
+        "    \"\"\"",
+        "    conn = sqlite3.connect(DB_PATH)",
+        "    conn.execute(\"PRAGMA foreign_keys = ON\")",
+        "    conn.row_factory = sqlite3.Row",
+        "    return conn",
+        "",
+        "",
+        "def init_db():",
+        "    \"\"\"Initialize tables and apply one-time migrations without demo songs.",
+        "    ",
+        ""
+      ],
+      "file_size_bytes": 6192,
+      "lines_read": 30,
+      "offset": 0,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\database.py",
+      "returned_bytes": 951,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

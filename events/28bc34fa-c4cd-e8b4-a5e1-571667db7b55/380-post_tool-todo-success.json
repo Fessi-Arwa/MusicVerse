@@ -1,0 +1,101 @@
+{
+  "seq": 380,
+  "received_at": "2026-12-07T14:15:51.400891+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "n9zHKUy75",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Corriger BUG #1 : Ajouter song_count dans artists_data (app/__init__.py)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #3 : Déplacer l'import redirect en haut du fichier",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #5 : Ajouter message flash pour artiste non trouvé",
+          "id": "3",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #6 : Supprimer fichier routes.py.backup",
+          "id": "4",
+          "priority": "low",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #4 : Changer active_page dans artist_detail.html",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Exécuter tous les tests pour vérifier les corrections",
+          "id": "6",
+          "priority": "high",
+          "status": "in_progress"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 6 todos",
+      "todos": [
+        {
+          "content": "Corriger BUG #1 : Ajouter song_count dans artists_data (app/__init__.py)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #3 : Déplacer l'import redirect en haut du fichier",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #5 : Ajouter message flash pour artiste non trouvé",
+          "id": "3",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #6 : Supprimer fichier routes.py.backup",
+          "id": "4",
+          "priority": "low",
+          "status": "completed"
+        },
+        {
+          "content": "Corriger BUG #4 : Changer active_page dans artist_detail.html",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Exécuter tous les tests pour vérifier les corrections",
+          "id": "6",
+          "priority": "high",
+          "status": "in_progress"
+        }
+      ],
+      "total_count": 6,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

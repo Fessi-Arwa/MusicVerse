@@ -1,0 +1,45 @@
+{
+  "seq": 96,
+  "received_at": "2026-12-22T08:57:19.890743+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Jw4WYRy4r",
+    "tool_input": {
+      "timeout": 5,
+      "command": "head -15 \"C:/Users/MSI/MusicVerse/musicverse/app/__init__.py\" | cat -A"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "head -15 \"C:/Users/MSI/MusicVerse/musicverse/app/__init__.py\" | cat -A",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "from pathlib import Path^M$",
+        "import os^M$",
+        "import secrets^M$",
+        "^M$",
+        "from flask import Flask, render_template, url_for, redirect, request, abort, flash^M$",
+        "from flask_login import LoginManager, UserMixin, current_user, login_required^M$",
+        "from .routes import library_bp, playlists_bp, admin_required^M$",
+        "from .routes_auth import auth_bp^M$",
+        "from musicverse.core.database import init_db^M$",
+        "from musicverse.core.services import get_all_songs_service^M$",
+        "from musicverse.core.repository import get_all_users, get_user_by_id^M$",
+        "^M$",
+        "^M$",
+        "# Flask-Login User class wrapper^M$",
+        "class FlaskLoginUser(UserMixin):^M$",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

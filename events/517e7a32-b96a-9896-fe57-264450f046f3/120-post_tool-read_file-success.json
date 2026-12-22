@@ -1,0 +1,43 @@
+{
+  "seq": 120,
+  "received_at": "2026-12-22T08:58:24.582632+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "6Np84S15D",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes.py",
+      "limit": 10,
+      "offset": 315
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "def _safe_audio_return():\r",
+        "    \"\"\"Redirect to an internal library or playlist page after an upload.\"\"\"\r",
+        "    destination = request.form.get('return_to', '')\r",
+        "    parsed = urlsplit(destination)\r",
+        "    if parsed.scheme or parsed.netloc or not parsed.path.startswith(('/library/', '/playlists/')):\r",
+        "        destination = url_for('library.library')\r",
+        "    return redirect(destination)\r",
+        "\r",
+        "\r",
+        "# Create the Playlists blueprint\r",
+        ""
+      ],
+      "file_size_bytes": 16938,
+      "lines_read": 10,
+      "offset": 315,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes.py",
+      "returned_bytes": 415,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

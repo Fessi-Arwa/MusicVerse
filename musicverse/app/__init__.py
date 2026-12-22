@@ -2,14 +2,13 @@ from pathlib import Path
 import os
 import secrets
 
-from flask import Flask, render_template, url_for, redirect, request, abort
+from flask import Flask, render_template, url_for, redirect, request, abort, flash
 from flask_login import LoginManager, UserMixin, current_user, login_required
 from .routes import library_bp, playlists_bp, admin_required
 from .routes_auth import auth_bp
 from musicverse.core.database import init_db
 from musicverse.core.services import get_all_songs_service
 from musicverse.core.repository import get_all_users, get_user_by_id
-
 
 # Flask-Login User class wrapper
 class FlaskLoginUser(UserMixin):
@@ -29,6 +28,7 @@ def create_app():
     app.config["SECRET_KEY"] = os.environ.get("MUSICVERSE_SECRET_KEY") or secrets.token_hex(32)
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = os.environ.get("FLASK_ENV", "").lower() == "production"
 
     # Initialize Flask-Login
     login_manager = LoginManager(app)
@@ -83,9 +83,13 @@ def create_app():
                 artists_data[artist_key] = {
                     'name': artist_name,
                     'songs': [],
+                    'song_count': 0,
+
                     'first_song_with_cover': None,
                 }
             artists_data[artist_key]['songs'].append(song)
+            artists_data[artist_key]['song_count'] += 1
+
             if song.cover_file and artists_data[artist_key]['first_song_with_cover'] is None:
                 artists_data[artist_key]['first_song_with_cover'] = song
 
@@ -137,7 +141,7 @@ def create_app():
 
         if not artist_songs:
             # Rediriger vers la page d'accueil si l'artiste n'existe pas
-            from flask import redirect
+            flash("L'artiste demandé n'existe pas.", "error")
             return redirect(url_for('home'))
 
         # Trouver une pochette pour cet artiste (n'importe laquelle)

@@ -1,0 +1,113 @@
+{
+  "seq": 86,
+  "received_at": "2026-12-22T08:56:41.512532+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "tzkYAiV99",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Phase 1 : Corrections de sécurité (SEC-001, SEC-002, SEC-003)",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "SEC-001 : Configurer SESSION_COOKIE_SECURE",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "SEC-002 : Corriger _safe_audio_return()",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "SEC-003 : Corriger _safe_next_url()",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Lancer les tests existants",
+          "id": "5",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Ajouter tests spécifiques pour les redirections",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Fournir compte rendu détaillé",
+          "id": "7",
+          "priority": "high",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 7 todos",
+      "todos": [
+        {
+          "content": "Phase 1 : Corrections de sécurité (SEC-001, SEC-002, SEC-003)",
+          "id": "1",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "SEC-001 : Configurer SESSION_COOKIE_SECURE",
+          "id": "2",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "SEC-002 : Corriger _safe_audio_return()",
+          "id": "3",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "SEC-003 : Corriger _safe_next_url()",
+          "id": "4",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Lancer les tests existants",
+          "id": "5",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Ajouter tests spécifiques pour les redirections",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "content": "Fournir compte rendu détaillé",
+          "id": "7",
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "total_count": 7,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

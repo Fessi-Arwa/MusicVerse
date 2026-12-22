@@ -1,0 +1,30 @@
+{
+  "seq": 401,
+  "received_at": "2026-12-07T14:54:20.167176+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "7fPw8XVPL",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"remove-song\" musicverse/app/routes.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && grep -n \"remove-song\" musicverse/app/routes.py",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "392:@playlists_bp.route('/<int:playlist_id>/remove-song/<int:song_id>', methods=['POST'])",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

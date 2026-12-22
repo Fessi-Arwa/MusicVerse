@@ -1,0 +1,31 @@
+{
+  "seq": 2,
+  "received_at": "2026-12-22T08:24:56.658610+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "YSKDH4Gk4",
+    "tool_input": {
+      "timeout": 30,
+      "command": "find C:\\Users\\MSI\\MusicVerse -type f \\( -name \"*.py\" -o -name \"*.js\" -o -name \"*.jsx\" -o -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.json\" -o -name \"*.html\" -o -name \"*.css\" -o -name \"*.scss\" -o -name \"*.md\" -o -name \"*.yaml\" -o -name \"*.yml\" -o -name \"*.txt\" -o -name \"*.php\" -o -name \"*.java\" -o -name \"*.go\" -o -name \"*.rb\" \\) | head -200"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find C:\\Users\\MSI\\MusicVerse -type f \\( -name \"*.py\" -o -name \"*.js\" -o -name \"*.jsx\" -o -name \"*.ts\" -o -name \"*.tsx\" -o -name \"*.json\" -o -name \"*.html\" -o -name \"*.css\" -o -name \"*.scss\" -o -name \"*.md\" -o -name \"*.yaml\" -o -name \"*.yml\" -o -name \"*.txt\" -o -name \"*.php\" -o -name \"*.java\" -o -name \"*.go\" -o -name \"*.rb\" \\) | head -200",
+      "returncode": 0,
+      "stderr": [
+        "find: 'C:UsersMSIMusicVerse': No such file or directory",
+        ""
+      ],
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

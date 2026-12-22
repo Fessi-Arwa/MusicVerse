@@ -1,0 +1,41 @@
+{
+  "seq": 330,
+  "received_at": "2026-12-07T14:06:54.284731+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FIsNOXSM2",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && sed -n '83,86p' musicverse/app/__init__.py | od -c | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/MSI/MusicVerse && sed -n '83,86p' musicverse/app/__init__.py | od -c | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "0000000                                                                ",
+        "0000020   a   r   t   i   s   t   s   _   d   a   t   a   [   a   r   t",
+        "0000040   i   s   t   _   k   e   y   ]       =       {  \\n            ",
+        "0000060                                                                ",
+        "0000100       '   n   a   m   e   '   :       a   r   t   i   s   t   _",
+        "0000120   n   a   m   e   ,  \\n                                        ",
+        "0000140                                           '   s   o   n   g   s",
+        "0000160   '   :       [   ]   ,  \\n                                    ",
+        "0000200                                               '   f   i   r   s",
+        "0000220   t   _   s   o   n   g   _   w   i   t   h   _   c   o   v   e",
+        "0000240   r   '   :       N   o   n   e   ,  \\n",
+        "0000252",
+        ""
+      ],
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

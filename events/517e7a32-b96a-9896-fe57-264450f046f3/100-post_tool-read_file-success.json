@@ -1,0 +1,43 @@
+{
+  "seq": 100,
+  "received_at": "2026-12-22T08:57:32.358852+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "GwmadI0gF",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/__init__.py",
+      "limit": 10,
+      "offset": 25
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    app = Flask(__name__)\r",
+        "    app.config[\"MAX_CONTENT_LENGTH\"] = 30 * 1024 * 1024\r",
+        "    # Configure MUSICVERSE_SECRET_KEY for stable sessions across restarts.\r",
+        "    # A random process-local key keeps local development usable without storing\r",
+        "    # a reusable secret in the repository.\r",
+        "    app.config[\"SECRET_KEY\"] = os.environ.get(\"MUSICVERSE_SECRET_KEY\") or secrets.token_hex(32)\r",
+        "    app.config[\"SESSION_COOKIE_HTTPONLY\"] = True\r",
+        "    app.config[\"SESSION_COOKIE_SAMESITE\"] = \"Lax\"\r",
+        "\r",
+        "    # Initialize Flask-Login\r",
+        ""
+      ],
+      "file_size_bytes": 7811,
+      "lines_read": 10,
+      "offset": 25,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\__init__.py",
+      "returned_bytes": 515,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "seq": 201,
+  "received_at": "2026-12-22T09:50:25.456408+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "X6uQqkyjH",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/tests/test_security_redirects.py",
+      "old_string": [
+        "    def test_safe_audio_return_empty_redirects_to_library(self):",
+        "        \"\"\"Test that empty return_to redirects to library.\"\"\"",
+        "        from musicverse.app.routes import _safe_audio_return",
+        "        from flask import request",
+        "        ",
+        "        with self.app.test_request_context('/', method='POST', data={}):",
+        "            result = _safe_audio_return()",
+        "            self.assertEqual(result.location, '/library')"
+      ],
+      "new_string": [
+        "    def test_safe_audio_return_empty_redirects_to_library(self):",
+        "        \"\"\"Test that empty return_to redirects to library.\"\"\"",
+        "        from musicverse.app.routes import _safe_audio_return",
+        "        from flask import request",
+        "        ",
+        "        with self.app.test_request_context('/', method='POST', data={}):",
+        "            result = _safe_audio_return()",
+        "            self.assertTrue(result.location in ('/library', '/library/'))"
+      ],
+      "replace_all": false
+    }
+  }
+}

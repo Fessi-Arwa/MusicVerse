@@ -1,0 +1,17 @@
+{
+  "seq": 266,
+  "received_at": "2026-12-07T14:01:57.848916+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WeXQyr9K1",
+    "tool_input": {
+      "command": "cd /c/Users/MSI/MusicVerse && find . -type f -name \"*.py\" | grep -E \"(app|routes|services|models|templates)\" | head -30"
+    }
+  }
+}

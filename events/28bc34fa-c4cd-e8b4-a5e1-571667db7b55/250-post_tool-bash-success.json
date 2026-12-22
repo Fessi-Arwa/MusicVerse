@@ -1,0 +1,27 @@
+{
+  "seq": 250,
+  "received_at": "2026-12-07T13:08:25.935241+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "H9GyHAVQg",
+    "tool_input": {
+      "command": "find MusicVerse -name \"run_tests.py\" -type f"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find MusicVerse -name \"run_tests.py\" -type f",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

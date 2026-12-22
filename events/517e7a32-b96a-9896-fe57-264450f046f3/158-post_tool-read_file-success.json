@@ -1,0 +1,43 @@
+{
+  "seq": 158,
+  "received_at": "2026-12-22T09:45:28.072357+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "7ZdcmyBWU",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/__init__.py",
+      "limit": 10,
+      "offset": 10
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "from musicverse.core.repository import get_all_users, get_user_by_id\r",
+        "\r",
+        "# Allowed redirect prefixes for security\r",
+        "ALLOWED_REDIRECT_PREFIXES = ('/', '/library', '/playlists', '/auth', '/admin')\r",
+        "\r",
+        "# Flask-Login User class wrapper\r",
+        "class FlaskLoginUser(UserMixin):\r",
+        "    def __init__(self, user_data):\r",
+        "        self.id = user_data[\"id\"]\r",
+        "        self.username = user_data[\"username\"]\r",
+        ""
+      ],
+      "file_size_bytes": 7859,
+      "lines_read": 10,
+      "offset": 10,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\__init__.py",
+      "returned_bytes": 382,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

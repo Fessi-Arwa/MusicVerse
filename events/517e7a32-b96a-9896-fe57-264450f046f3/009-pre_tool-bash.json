@@ -1,0 +1,18 @@
+{
+  "seq": 9,
+  "received_at": "2026-12-22T08:25:11.031192+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BI7j50j5v",
+    "tool_input": {
+      "timeout": 30,
+      "command": "find \"C:/Users/MSI/MusicVerse\" -type f -not -path \"*/.venv/*\" -not -path \"*/.git/*\" -not -path \"*/.vibe/*\" -not -path \"*/__pycache__/*\" -not -path \"*/.dist/*\" -not -path \"*/events/*\" | sort"
+    }
+  }
+}

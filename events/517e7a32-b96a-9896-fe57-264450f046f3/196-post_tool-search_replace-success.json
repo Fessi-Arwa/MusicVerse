@@ -1,0 +1,47 @@
+{
+  "seq": 196,
+  "received_at": "2026-12-22T09:49:56.247952+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "3vBifRrBD",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/tests/test_security_redirects.py",
+      "old_string": [
+        "    def test_safe_audio_return_blocks_at_sign(self):",
+        "        \"\"\"Test that /@evil.com is blocked.\"\"\"",
+        "        from musicverse.app.routes import _safe_audio_return",
+        "        from flask import request",
+        "        ",
+        "        with self.app.test_request_context('/', method='POST', data={'return_to': '/@evil.com'}):",
+        "            result = _safe_audio_return()",
+        "            self.assertEqual(result.location, '/library')"
+      ],
+      "new_string": [
+        "    def test_safe_audio_return_blocks_at_sign(self):",
+        "        \"\"\"Test that /@evil.com is blocked.\"\"\"",
+        "        from musicverse.app.routes import _safe_audio_return",
+        "        from flask import request",
+        "        ",
+        "        with self.app.test_request_context('/', method='POST', data={'return_to': '/@evil.com'}):",
+        "            result = _safe_audio_return()",
+        "            # url_for('library.library') may return '/library' or '/library/' depending on route definition",
+        "            self.assertTrue(result.location in ('/library', '/library/'))"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\tests\\test_security_redirects.py",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

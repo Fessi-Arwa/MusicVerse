@@ -1,0 +1,37 @@
+{
+  "seq": 168,
+  "received_at": "2026-12-22T09:46:15.254567+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "517e7a32-b96a-9896-fe57-264450f046f3",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\517e7a32-b96a-9896-fe57-264450f046f3",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.search_replace",
+    "tool_call_id": "Anzx2NUrd",
+    "tool_input": {
+      "file_path": "C:/Users/MSI/MusicVerse/musicverse/app/routes_auth.py",
+      "old_string": [
+        "from musicverse.app import ALLOWED_REDIRECT_PREFIXES\r",
+        "\r",
+        "auth_bp = Blueprint('auth', __name__, url_prefix='/auth',"
+      ],
+      "new_string": [
+        "# Allowed redirect prefixes for security\r",
+        "ALLOWED_REDIRECT_PREFIXES = ('/', '/library', '/playlists', '/auth', '/admin')\r",
+        "\r",
+        "auth_bp = Blueprint('auth', __name__, url_prefix='/auth',"
+      ],
+      "replace_all": false
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\MSI\\MusicVerse\\musicverse\\app\\routes_auth.py",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

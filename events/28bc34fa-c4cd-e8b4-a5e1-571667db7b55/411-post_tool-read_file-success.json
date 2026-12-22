@@ -1,0 +1,48 @@
+{
+  "seq": 411,
+  "received_at": "2026-12-07T14:56:09.072486+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "transcript_path": "C:\\Users\\MSI\\.vibe\\logs\\session\\unified\\28bc34fa-c4cd-e8b4-a5e1-571667db7b55",
+    "cwd": "C:\\Users\\MSI\\MusicVerse",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "u9s2kzFJW",
+    "tool_input": {
+      "file_path": "musicverse/core/services.py",
+      "limit": 15,
+      "offset": 40
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "    song = get_song_by_id(song_id)",
+        "    if song is None:",
+        "        raise ValueError(f\"Song with ID {song_id} not found\")",
+        "    if song.is_favorite != is_favorite:",
+        "        repo_toggle_favorite(song_id)",
+        "    return is_favorite",
+        "",
+        "",
+        "def toggle_favorite(song_id: int) -> bool:",
+        "    return repo_toggle_favorite(song_id)",
+        "",
+        "",
+        "def get_all_playlists_service() -> List[Playlist]:",
+        "    return get_all_playlists()",
+        "",
+        ""
+      ],
+      "file_size_bytes": 5602,
+      "lines_read": 15,
+      "offset": 40,
+      "path": "C:\\Users\\MSI\\MusicVerse\\musicverse\\core\\services.py",
+      "returned_bytes": 390,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}
