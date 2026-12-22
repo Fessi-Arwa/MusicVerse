@@ -1,3 +1,6 @@
 flask
 Flask-Login>=0.6.0
 Werkzeug>=2.0.0
+
+# PostgreSQL support (optional - required when DATABASE_URL is set)
+# psycopg2-binary>=2.9.9

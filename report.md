@@ -95,15 +95,15 @@ Ces étapes permettent de vérifier le fonctionnement depuis l’interface et la
 
 ## 8. Tests automatisés
 
-Le projet dispose d’une suite de 88 tests automatisés couvrant la base de données, les modèles, le repository, les services, l’authentification, les routes principales, la bibliothèque et les playlists. Les tests sont situés dans le dossier `tests/` et peuvent être exécutés via le script `run_tests.py`.
+Le projet comprend 88 tests automatisés qui couvrent la base de données, les modèles, le repository, les services, l’authentification, les routes principales, la bibliothèque et les playlists. Ces tests sont situés dans le dossier `tests/` et peuvent être lancés avec le script `run_tests.py`.
 
-Pour les lancer :
+Pour les exécuter :
 ```bash
 python run_tests.py
 python -m unittest discover tests -v
 ```
 
-Les tests utilisent une base SQLite temporaire et isolée pour chaque classe, garantissant que la base de données réelle, les fichiers audio (`musicverse_audio/`) et le dossier `events/` ne sont pas modifiés. Parmi les comportements validés : l’accès refusé aux non-administrateurs pour les actions réservées, la redirection vers la bibliothèque si un morceau à modifier n’existe pas, et le retour d’une erreur si une playlist à supprimer n’existe pas.
+Ils utilisent une base SQLite temporaire et isolée, garantissant que la base de données réelle, les fichiers audio et le dossier `events/` ne sont pas modifiés. Parmi les comportements testés : l’accès refusé aux non-administrateurs pour certaines actions, la redirection si un morceau à modifier n’existe pas, et le retour d’une erreur si une playlist à supprimer n’existe pas.
 
 ## 9. Limites et améliorations possibles
 

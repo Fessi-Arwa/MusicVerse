@@ -22,12 +22,15 @@ Security:
 - No password in code, arguments, or logs
 - Password is read interactively via getpass
 - Password is hashed with Werkzeug's configured password-hashing method
+
+Supports both SQLite and PostgreSQL databases.
 """
 
 import getpass
 import sys
 from werkzeug.security import generate_password_hash
-from musicverse.core.database import DB_PATH, get_db_connection
+
+from musicverse.core.database import get_db_connection, exec_sql, DB_ENGINE
 
 # Placeholder hash used by legacy migration
 LEGACY_PLACEHOLDER_HASH = "legacy_hash_placeholder"
@@ -37,10 +40,9 @@ def has_real_admin():
     """Check if a real admin user exists (with valid password hash)."""
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(
-            "SELECT id FROM users WHERE is_admin = 1 AND password_hash != ?",
-            (LEGACY_PLACEHOLDER_HASH,)
-        )
+        exec_sql(cursor,
+            "SELECT id FROM users WHERE is_admin = ? AND password_hash != ?",
+            (True, LEGACY_PLACEHOLDER_HASH))
         return cursor.fetchone() is not None
 
 
@@ -53,45 +55,67 @@ def create_first_admin(username, email, password_hash):
         reassigned_songs = 0
 
         try:
-            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("BEGIN IMMEDIATE" if DB_ENGINE == "sqlite" else "BEGIN")
 
-            existing_admin = cursor.execute(
-                "SELECT id FROM users WHERE is_admin = 1 AND password_hash != ? LIMIT 1",
-                (LEGACY_PLACEHOLDER_HASH,),
-            ).fetchone()
+            # Check for existing admin
+            exec_sql(cursor,
+                "SELECT id FROM users WHERE is_admin = ? AND password_hash != ? LIMIT 1",
+                (True, LEGACY_PLACEHOLDER_HASH))
+            existing_admin = cursor.fetchone()
             if existing_admin:
+                conn.rollback()
                 raise RuntimeError("Un administrateur existe déjà.")
 
-            legacy_user = cursor.execute(
-                "SELECT id FROM users WHERE id = 1 AND password_hash = ?",
-                (LEGACY_PLACEHOLDER_HASH,),
-            ).fetchone()
-            
-            cursor.execute(
-                """INSERT INTO users (username, email, password_hash, is_admin)
-                   VALUES (?, ?, ?, 1)""",
-                (username, email, password_hash)
-            )
-            new_admin_id = cursor.lastrowid
+            # Check for legacy user
+            exec_sql(cursor,
+                "SELECT id FROM users WHERE id = ? AND password_hash = ?",
+                (1, LEGACY_PLACEHOLDER_HASH))
+            legacy_user = cursor.fetchone()
+
+            # Create new admin
+            from musicverse.core.database import insert_and_get_id
+            if DB_ENGINE == "sqlite":
+                new_admin_id = insert_and_get_id(
+                    cursor, "users",
+                    "username, email, password_hash, is_admin",
+                    "?, ?, ?, ?",
+                    (username, email, password_hash, True)
+                )
+            else:
+                new_admin_id = insert_and_get_id(
+                    cursor, "users",
+                    "username, email, password_hash, is_admin",
+                    "?, ?, ?, ?",
+                    (username, email, password_hash, True)
+                )
 
             if legacy_user:
                 legacy_user_id = legacy_user["id"]
                 print("  → Transfert des données du compte provisoire (legacy_user)...")
 
-                cursor.execute(
-                    """INSERT OR IGNORE INTO user_favorites (user_id, song_id, created_at)
-                       SELECT ?, song_id, created_at
-                       FROM user_favorites WHERE user_id = ?""",
-                    (new_admin_id, legacy_user_id),
-                )
+                # Transfer favorites
+                from musicverse.core.database import DB_ENGINE
+                if DB_ENGINE == "sqlite":
+                    exec_sql(cursor,
+                        "INSERT OR IGNORE INTO user_favorites (user_id, song_id, created_at) "
+                        "SELECT ?, song_id, created_at FROM user_favorites WHERE user_id = ?",
+                        (new_admin_id, legacy_user_id))
+                else:
+                    exec_sql(cursor,
+                        "INSERT INTO user_favorites (user_id, song_id, created_at) "
+                        "SELECT ?, song_id, created_at FROM user_favorites WHERE user_id = ? "
+                        "ON CONFLICT DO NOTHING",
+                        (new_admin_id, legacy_user_id))
                 transferred_favorites = cursor.rowcount
 
-                cursor.execute(
+                # Reassign songs
+                exec_sql(cursor,
                     "UPDATE songs SET created_by = ? WHERE created_by = ?",
-                    (new_admin_id, legacy_user_id),
-                )
+                    (new_admin_id, legacy_user_id))
                 reassigned_songs = cursor.rowcount
-                cursor.execute("DELETE FROM users WHERE id = ?", (legacy_user_id,))
+
+                # Delete legacy user
+                exec_sql(cursor, "DELETE FROM users WHERE id = ?", (legacy_user_id,))
 
             conn.commit()
 
@@ -145,12 +169,12 @@ def main():
     # Check if user already exists
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute("SELECT id FROM users WHERE username = ?", (username,))
+        exec_sql(cursor, "SELECT id FROM users WHERE username = ?", (username,))
         if cursor.fetchone():
             print("\n❌ Erreur : Ce nom d'utilisateur est déjà utilisé.")
             sys.exit(1)
         
-        cursor.execute("SELECT id FROM users WHERE email = ?", (email,))
+        exec_sql(cursor, "SELECT id FROM users WHERE email = ?", (email,))
         if cursor.fetchone():
             print("\n❌ Erreur : Cette adresse e-mail est déjà utilisée.")
             sys.exit(1)

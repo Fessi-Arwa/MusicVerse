@@ -1,4 +1,7 @@
-"""JSON command-line interface for MusicVerse."""
+"""JSON command-line interface for MusicVerse.
+
+Supports both SQLite and PostgreSQL databases via DATABASE_URL.
+"""
 import argparse
 import json
 import sys
